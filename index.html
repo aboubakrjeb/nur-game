@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nūr: panels of light</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;600&display=swap"
+    rel="stylesheet">
+  <style>
+    /* VOICE: quiet, reverent, nocturnal; one night in an old medina
+IDEA: a carved wooden window screen holding four painted panels
+PICTURE: the 2x2 panel board itself, framed in gold-inlaid wood
+COLOUR and TYPE: midnight lapis ground, zellige teal support, lantern gold accent; Reem Kufi + Amiri
+LAYOUT: modest title row, board as hero, letters and controls below; stacks on phone */
+    :root {
+      color-scheme: dark;
+      --bg: #0b1430;
+      --ink: #f1e6c9;
+      --gold: #e2ac46;
+      --teal: #147a72;
+      --mut: #aab3d0
+    }
+
+    * {
+      box-sizing: border-box;
+      min-width: 0
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 'Reem Kufi', system-ui, sans-serif;
+      overflow-x: clip;
+      min-height: 100vh
+    }
+
+    #bgp {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: .12
+    }
+
+    header {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 18px 16px 6px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px 16px;
+      flex-wrap: wrap;
+      justify-content: space-between
+    }
+
+    h1 {
+      font-size: 34px;
+      line-height: 1.05;
+      margin: 0;
+      font-weight: 600;
+      color: var(--gold)
+    }
+
+    h1 span {
+      font-family: Amiri, serif;
+      font-weight: 700;
+      margin-inline-start: 10px
+    }
+
+    .chap {
+      color: var(--mut)
+    }
+
+    #board {
+      direction: ltr
+    }
+
+    .hdr {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    #lang {
+      min-height: 40px;
+      padding: 0 16px
+    }
+
+    :root[dir=rtl] .ov li::before {
+      margin-inline-end: 10px
+    }
+
+    :root[dir=rtl] .ov p,
+    :root[dir=rtl] .ov li,
+    :root[dir=rtl] #hinttxt,
+    :root[dir=rtl] footer {
+      font-family: Amiri, serif;
+      font-size: 19px;
+      line-height: 1.7
+    }
+
+    :root[dir=rtl] footer {
+      font-size: 16px
+    }
+
+    .lv {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+      gap: 8px;
+      width: min(100%, 460px)
+    }
+
+    .lv button {
+      font-size: 15px;
+      min-height: 44px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      text-align: start;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center
+    }
+
+    .lv button small {
+      color: var(--mut);
+      font-size: 13px
+    }
+
+    .lv button:disabled {
+      opacity: .35;
+      cursor: not-allowed
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 12px 32px;
+      gap: 16px
+    }
+
+    .wrap {
+      --s: clamp(296px, min(94vw, calc(100vh - 220px)), 660px);
+      position: relative;
+      width: var(--s);
+      height: var(--s)
+    }
+
+    #board {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template: 1fr 1fr/1fr 1fr;
+      gap: 10px;
+      padding: 12px;
+      background: linear-gradient(145deg, #4c2b17, #26140b);
+      border-radius: 6px;
+      box-shadow: 0 0 0 2px #8a6a2a, 0 0 0 8px #1a0f08, 0 0 0 10px #8a6a2a, 0 30px 60px #0009;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none
+    }
+
+    .slot {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      background: #081026;
+      cursor: grab
+    }
+
+    .slot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 2px #c08f3a, inset 0 0 22px #000b;
+      border-radius: 3px
+    }
+
+    .slot.empty {
+      cursor: default;
+      background: radial-gradient(circle, #15235a, #070e24)
+    }
+
+    .slot.empty::after {
+      content: '';
+      position: absolute;
+      inset: 30%;
+      border: 1px dashed #c08f3a66;
+      transform: rotate(45deg)
+    }
+
+    .slot.over::before {
+      box-shadow: inset 0 0 0 5px var(--gold), inset 0 0 30px #e2ac4666
+    }
+
+    .slot.lifted .art {
+      opacity: .25
+    }
+
+    .art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .glint {
+      fill: none;
+      stroke: #fff1c4;
+      stroke-width: 2;
+      opacity: 0;
+      animation: gl 3.4s ease-in-out infinite
+    }
+
+    #board.hint .glint {
+      opacity: .95;
+      stroke-width: 4;
+      stroke-dasharray: 8 6;
+      animation: none
+    }
+
+    @keyframes gl {
+
+      0%,
+      70%,
+      100% {
+        opacity: 0
+      }
+
+      82% {
+        opacity: .7
+      }
+    }
+
+    .out {
+      position: absolute;
+      z-index: 3;
+      top: 8px;
+      left: 8px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid #e2ac46aa;
+      background: #0b1430d0;
+      color: var(--gold);
+      font: 600 22px/1 'Reem Kufi', sans-serif;
+      cursor: pointer
+    }
+
+    .out:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #fff1c4;
+      outline-offset: 2px
+    }
+
+    .ghost {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      box-shadow: 0 22px 44px #000b, 0 0 0 2px var(--gold);
+      border-radius: 3px;
+      overflow: hidden;
+      transform: rotate(-2deg) scale(.94)
+    }
+
+    .ghost svg {
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .flow {
+      stroke-dasharray: 700;
+      stroke-dashoffset: 700;
+      animation: fl 1.8s ease-out forwards
+    }
+
+    @keyframes fl {
+      to {
+        stroke-dashoffset: 0
+      }
+    }
+
+    .ov {
+      position: absolute;
+      inset: -12px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: safe center;
+      overflow: auto;
+      text-align: center;
+      gap: 12px;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 40%, #16285ef2, #070d22f5);
+      border-radius: 8px;
+      box-shadow: 0 0 0 2px #8a6a2a
+    }
+
+    .ov[hidden] {
+      display: none
+    }
+
+    .ov h2 {
+      font-size: clamp(30px, 6vw, 48px);
+      line-height: 1.05;
+      margin: 0;
+      color: var(--gold);
+      font-weight: 600;
+      text-wrap: balance
+    }
+
+    .ov p {
+      margin: 0;
+      max-width: 34em;
+      color: var(--ink)
+    }
+
+    .ov ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      text-align: start
+    }
+
+    .ov li::before {
+      content: '✦';
+      color: var(--gold);
+      margin-inline-end: 10px
+    }
+
+    .big {
+      font-family: Amiri, serif;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      font-size: clamp(72px, 18vw, 150px);
+      text-shadow: 0 0 40px #e2ac4688
+    }
+
+    .verse {
+      font-family: Amiri, serif;
+      font-size: clamp(22px, 4.4vw, 30px);
+      direction: rtl
+    }
+
+    .small {
+      font-size: 14px;
+      color: var(--mut)
+    }
+
+    button {
+      font: 600 16px/1 'Reem Kufi', sans-serif;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 22px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      cursor: pointer
+    }
+
+    button.pri {
+      background: var(--gold);
+      color: #1a1206
+    }
+
+    button:hover {
+      filter: brightness(1.15)
+    }
+
+    .hud {
+      width: var(--s);
+      --s: clamp(296px, min(94vw, calc(100vh - 220px)), 660px);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .letters {
+      display: flex;
+      gap: 22px;
+      padding-inline: 10px;
+      direction: rtl
+    }
+
+    .lt {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #c08f3a88;
+      transform: rotate(45deg);
+      border-radius: 3px
+    }
+
+    .lt b {
+      transform: rotate(-45deg);
+      font: 700 28px/1 Amiri, serif;
+      color: var(--gold)
+    }
+
+    .lt.on {
+      background: #e2ac4622;
+      box-shadow: 0 0 18px #e2ac4655
+    }
+
+    .ctl {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    #hinttxt {
+      width: var(--s);
+      --s: clamp(296px, min(94vw, calc(100vh - 220px)), 660px);
+      margin: 0;
+      color: var(--mut);
+      min-height: 1.5em
+    }
+
+    footer {
+      text-align: center;
+      padding: 0 16px 28px;
+      font-size: 14px;
+      color: var(--mut)
+    }
+
+    footer a,
+    .btnl {
+      color: var(--gold)
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    #gboard {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      padding: 12px;
+      background: linear-gradient(145deg, #4c2b17, #26140b);
+      border-radius: 6px;
+      box-shadow: 0 0 0 2px #8a6a2a, 0 0 0 8px #1a0f08, 0 0 0 10px #8a6a2a, 0 30px 60px #0009;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      direction: ltr
+    }
+
+    .gc {
+      position: relative;
+      overflow: hidden;
+      border-radius: 3px;
+      cursor: grab;
+      box-shadow: inset 0 0 0 1px #c08f3a
+    }
+
+    .gc svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block
+    }
+
+    .gc.lk {
+      cursor: default
+    }
+
+    .gc.lifted svg {
+      opacity: .25
+    }
+
+    .gc.over {
+      box-shadow: inset 0 0 0 4px var(--gold)
+    }
+
+    #gboard.hint .gc.lk {
+      box-shadow: inset 0 0 0 4px #fff1c4
+    }
+
+    .flowS {
+      stroke-dasharray: 200;
+      stroke-dashoffset: 200;
+      animation: fl 1.2s ease-out forwards
+    }
+
+    .mv {
+      color: var(--mut);
+      font-size: 15px;
+      align-self: center
+    }
+
+    .frm {
+      display: grid;
+      gap: 12px;
+      width: min(100%, 360px);
+      text-align: start
+    }
+
+    .frm label {
+      display: grid;
+      gap: 4px;
+      font-size: 14px;
+      color: var(--mut)
+    }
+
+    input {
+      font: 16px 'Reem Kufi', sans-serif;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #c08f3a88;
+      background: #0b1430;
+      color: var(--ink)
+    }
+
+    input:focus-visible {
+      outline: 3px solid #fff1c4;
+      outline-offset: 1px
+    }
+
+    .err {
+      color: #ff9b7a;
+      margin: 0;
+      min-height: 1.2em;
+      font-size: 14px
+    }
+
+    .side {
+      width: var(--s);
+      --s: clamp(296px, min(94vw, calc(100vh - 220px)), 660px);
+      border: 1px solid #c08f3a55;
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #0b1430cc
+    }
+
+    .side h3,
+    .card h3 {
+      margin: 6px 0;
+      font-size: 18px;
+      color: var(--gold);
+      font-weight: 600
+    }
+
+    .me {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center
+    }
+
+    .badge {
+      font-size: 13px;
+      padding: 2px 10px;
+      border-radius: 12px;
+      white-space: nowrap
+    }
+
+    .badge.ok {
+      background: #147a7255;
+      color: #9fe3d6
+    }
+
+    .badge.wait {
+      background: #e2ac4630;
+      color: var(--gold)
+    }
+
+    .badge.bad {
+      background: #b8542e55;
+      color: #ffb59a
+    }
+
+    #lb {
+      margin: 0;
+      padding-inline-start: 22px;
+      display: grid;
+      gap: 4px
+    }
+
+    #lb li span {
+      display: inline-flex
+    }
+
+    #lb li {
+      padding: 2px 0
+    }
+
+    #lb li>span:last-child {
+      float: inline-end;
+      color: var(--mut)
+    }
+
+    #lb li.me {
+      color: var(--gold)
+    }
+
+    #admin {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 8px max(4vw, 14px) 40px
+    }
+
+    .admhead {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .admhead h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      margin: 0;
+      color: var(--gold);
+      font-weight: 600
+    }
+
+    .card {
+      border: 1px solid #c08f3a55;
+      border-radius: 12px;
+      padding: 16px;
+      background: #0b1430e6;
+      margin-top: 16px
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: end;
+      justify-content: space-between
+    }
+
+    .card.frm {
+      width: auto;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      align-items: end
+    }
+
+    .card.frm h3 {
+      grid-column: 1/-1
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+      gap: 12px;
+      margin-top: 16px
+    }
+
+    .tile {
+      border: 1px solid #c08f3a55;
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #0b1430e6;
+      display: grid
+    }
+
+    .tile b {
+      font-size: 34px;
+      line-height: 1.1;
+      color: var(--gold)
+    }
+
+    .tile span {
+      color: var(--mut);
+      font-size: 14px
+    }
+
+    .scroll {
+      overflow-x: auto
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 15px
+    }
+
+    th,
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #c08f3a33;
+      text-align: start;
+      vertical-align: middle
+    }
+
+    th {
+      color: var(--mut);
+      font-weight: 400;
+      font-size: 14px
+    }
+
+    td .nk {
+      width: 150px;
+      min-height: 38px
+    }
+
+    .num {
+      text-align: end;
+      white-space: nowrap
+    }
+
+    .bar {
+      height: 6px;
+      background: #ffffff18;
+      border-radius: 3px;
+      width: 90px;
+      margin-bottom: 4px
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: var(--gold);
+      border-radius: 3px
+    }
+
+    .acts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 340px
+    }
+
+    .acts button {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 14px
+    }
+
+    .acts button.warn {
+      background: #b8542e;
+      color: #fff;
+      border-color: #b8542e
+    }
+
+    tr.det td {
+      background: #ffffff08
+    }
+
+    .chip {
+      display: inline-block;
+      margin: 3px 6px 3px 0;
+      padding: 3px 10px;
+      border-radius: 12px;
+      background: #e2ac461f;
+      font-size: 13px;
+      white-space: nowrap
+    }
+
+    @media(max-width:700px) {
+      .stack thead {
+        display: none
+      }
+
+      .stack tr {
+        display: grid;
+        padding: 10px 0;
+        border-bottom: 1px solid #c08f3a33
+      }
+
+      .stack td {
+        border: 0;
+        padding: 3px 0;
+        display: flex;
+        gap: 10px;
+        align-items: center
+      }
+
+      .stack td::before {
+        content: attr(data-l);
+        color: var(--mut);
+        font-size: 13px;
+        min-width: 7.5em
+      }
+
+      .stack tr.det td::before {
+        content: none
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .glint,
+      .flow {
+        animation: none
+      }
+
+      .flow {
+        stroke-dashoffset: 0
+      }
+    }
+
+    @media(max-width:600px) {
+      h1 {
+        font-size: 28px
+      }
+
+      .lt {
+        width: 44px;
+        height: 44px
+      }
+
+      .lt b {
+        font-size: 24px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <svg id="bgp" aria-hidden="true">
+    <rect width="100%" height="100%" fill="url(#girih)" />
+  </svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs id="defs"></defs>
+  </svg>
+  <header>
+    <h1 id="h1">Nūr<span>نور</span></h1>
+    <div class="hdr">
+      <div class="chap" id="chap"></div><button id="lang" lang="ar">العربية</button>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <div id="board"></div>
+      <div id="gboard" hidden aria-label="Puzzle board"></div>
+      <div class="ov" id="intro">
+        <h2 data-t="t2"></h2>
+        <p data-t="ip"></p>
+        <ul>
+          <li data-t="l1"></li>
+          <li data-t="l2"></li>
+          <li data-t="l3"></li>
+          <li data-t="l4"></li>
+          <li data-t="l5"></li>
+        </ul>
+        <div class="lv" id="lv"></div>
+        <button class="pri" id="begin" data-t="begin"></button>
+      </div>
+      <div class="ov" id="join" hidden>
+        <h2 data-t="joinT"></h2>
+        <p data-t="joinP"></p>
+        <form id="joinF" class="frm"><label><span data-t="code"></span><input id="jcode" autocomplete="off"
+              maxlength="12" required></label><label><span data-t="nick"></span><input id="jnick" maxlength="20"
+              minlength="2" required autocomplete="nickname"></label>
+          <p class="err" id="jerr"></p><button class="pri" data-t="joinB"></button>
+          <p class="small" id="demoHint"></p>
+        </form>
+      </div>
+      <div class="ov" id="blocked" hidden>
+        <h2 data-t="blkT"></h2>
+        <p data-t="blkP"></p>
+      </div>
+      <div class="ov" id="gate" hidden>
+        <h2 id="gateT"></h2>
+        <p id="gateP"></p><button class="pri" id="gateB" data-t="chapters"></button>
+      </div>
+      <div class="ov" id="won" hidden>
+        <div class="big" id="wonL"></div>
+        <h2 id="wonT"></h2>
+        <p id="wonP"></p><button class="pri" id="next" data-t="next"></button>
+      </div>
+      <div class="ov" id="fin" hidden>
+        <svg viewBox="0 0 300 150" width="min(70%,320px)" aria-hidden="true" id="dome"></svg>
+        <div class="big" id="finW"></div>
+        <p class="verse" id="finV"></p>
+        <p id="finT"></p>
+        <button class="pri" id="again"></button>
+      </div>
+    </div>
+    <div class="hud">
+      <div class="letters" id="letters"></div>
+      <div class="ctl"><button id="chapters" data-t="chapters"></button><button id="hint" data-t="hint"></button><button
+          id="reset" data-t="reset"></button></div>
+    </div>
+    <p id="hinttxt" aria-live="polite"></p>
+    <section class="side" id="side" hidden>
+      <div class="me"><b id="meNick"></b><span id="meBadge" class="badge"></span><span id="meLvl" class="small"></span>
+      </div>
+      <h3 data-t="lbT"></h3>
+      <ol id="lb"></ol>
+    </section>
+  </main>
+  <section id="admin" hidden>
+    <div class="admhead">
+      <h2 data-t="admT"></h2>
+      <div class="row"><span id="admMode" class="small"></span><button id="admOut" data-t="logout" hidden></button><a
+          href="#" class="btnl" data-t="toGame"></a></div>
+    </div>
+    <form id="admLogin" class="frm card" hidden><label><span data-t="email"></span><input id="aemail" type="email"
+          required autocomplete="username"></label><label><span data-t="pw"></span><input id="apw" type="password"
+          required autocomplete="current-password"></label>
+      <p class="err" id="aerr"></p><button class="pri" data-t="login"></button>
+    </form>
+    <div id="admBody" hidden>
+      <div class="tiles" id="tiles"></div>
+      <form id="setF" class="card frm">
+        <h3 data-t="setT"></h3><label><span data-t="gcode"></span><input id="sCode" maxlength="12"
+            required></label><label><span data-t="maxL"></span><input id="sMax" type="number" min="1" max="20"
+            required></label><label><span data-t="unvM"></span><input id="sUnv" type="number" min="1" max="20"
+            required></label>
+        <div class="row"><button class="pri" data-t="save"></button><span id="setMsg" class="small"
+            aria-live="polite"></span></div>
+      </form>
+      <div class="card">
+        <div class="row">
+          <h3 data-t="plT"></h3><input id="q" type="search" aria-label="Search">
+        </div>
+        <div class="scroll">
+          <table class="stack">
+            <thead>
+              <tr>
+                <th data-t="nick"></th>
+                <th data-t="lvl"></th>
+                <th data-t="starsH"></th>
+                <th data-t="timeH"></th>
+                <th data-t="lastH"></th>
+                <th data-t="statusH"></th>
+                <th data-t="actH"></th>
+              </tr>
+            </thead>
+            <tbody id="pbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer><a href="#admin" data-t="admin"></a></footer>
+  <script src="config.js"></script>
+  <script>
+    {
+      const G = '#e2ac46', IV = '#f1e6c9', TE = '#b8542e', TL = '#147a72', LA = '#1d3f86', NV = '#0c1633';
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const f = n => n.toFixed(1);
+      const star8 = (cx, cy, r, k = .765) => {let p = []; for (let i = 0; i < 16; i++) {const a = Math.PI / 8 * i - Math.PI / 2, rr = i % 2 ? r * k : r; p.push(f(cx + rr * Math.cos(a)) + ',' + f(cy + rr * Math.sin(a)))} return p.join(' ')};
+      let seed = 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const stars = (n, maxY, s) => {seed = s; let o = ''; for (let i = 0; i < n; i++)o += `<circle cx="${f(rnd() * 300)}" cy="${f(rnd() * maxY)}" r="${f(rnd() * 1.3 + .4)}" fill="#f6e7b8" opacity="${(rnd() * .6 + .3).toFixed(2)}"/>`; return o};
+      const arch = (x, sy, w, by) => {const R = w * .58; return `M${x},${by}V${sy}A${f(R)},${f(R)} 0 1 1 ${x + w},${sy}V${by}Z`};
+      const cres = (cx, cy, r, rot = -20, fill = G) => `<path transform="rotate(${rot} ${cx} ${cy})" fill="${fill}" d="M${cx},${cy - r}A${r},${r} 0 0 0 ${cx},${cy + r}A${f(r * 1.3)},${f(r * 1.3)} 0 0 1 ${cx},${cy - r}Z"/>`;
+      const oct = (cx, cy, r) => {let p = []; for (let i = 0; i < 8; i++) {const a = Math.PI / 4 * i + Math.PI / 8; p.push(f(cx + r * Math.cos(a)) + ',' + f(cy + r * Math.sin(a)))} return p.join(' ')};
+
+      document.getElementById('defs').innerHTML = `
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060c24"/><stop offset="1" stop-color="#1b3170"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset=".45" stop-color="#e2ac46" stop-opacity=".25"/><stop offset="1" stop-color="#e2ac46" stop-opacity="0"/></radialGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c4"/><stop offset="1" stop-color="#e2ac46"/></linearGradient>
+<radialGradient id="lglow"><stop offset="0" stop-color="#fff4cf"/><stop offset="1" stop-color="#e9a83a"/></radialGradient>
+<radialGradient id="water"><stop offset="0" stop-color="#14435a"/><stop offset="1" stop-color="#05151f"/></radialGradient>
+<pattern id="z1" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="${TL}"/><polygon points="${star8(15, 15, 12)}" fill="${IV}"/><polygon points="${star8(15, 15, 6)}" fill="${LA}"/><rect x="-4" y="-4" width="8" height="8" fill="${TE}" transform="rotate(45 0 0)"/><rect x="26" y="-4" width="8" height="8" fill="${TE}" transform="rotate(45 30 0)"/><rect x="-4" y="26" width="8" height="8" fill="${TE}" transform="rotate(45 0 30)"/><rect x="26" y="26" width="8" height="8" fill="${TE}" transform="rotate(45 30 30)"/></pattern>
+<pattern id="z2" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#e9dcbc"/><polygon points="${star8(20, 20, 17)}" fill="${LA}"/><polygon points="${star8(20, 20, 9)}" fill="${IV}"/><circle cx="0" cy="0" r="6" fill="${TL}"/><circle cx="40" cy="0" r="6" fill="${TL}"/><circle cx="0" cy="40" r="6" fill="${TL}"/><circle cx="40" cy="40" r="6" fill="${TL}"/></pattern>
+<pattern id="girih" width="80" height="80" patternUnits="userSpaceOnUse"><polygon points="${star8(40, 40, 34)}" fill="none" stroke="${G}" stroke-width="1.2"/><polygon points="${star8(40, 40, 16)}" fill="none" stroke="${G}"/><path d="M0,0L14,14M80,0L66,14M0,80L14,66M80,80L66,66" stroke="${G}"/></pattern>
+<clipPath id="archclip"><path d="${arch(60, 180, 180, 292)}"/></clipPath><clipPath id="doorclip"><path d="${arch(80, 130, 140, 250)}"/></clipPath>`;
+
+      /* ---------- scenes: each draws into a 300x300 panel ---------- */
+      const wood = `<rect width="300" height="300" fill="#3b2418"/><path d="M0,40C80,30 200,55 300,38M0,120C90,110 210,135 300,118M0,210C100,198 200,222 300,205M0,280C90,272 220,292 300,276" stroke="#4d3022" stroke-width="6" fill="none"/>`;
+      const ink = (d, on) => on ? `<path d="${d}" fill="none" stroke="#120c18" stroke-width="10" stroke-linecap="round" class="flow"/>` : `<path d="${d}" fill="none" stroke="#f3e4c0" stroke-opacity=".35" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>`;
+      const lantern = (cx, y, lit, ch = 'ن') => {
+        const m = lit ? '#f0bf55' : '#6b5a3a', b = lit ? 'url(#lglow)' : '#2e281e', h = lit ? '#fff6d0' : '#15120d';
+        return `${lit ? `<circle cx="${cx}" cy="${y + 70}" r="130" fill="url(#halo)"/>` : ''}
+ <path d="M${cx - 18},${y}h36l14,22h-64z" fill="${m}"/>
+ <path d="M${cx - 34},${y + 22}h68l12,26-12,68h-68l-12,-68z" fill="${b}" stroke="${m}" stroke-width="3"/>
+ ${lit ? `<text x="${cx}" y="${y + 86}" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="50" fill="#5a2a0a">${ch}</text>` : `<polygon points="${star8(cx, y + 70, 15)}" fill="${h}"/>`}
+ ${[[-22, 46], [22, 46], [-22, 94], [22, 94]].map(([dx, dy]) => `<polygon points="${star8(cx + dx, y + dy, 6)}" fill="${h}"/>`).join('')}
+ <path d="M${cx - 34},${y + 116}h68l-22,22h-24z" fill="${m}"/><path d="M${cx - 6},${y + 138}h12l-6,16z" fill="${m}"/>`
+      };
+
+      const SC = {
+        sky: {
+          hs: [{x: 218, y: 62, r: 36, to: 'star'}], draw: () => `<rect width="300" height="300" fill="url(#night)"/>${stars(70, 210, 3)}
+  <circle cx="218" cy="62" r="26" fill="url(#halo)"/><polygon points="${star8(218, 62, 9)}" fill="#fff1c4"/>
+  <g fill="#050b1f"><path d="M70,300V232H230V300Z"/><path d="M80,234C80,180 128,160 150,146C172,160 220,180 220,234Z"/><rect x="148" y="118" width="4" height="30"/><rect x="250" y="122" width="20" height="178"/><rect x="244" y="150" width="32" height="8"/><path d="M250,122L260,92L270,122Z"/></g>
+  ${cres(150, 112, 7, -20, '#c9a14a')}<g fill="#f0bf55" opacity=".7"><rect x="110" y="258" width="8" height="14" rx="4"/><rect x="146" y="258" width="8" height="14" rx="4"/><rect x="182" y="258" width="8" height="14" rx="4"/></g>`
+        },
+        star: {
+          up: 'sky', draw: () => `<rect width="300" height="300" fill="#0a1230"/>${stars(45, 300, 9)}
+  <circle cx="150" cy="120" r="120" fill="url(#halo)"/><rect x="142" y="120" width="16" height="180" fill="url(#beam)"/>
+  <polygon points="${star8(150, 120, 64)}" fill="${G}" stroke="#fff1c4" stroke-width="2"/><polygon points="${star8(150, 120, 40)}" fill="#f7d27c"/><circle cx="150" cy="120" r="14" fill="#fff8de"/>
+  <rect x="136" y="292" width="28" height="8" fill="#fff1c4"/>`},
+        lantern: {
+          draw: c => {
+            const lit = c.lit; return `<rect width="300" height="300" fill="#12204a"/><rect y="236" width="300" height="64" fill="url(#z1)"/><rect y="232" width="300" height="5" fill="${G}"/>
+  <rect x="136" y="0" width="28" height="8" fill="${lit ? '#fff1c4' : '#8a6a2a'}"/><line x1="150" y1="8" x2="150" y2="62" stroke="${lit ? '#fff1c4' : '#6b5a3a'}" stroke-width="${lit ? 6 : 3}"/>${lantern(150, 62, lit)}`
+          }
+        },
+        arcade: {
+          draw: () => `<rect width="300" height="300" fill="#e7d5ad"/>${[22, 115, 208].map(x => `<path d="${arch(x, 120, 70, 244)}" fill="#0d1a3c" stroke="#b48a3c" stroke-width="4"/>`).join('')}
+  ${[22, 115, 208].map((x, i) => `<polygon points="${star8(x + 35, 92, 6)}" fill="${TE}"/>`).join('')}<rect y="244" width="300" height="56" fill="url(#z1)"/><rect y="240" width="300" height="5" fill="${TE}"/>`
+        },
+        wfar: {
+          hs: [{x: 150, y: 132, r: 50, to: 'wnear'}], draw: () => `<rect width="300" height="300" fill="#e7d5ad"/><rect y="214" width="300" height="86" fill="url(#z1)"/><rect y="210" width="300" height="5" fill="${TE}"/>
+  <rect x="98" y="56" width="104" height="132" fill="none" stroke="#b48a3c" stroke-width="3"/><path d="${arch(115, 120, 70, 180)}" fill="url(#night)" stroke="#b48a3c" stroke-width="5"/>${cres(150, 104, 9)}
+  <polygon points="${star8(110, 70, 6)}" fill="${TE}"/><polygon points="${star8(190, 70, 6)}" fill="${TE}"/>`
+        },
+        wnear: {
+          up: 'wfar', peel: {x: 60, y: 30, w: 180, h: 262, make: 'moon'}, draw: c => `<rect width="300" height="300" fill="#e7d5ad"/>
+  <rect x="22" y="10" width="256" height="290" fill="none" stroke="#b48a3c" stroke-width="5"/><rect x="32" y="20" width="236" height="290" fill="none" stroke="${TE}" stroke-width="2"/>
+  <polygon points="${star8(46, 36, 10)}" fill="${TE}"/><polygon points="${star8(254, 36, 10)}" fill="${TE}"/>
+  <g clip-path="url(#archclip)">${c.peeled ? `<rect width="300" height="300" fill="url(#z2)" opacity=".55"/><rect width="300" height="300" fill="#2a2238" opacity=".55"/>` : `<rect width="300" height="300" fill="url(#night)"/>${stars(40, 300, 5)}${cres(150, 128, 40)}`}</g>
+  <path d="${arch(60, 180, 180, 292)}" fill="none" stroke="${G}" stroke-width="6"/><path d="${arch(50, 180, 200, 300)}" fill="none" stroke="#b48a3c" stroke-width="2"/>`
+        },
+        moon: {draw: () => `<rect width="300" height="300" fill="url(#night)"/>${stars(40, 300, 5)}${cres(150, 128, 40)}`},
+        court: {
+          hs: [{x: 150, y: 212, r: 60, to: 'basin'}], draw: () => `<rect width="300" height="300" fill="#e7d5ad"/>${[30, 190].map(x => `<path d="${arch(x, 90, 80, 190)}" fill="#0d1a3c" stroke="#b48a3c" stroke-width="4"/>`).join('')}
+  <rect x="0" y="186" width="300" height="114" fill="url(#z2)"/><rect y="184" width="300" height="5" fill="${TE}"/>
+  <ellipse cx="150" cy="226" rx="78" ry="26" fill="#0c3b4c" stroke="url(#z1)" stroke-width="12"/><ellipse cx="150" cy="226" rx="56" ry="15" fill="#082733"/>
+  <rect x="146" y="180" width="8" height="44" fill="#9b7a3a"/><ellipse cx="150" cy="182" rx="20" ry="6" fill="#9b7a3a"/><path d="M140,176C130,168 128,160 136,158M160,176C170,168 172,160 164,158" stroke="#bfe7ef" fill="none" stroke-width="2"/>`},
+        basin: {
+          up: 'court', accept: {moon: 'reflect'}, draw: () => `<rect width="300" height="300" fill="url(#z2)"/><polygon points="${oct(150, 150, 140)}" fill="url(#z1)"/><polygon points="${oct(150, 150, 140)}" fill="none" stroke="${G}" stroke-width="3"/>
+  <polygon points="${oct(150, 150, 108)}" fill="url(#water)" stroke="${TE}" stroke-width="4"/>${[30, 55, 80].map(r => `<circle cx="150" cy="150" r="${r}" fill="none" stroke="#9fd3e0" stroke-opacity=".15"/>`).join('')}<circle cx="150" cy="150" r="9" fill="#9b7a3a"/>`
+        },
+        reflect: {
+          up: 'court', draw: () => `<rect width="300" height="300" fill="url(#z2)"/><polygon points="${oct(150, 150, 140)}" fill="url(#z1)"/><polygon points="${oct(150, 150, 140)}" fill="none" stroke="${G}" stroke-width="3"/>
+  <polygon points="${oct(150, 150, 108)}" fill="url(#water)" stroke="${TE}" stroke-width="4"/><circle cx="150" cy="150" r="90" fill="url(#halo)"/>
+  <g opacity=".8">${cres(112, 118, 26, -20, '#f7d27c')}</g><text x="168" y="196" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="96" fill="#fff1c4">و</text>
+  ${[40, 70].map(r => `<circle cx="150" cy="150" r="${r}" fill="none" stroke="#fff1c4" stroke-opacity=".18"/>`).join('')}`
+        },
+        well: {
+          draw: c => `${wood}${ink('M140,168C200,168 240,150 300,150', c.ink)}<rect x="292" y="140" width="8" height="20" fill="${G}"/>
+  <ellipse cx="128" cy="214" rx="54" ry="14" fill="#1c100a"/><path d="M84,212C80,170 96,150 128,148C160,150 176,170 172,212Z" fill="#8a6a2a"/><path d="M110,150L112,128H144L146,150Z" fill="#6b5226"/><ellipse cx="128" cy="128" rx="17" ry="5" fill="#120c18"/>
+  <polygon points="${star8(128, 184, 14)}" fill="${G}" opacity=".8"/>`
+        },
+        book: {
+          hs: [{x: 150, y: 150, r: 80, to: 'bookOpen'}], draw: () => `${wood}<rect x="72" y="58" width="160" height="190" rx="6" fill="#140b08" opacity=".5"/><rect x="66" y="52" width="160" height="190" rx="6" fill="#6d1f22"/>
+  <rect x="78" y="64" width="136" height="166" fill="none" stroke="${G}" stroke-width="2"/><polygon points="${star8(146, 147, 44)}" fill="${G}"/><polygon points="${star8(146, 147, 26)}" fill="#6d1f22"/><polygon points="${star8(146, 147, 12)}" fill="${G}"/>
+  ${[[92, 78], [200, 78], [92, 216], [200, 216]].map(([x, y]) => `<polygon points="${star8(x, y, 7)}" fill="${G}"/>`).join('')}`
+        },
+        bookOpen: {
+          up: 'book', draw: c => `${wood}<path d="M150,82C120,70 70,68 34,76V230C70,222 120,224 150,236Z" fill="#efe2c2"/><path d="M150,82C180,70 230,68 266,76V230C230,222 180,224 150,236Z" fill="#e6d6b0"/>
+  <path d="M150,82V236" stroke="#b9a47a" stroke-width="2"/><rect x="52" y="96" width="80" height="112" fill="none" stroke="${G}" stroke-opacity=".7"/><rect x="168" y="96" width="80" height="112" fill="none" stroke="${G}" stroke-opacity=".7"/>
+  ${ink('M0,150C90,150 150,200 150,300', c.ink)}<rect x="0" y="140" width="8" height="20" fill="${G}"/><rect x="140" y="292" width="20" height="8" fill="${G}"/>`
+        },
+        pen: {
+          draw: c => `${wood}${ink('M150,0C150,90 90,150 0,150', c.ink)}<rect x="140" y="0" width="20" height="8" fill="${G}"/><rect x="0" y="140" width="8" height="20" fill="${G}"/>
+  <line x1="178" y1="250" x2="268" y2="156" stroke="#140b08" stroke-opacity=".5" stroke-width="12" stroke-linecap="round"/><line x1="172" y1="244" x2="262" y2="150" stroke="#c9a467" stroke-width="10" stroke-linecap="round"/><path d="M172,244l-14,14 6,-20z" fill="#120c18"/>
+  ${[0, 1, 2].map(i => `<line x1="${200 + i * 20}" y1="${215 - i * 21}" x2="${206 + i * 20}" y2="${221 - i * 21}" stroke="#7d5f35" stroke-width="3"/>`).join('')}`
+        },
+        paper: {
+          draw: c => `${wood}${ink('M300,150H246', c.ink)}<rect x="292" y="140" width="8" height="20" fill="${G}"/><rect x="54" y="44" width="196" height="216" fill="#140b08" opacity=".45"/><rect x="48" y="38" width="196" height="216" fill="#f3e8cc"/>
+  <rect x="60" y="50" width="172" height="192" fill="none" stroke="${G}" stroke-width="2"/><rect x="66" y="56" width="160" height="180" fill="none" stroke="${TL}"/>
+  ${[[60, 50], [232, 50], [60, 242], [232, 242]].map(([x, y]) => `<polygon points="${star8(x, y, 8)}" fill="${G}"/>`).join('')}
+  ${c.ink ? `<text x="150" y="182" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="130" fill="#120c18">ر</text>` : ''}`
+        },
+        lanW: {
+          draw: c => `<rect width="300" height="300" fill="#12204a"/><rect y="250" width="300" height="50" fill="url(#z1)"/><rect y="246" width="300" height="5" fill="${G}"/>
+  <line x1="150" y1="0" x2="150" y2="80" stroke="#3a3326" stroke-width="2"/><rect x="0" y="144" width="104" height="12" fill="${c.lit ? '#fff1c4' : '#8a6a2a'}"/><rect x="0" y="136" width="8" height="28" fill="${c.lit ? '#fff1c4' : G}"/>${lantern(150, 80, c.lit, 'ق')}`
+        },
+        veiled: {
+          hs: [{x: 150, y: 145, r: 90, to: 'mirror'}], draw: () => `<rect width="300" height="300" fill="#e7d5ad"/><rect y="250" width="300" height="50" fill="url(#z1)"/><rect y="246" width="300" height="5" fill="${TE}"/>
+  <rect x="70" y="40" width="160" height="200" fill="#8a6a2a"/><path d="M62,34H238V60C232,140 244,200 236,244H64C58,200 70,140 62,60Z" fill="#7a1e2a"/>
+  ${[100, 130, 170, 200].map(x => `<path d="M${x},40C${x - 6},120 ${x + 6},180 ${x},240" stroke="#5a1220" stroke-width="3" fill="none"/>`).join('')}<path d="M62,34H238" stroke="${G}" stroke-width="6"/>${[70, 230].map(x => `<circle cx="${x}" cy="246" r="6" fill="${G}"/>`).join('')}`
+        },
+        mirror: {
+          draw: c => `<rect width="300" height="300" fill="#12204a"/><rect y="250" width="300" height="50" fill="url(#z1)"/><rect y="246" width="300" height="5" fill="${G}"/>
+  ${c.lit ? `<circle cx="150" cy="150" r="110" fill="url(#halo)"/><path d="M150,0V150H300" fill="none" stroke="url(#beam)" stroke-width="14"/>` : `<path d="M150,0V150H300" fill="none" stroke="#fff1c4" stroke-opacity=".35" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>`}
+  <rect x="140" y="0" width="20" height="8" fill="${G}"/><rect x="292" y="140" width="8" height="20" fill="${G}"/>
+  <path d="M150,170L120,246H180Z" fill="#6b5226"/><g transform="rotate(45 150 150)"><rect x="88" y="140" width="124" height="20" rx="4" fill="#cfe3ea" stroke="${G}" stroke-width="5"/></g>`
+        },
+        doorFar: {
+          hs: [{x: 150, y: 185, r: 60, to: 'lock'}], draw: () => `<rect width="300" height="300" fill="#e7d5ad"/><rect y="254" width="300" height="46" fill="url(#z1)"/><rect y="250" width="300" height="5" fill="${TE}"/>
+  <path d="${arch(70, 130, 160, 254)}" fill="none" stroke="#b48a3c" stroke-width="3"/><path d="${arch(80, 130, 140, 250)}" fill="#5a2e16" stroke="${G}" stroke-width="5"/><line x1="150" y1="30" x2="150" y2="250" stroke="#2d160a" stroke-width="3"/>
+  ${[0, 1, 2, 3, 4].map(r => [100, 125, 175, 200].map(x => `<circle cx="${x}" cy="${110 + r * 30}" r="3.5" fill="${G}"/>`).join('')).join('')}<circle cx="136" cy="188" r="9" fill="none" stroke="${G}" stroke-width="3"/><circle cx="164" cy="188" r="9" fill="none" stroke="${G}" stroke-width="3"/>`
+        },
+        lock: {
+          up: 'doorFar', accept: {key: 'doorOpen'}, draw: () => `<rect width="300" height="300" fill="#5a2e16"/>${[60, 120, 180, 240].map(x => `<line x1="${x}" y1="0" x2="${x}" y2="300" stroke="#43200e" stroke-width="4"/>`).join('')}
+  <polygon points="${oct(150, 150, 104)}" fill="#b8892f" stroke="#f0c96a" stroke-width="4"/><polygon points="${star8(150, 150, 80)}" fill="none" stroke="#7a5a1c" stroke-width="3"/>
+  <circle cx="150" cy="132" r="16" fill="#120c18"/><path d="M142,138L134,190H166L158,138Z" fill="#120c18"/>${[[70, 70], [230, 70], [70, 230], [230, 230]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="${G}"/>`).join('')}`
+        },
+        doorOpen: {
+          up: 'doorFar', draw: () => `<rect width="300" height="300" fill="#e7d5ad"/><rect y="254" width="300" height="46" fill="url(#z1)"/><rect y="250" width="300" height="5" fill="${TE}"/>
+  <g clip-path="url(#doorclip)"><rect width="300" height="300" fill="#f3cf7a"/><circle cx="150" cy="140" r="130" fill="url(#halo)"/><rect y="210" width="300" height="90" fill="url(#z2)"/><ellipse cx="150" cy="226" rx="40" ry="9" fill="#0c3b4c"/></g>
+  <path d="${arch(80, 130, 140, 250)}" fill="none" stroke="${G}" stroke-width="5"/><path d="M80,250V120L60,110V262Z" fill="#5a2e16"/><path d="M220,250V120L240,110V262Z" fill="#5a2e16"/>
+  <text x="150" y="196" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="110" fill="#5a2a0a">ل</text>`},
+        shelf: {
+          hs: [{x: 150, y: 172, r: 46, to: 'box'}], draw: () => `<rect width="300" height="300" fill="#e7d5ad"/><rect y="234" width="300" height="66" fill="url(#z1)"/><rect y="230" width="300" height="5" fill="${TE}"/>
+  ${[40, 120, 200].map(x => `<path d="${arch(x, 110, 60, 196)}" fill="#2a1f3a" stroke="#b48a3c" stroke-width="3"/>`).join('')}<rect x="30" y="194" width="240" height="8" fill="#8a6a2a"/>
+  <path d="M60,194C52,180 54,164 64,158V146H76V158C86,164 88,180 80,194Z" fill="${TL}"/><rect x="130" y="166" width="40" height="28" fill="#6d1f22"/><rect x="128" y="160" width="44" height="8" fill="#8a2a2e"/><polygon points="${star8(150, 180, 7)}" fill="${G}"/>
+  <path d="M222,194L226,160C226,150 236,146 236,140C236,146 246,150 246,160L250,194Z" fill="#b8892f"/>`},
+        box: {
+          up: 'shelf', hs: [{x: 150, y: 180, r: 95, to: 'boxOpen'}], draw: () => `${wood}<rect x="66" y="132" width="180" height="128" fill="#140b08" opacity=".45"/><rect x="60" y="140" width="180" height="110" fill="#6d1f22"/><path d="M60,140L86,100H266L240,140Z" fill="#8a2a2e"/><path d="M240,140L266,100V210L240,250Z" fill="#4e1418"/>
+  <rect x="70" y="150" width="160" height="90" fill="none" stroke="${G}" stroke-width="2"/><polygon points="${star8(150, 195, 30)}" fill="${G}"/><polygon points="${star8(150, 195, 16)}" fill="#6d1f22"/><rect x="142" y="134" width="16" height="16" fill="${G}"/>`
+        },
+        boxOpen: {
+          up: 'box', peel: {x: 70, y: 125, w: 160, h: 120, make: 'key'}, draw: c => `${wood}<rect x="56" y="20" width="188" height="86" fill="#4e1418"/><polygon points="${star8(150, 63, 26)}" fill="${G}" opacity=".8"/>
+  <rect x="50" y="108" width="200" height="152" fill="#6d1f22"/><rect x="70" y="125" width="160" height="120" fill="#3c0d16"/>${c.peeled ? '' : key(150, 185, 1)}`
+        },
+        key: {draw: () => `<rect width="300" height="300" fill="#3c0d16"/><rect width="300" height="300" fill="url(#girih)" opacity=".25"/>${key(150, 150, 1.5)}`},
+        tsrc: {hs: [{x: 150, y: 150, r: 150, act: 'rot'}], draw: c => tile(c, `${groove(EP[1], c.ink)}<circle cx="150" cy="150" r="46" fill="#8a6a2a" stroke="#f0c96a" stroke-width="4"/><circle cx="150" cy="150" r="26" fill="#120c18"/>${mark(1)}`)},
+        tcurve: {hs: [{x: 150, y: 150, r: 150, act: 'rot'}], draw: c => tile(c, `<polygon points="${star8(70, 230, 34)}" fill="${G}" opacity=".7"/>${groove('M150,0A150,150 0 0 0 300,150', c.ink)}${mark(0)}${mark(1)}`)},
+        tsink: {hs: [{x: 150, y: 150, r: 150, act: 'rot'}], draw: c => tile(c, `${groove(EP[3], c.ink)}<rect x="96" y="96" width="108" height="108" fill="#f3e8cc" stroke="${G}" stroke-width="3"/>${mark(3)}`) + (c.ink ? `<text x="150" y="182" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="90" fill="#120c18">م</text>` : '')}
+      };
+      const EP = ['M150,150V0', 'M150,150H300', 'M150,150V300', 'M150,150H0'];
+      const mark = e => [`<rect x="140" y="0" width="20" height="8"`, `<rect x="292" y="140" width="8" height="20"`, `<rect x="140" y="292" width="20" height="8"`, `<rect x="0" y="140" width="8" height="20"`][e] + ` fill="${G}"/>`;
+      function tile(c, inner) {return `<rect width="300" height="300" fill="url(#z2)"/><rect width="300" height="300" fill="#0c1633" opacity=".62"/><g transform="rotate(${(c.rot || 0) * 90} 150 150)">${inner}</g>`}
+      function groove(d, on) {return `<path d="${d}" fill="none" stroke="${G}" stroke-width="38"/><path d="${d}" fill="none" stroke="#2a1d14" stroke-width="30"/>${ink(d, on)}`}
+      function key(cx, cy, s) {return `<g transform="translate(${cx} ${cy}) scale(${s})" fill="#e2b85a"><circle cx="-52" cy="0" r="20" fill="none" stroke="#e2b85a" stroke-width="9"/><polygon points="${star8(-52, 0, 9)}"/><rect x="-34" y="-5" width="94" height="10" rx="3"/><rect x="40" y="5" width="8" height="18"/><rect x="54" y="5" width="6" height="12"/></g>`}
+
+
+      /* ---------- chapters ---------- */
+      const CH = [
+        {
+          name: {en: 'The lantern', ar: 'الفانوس'}, letter: 'ن', lname: {en: 'Nūn', ar: 'النون'},
+          hint: {en: 'Look closer at the brightest star. Its light falls straight down, so put something beneath it that is waiting for light.', ar: 'اقترب من ألمع نجمة. نورها يسقط مستقيمًا إلى الأسفل، فضع تحتها شيئًا ينتظر النور.'},
+          setup: [['lan', 'lantern'], ['sky', 'sky'], ['arc', 'arcade'], null],
+          check(st) {const s = st.slots.indexOf('sky'); if (s < 2 && st.cards.sky.scene === 'star' && st.slots[s + 2] === 'lan') {st.cards.lan.lit = 1; return true} }
+        },
+        {
+          name: {en: 'The window and the water', ar: 'النافذة والماء'}, letter: 'و', lname: {en: 'Wāw', ar: 'الواو'},
+          hint: {en: 'Step up to the little window, then drag the moon itself out of the arch. The fountain is still; look closer at it and give it something to reflect.', ar: 'اقترب من النافذة الصغيرة، ثم اسحب القمر نفسه خارج القوس. ماء النافورة ساكن، فاقترب منه وامنحه شيئًا يعكسه.'},
+          setup: [['win', 'wfar'], null, null, ['fnt', 'court']],
+          check(st) {return st.cards.fnt.scene === 'reflect'}
+        },
+        {
+          name: {en: 'The scribe’s table', ar: 'طاولة الخطّاط'}, letter: 'ر', lname: {en: 'Rāʾ', ar: 'الراء'},
+          hint: {en: 'Open the book. Then arrange the panels so the dotted ink line runs unbroken from the inkwell to the paper.', ar: 'افتح الكتاب، ثم رتّب اللوحات حتى يسري خطّ الحبر المنقّط دون انقطاع من المحبرة إلى الورقة.'},
+          setup: [['paper', 'paper'], ['pen', 'pen'], ['book', 'book'], ['well', 'well']],
+          check(st) {const ok = ['well', 'book', 'paper', 'pen'].every((id, i) => st.slots[i] === id) && st.cards.book.scene === 'bookOpen'; if (ok) for (const id of ['well', 'book', 'paper', 'pen']) st.cards[id].ink = 1; return ok}
+        },
+        {
+          name: {en: 'The mirror', ar: 'المرآة'}, letter: 'ق', lname: {en: 'Qāf', ar: 'القاف'},
+          hint: {en: 'Unveil the mirror and wake the star. Light falls down, the mirror turns it sideways, and the lantern on the rod waits to its right.', ar: 'اكشف المرآة وأيقظ النجمة. النور يسقط إلى الأسفل، والمرآة تُحوّله جانبًا، والفانوس المعلّق على القضيب ينتظر عن يمينها.'},
+          setup: [['lw', 'lanW'], ['sky', 'sky'], ['mir', 'veiled'], ['arc', 'arcade']],
+          check(st) {const ok = st.slots[0] === 'sky' && st.cards.sky.scene === 'star' && st.slots[2] === 'mir' && st.cards.mir.scene === 'mirror' && st.slots[3] === 'lw'; if (ok) st.cards.mir.lit = st.cards.lw.lit = 1; return ok}
+        },
+        {
+          name: {en: 'The riad door', ar: 'باب الرياض'}, letter: 'ل', lname: {en: 'Lām', ar: 'اللام'},
+          hint: {en: 'The door is locked. Look closer at the shelf, then closer still, and lift what you find out of the box. Bring it to the lock.', ar: 'الباب مُقفل. اقترب من الرفّ، ثم اقترب أكثر، وارفع ما تجده من الصندوق، ثم أوصله إلى القفل.'},
+          setup: [['shelf', 'shelf'], ['crt', 'court'], ['door', 'doorFar'], null],
+          check(st) {return st.cards.door.scene === 'doorOpen'}
+        },
+        {
+          name: {en: 'The ink channels', ar: 'سواقي الحبر'}, letter: 'م', lname: {en: 'Mīm', ar: 'الميم'},
+          hint: {en: 'Tap a tile to turn it, drag it to move it. The ink must pass through all four tiles before it reaches the paper.', ar: 'انقر على البلاطة لتُديرها، واسحبها لتنقلها. يجب أن يمرّ الحبر عبر البلاطات الأربع كلّها قبل أن يبلغ الورقة.'},
+          setup: [['c1', 'tcurve', 1], ['snk', 'tsink'], ['src', 'tsrc', 3], ['c2', 'tcurve']],
+          check(st) {const ok = traceInk(st); if (ok) for (const id of ['src', 'c1', 'c2', 'snk']) st.cards[id].ink = 1; return ok}
+        }
+      ];
+      const DIFF = [0, 0, 1, 1, 2, 2];
+      const NB = [[null, 1, 2, null], [null, null, 3, 0], [0, 3, null, null], [1, null, null, 2]], EDG = {tsrc: [1], tcurve: [0, 1], tsink: [3]};
+      function traceInk(st) {
+        const ed = c => EDG[c.scene].map(e => (e + (c.rot || 0)) % 4); let cur = st.slots.findIndex(id => id && st.cards[id].scene === 'tsrc'); if (cur < 0) return false; let out = ed(st.cards[st.slots[cur]])[0];
+        for (let n = 1; n < 5; n++) {
+          const nx = NB[cur][out]; if (nx == null || !st.slots[nx]) return false; const c = st.cards[st.slots[nx]], es = ed(c), inn = (out + 2) % 4; if (!es.includes(inn)) return false;
+          if (c.scene === 'tsink') return n === 3; out = es.find(e => e !== inn); cur = nx
+        } return false
+      }
+
+      const T = {
+        en: {
+          title: 'Nūr: panels of light', sub: 'A puzzle of panels, light and letters', t2: 'Nūr, the hidden light', ip: 'Each set of panels hides a letter. Find all three, and the word they make lights the dome.',
+          l1: 'Tap something to look closer. The ⤺ button steps back out.', l2: 'Drag a panel to move it to another place.', l3: 'Drag what you see through a frame to lift it out on its own.', l4: 'Panels speak to their neighbours: what leaves one edge can enter the next.',
+          begin: 'Begin', next: 'Continue', tr: '“Allah is the Light of the heavens and the earth.” Qur’an 24:35', again: 'Play again', hint: 'Hint', reset: 'Restart chapter',
+          l5: 'In some chapters, tapping a tile turns it.', chapters: 'Chapters', diff: ['Easy', 'Medium', 'Hard'], cont2: 'Continue to part two', v0: '“Allah is the Light of the heavens and the earth.” Qur’an 24:35', v1: '“Nūn. By the pen and what they inscribe.” Qur’an 68:1', empty: 'Empty space', back: 'Step back', board: 'Puzzle board', more: 'One more letter waits in the next set of panels.', all: 'All three letters are found.', other: 'العربية', otherLang: 'ar'
+        },
+        ar: {
+          title: 'نور: لوحات من ضياء', sub: 'لغز من لوحات ونور وحروف', t2: 'نور، الضياء الخفيّ', ip: 'كل مجموعة من اللوحات تُخفي حرفًا. اجمع الأحرف الثلاثة، فتُضيء الكلمةُ التي تؤلّفها القبّةَ.',
+          l1: 'انقر على شيء لتقترب منه، وزرّ ⤺ يُعيدك خطوة إلى الوراء.', l2: 'اسحب لوحةً لتنقلها إلى مكان آخر.', l3: 'اسحب ما تراه من خلال إطارٍ لترفعه منه وحده.', l4: 'اللوحات تحاور جاراتها: ما يخرج من حافة لوحةٍ قد يدخل في التي تليها.',
+          begin: 'ابدأ', next: 'تابع', tr: 'سورة النور، الآية 35', again: 'العب من جديد', hint: 'تلميح', reset: 'أعد الفصل',
+          l5: 'في بعض الفصول، النقر على البلاطة يُديرها.', chapters: 'الفصول', diff: ['سهل', 'متوسط', 'صعب'], cont2: 'تابع إلى الجزء الثاني', v0: 'سورة النور، الآية 35', v1: 'سورة القلم، الآية 1', empty: 'مكان فارغ', back: 'ارجع خطوة', board: 'لوحة اللغز', more: 'حرفٌ آخر ينتظرك في اللوحات التالية.', all: 'وجدتَ الأحرف الثلاثة كلّها.', other: 'English', otherLang: 'en'
+        }
+      };
+      let L = 'ar', best = 0; try {best = Math.min(19, +localStorage.getItem('nur-best') || 0)} catch (e) { }
+      try {L = localStorage.getItem('nur-lang') || 'ar'} catch (e) { }
+      function setLang(l) {
+        L = l; const t = T[l], r = document.documentElement; r.lang = l; r.dir = l === 'ar' ? 'rtl' : 'ltr'; document.title = t.title;
+        for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t]; $('q').placeholder = t.search;
+        $('h1').innerHTML = l === 'ar' ? 'نور' : 'Nūr<span>نور</span>'; $('lang').textContent = t.other; $('lang').lang = t.otherLang; board.setAttribute('aria-label', t.board);
+        levels(); if (st) {setChap(); hintText(); if (cur < 6) render(); else gRender(); if (!$('won').hidden) wonText(); if (!$('fin').hidden) finText(); refreshSide(); if (location.hash === '#admin') {route()} } else $('chap').textContent = t.sub;
+        try {localStorage.setItem('nur-lang', l)} catch (e) { }
+      }
+      const board = document.getElementById('board');
+      const $ = id => document.getElementById(id);
+      let st, busy = false, found = [];
+      const slotEl = [0, 1, 2, 3].map(i => {const d = document.createElement('div'); d.className = 'slot'; d.dataset.i = i; board.appendChild(d); return d});
+
+      function load(n) {
+        const ch = CH[n]; st = {ch: n, t0: performance.now(), done: false, slots: [null, null, null, null], cards: {}};
+        ch.setup.forEach((s, i) => {if (s) {st.cards[s[0]] = {id: s[0], scene: s[1], rot: s[2] || 0}; st.slots[i] = s[0]} });
+        setChap(); $('hinttxt').textContent = ''; board.classList.remove('hint'); render();
+      }
+
+      const svgFor = (c, scene) => {
+        const sc = SC[scene || c.scene]; const hs = (sc.hs || []).map(h => `<circle class="glint" cx="${h.x}" cy="${h.y}" r="${h.r * .7}"/>`).join('');
+        return `<svg class="art" viewBox="0 0 300 300" aria-hidden="true">${sc.draw(c)}${hs}</svg>`
+      };
+      function render() {
+        slotEl.forEach((el, i) => {
+          const id = st.slots[i]; el.classList.toggle('empty', !id); el.classList.remove('lifted', 'over');
+          if (!id) {el.innerHTML = ''; el.setAttribute('aria-label', T[L].empty); return }
+          const c = st.cards[id], sc = SC[c.scene]; el.innerHTML = svgFor(c) + (sc.up ? `<button class="out" data-i="${i}" aria-label="${T[L].back}">⤺</button>` : '');
+        })
+        const p0 = Math.floor(st.ch / 3) * 3; $('letters').innerHTML = CH.slice(p0, p0 + 3).map((ch, k) => {const i = p0 + k; return `<div class="lt ${found[i] ? 'on' : ''}" title="${ch.lname[L]}"><b>${found[i] ? ch.letter : ''}</b></div>`}).join('');
+      }
+
+      function zoom(i, c, to, ox, oy, dir) {
+        if (reduce) {c.scene = to; render(); check(); return }
+        busy = true; const a = slotEl[i].querySelector('.art');
+        a.style.transformOrigin = `${ox / 3}% ${oy / 3}%`; a.style.transition = 'transform .42s ease-in,opacity .42s ease-in'; a.style.transform = `scale(${dir > 0 ? 3.2 : .4})`; a.style.opacity = 0;
+        setTimeout(() => {
+          c.scene = to; render(); const n = slotEl[i].querySelector('.art'); n.style.transition = 'none'; n.style.transform = `scale(${dir > 0 ? .45 : 2.4})`; n.style.opacity = 0; n.getBoundingClientRect();
+          n.style.transition = 'transform .45s ease-out,opacity .45s ease-out'; n.style.transform = ''; n.style.opacity = ''; setTimeout(() => {busy = false; check()}, 460)
+        }, 420)
+      }
+
+      function turn(i, c) {busy = true; const done = () => {c.rot = ((c.rot || 0) + 1) % 4; render(); busy = false; check()}; if (reduce) return done(); const a = slotEl[i].querySelector('.art'); a.style.transition = 'transform .28s ease'; a.style.transform = 'rotate(90deg)'; setTimeout(done, 290)}
+      function check() {
+        if (st.done) return; const ch = CH[st.ch]; if (!ch.check(st)) return; st.done = true; markDone(st.ch, (performance.now() - st.t0) / 1000, 0, 3); render();
+        setTimeout(() => {wonText(); $('won').hidden = false; $('next').focus()}, reduce ? 300 : 2000)
+      }
+      function wonText() {if (cur >= 6) {const k = cur - 6; $('wonL').textContent = GL[k]; $('wonT').textContent = L === 'ar' ? `انكشف حرف ${GN.ar[k]}` : `${GN.en[k]} is revealed`; $('wonP').textContent = `${T[L].moves}: ${gs.moves} · ${T[L].time}: ${mmss(gs.secs)} · ${'★'.repeat(gs.stars)}${'☆'.repeat(3 - gs.stars)}`; return } const ch = CH[st.ch]; $('wonL').textContent = ch.letter; $('wonT').textContent = L === 'ar' ? `انكشف حرف ${ch.lname.ar}` : `${ch.lname.en} is revealed`; $('wonP').textContent = T[L][st.ch % 3 < 2 ? 'more' : 'all']}
+      function finText() {if (cur >= 19) {$('finW').textContent = T[L].doneWord; $('finV').textContent = GL; $('finT').textContent = T[L].allDone; $('again').textContent = T[L].again; return } const p = Math.floor(st.ch / 3); $('finW').textContent = p ? 'قلم' : 'نور'; $('finV').textContent = p ? 'نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ' : 'ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ'; $('finT').textContent = T[L]['v' + p]; $('again').textContent = T[L][p ? 'cont3' : 'cont2']}
+      function levels() {$('lv').innerHTML = [...Array(20)].map((_, i) => `<button data-c="${i}" ${gateReason(i) ? 'disabled' : ''}><span>${i + 1} · ${i < 6 ? CH[i].name[L] : T[L].genName + ' ' + GL[i - 6]}</span><small>${found[i] ? '✓ ' : ''}${T[L].diff[TIER(i)]}</small></button>`).join('')}
+      function setChap() {const nm = cur < 6 ? CH[cur].name[L] : T[L].genName + ' ' + GL[cur - 6]; $('chap').textContent = L === 'ar' ? `المستوى ${cur + 1} من 20 · ${nm} · ${T.ar.diff[TIER(cur)]}` : `Level ${cur + 1} of 20 · ${nm} · ${T.en.diff[TIER(cur)]}`}
+
+      /* ---------- pointer: tap to zoom, drag to move, drag inside a frame to lift ---------- */
+      let drag = null;
+      const slotAt = (x, y) => slotEl.findIndex(el => {const r = el.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom});
+      board.addEventListener('pointerdown', e => {
+        if (busy || st.done || e.target.closest('.out')) return; const el = e.target.closest('.slot'); if (!el) return;
+        const i = +el.dataset.i, id = st.slots[i]; if (!id) return; const c = st.cards[id], sc = SC[c.scene], r = el.getBoundingClientRect();
+        const vx = (e.clientX - r.left) / r.width * 300, vy = (e.clientY - r.top) / r.height * 300, p = sc.peel;
+        drag = {i, c, r, vx, vy, x0: e.clientX, y0: e.clientY, moving: false, peel: !!(p && !c.peeled && vx > p.x && vx < p.x + p.w && vy > p.y && vy < p.y + p.h)}; e.preventDefault()
+      });
+      addEventListener('pointermove', e => {
+        if (!drag) return;
+        if (!drag.moving) {
+          if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 8) return; drag.moving = true;
+          const g = document.createElement('div'); g.className = 'ghost'; g.style.width = drag.r.width + 'px'; g.style.height = drag.r.height + 'px';
+          g.innerHTML = drag.peel ? svgFor({}, SC[drag.c.scene].peel.make) : svgFor(drag.c); document.body.appendChild(g); drag.g = g;
+          if (drag.peel) {drag.c.peeled = 1; render()} else slotEl[drag.i].classList.add('lifted')
+        }
+        drag.g.style.left = (e.clientX - drag.r.width * drag.vx / 300) + 'px'; drag.g.style.top = (e.clientY - drag.r.height * drag.vy / 300) + 'px';
+        const j = slotAt(e.clientX, e.clientY); slotEl.forEach((el, k) => el.classList.toggle('over', k === j && k !== drag.i))
+      });
+      addEventListener('pointerup', e => {
+        if (!drag) return; const d = drag; drag = null;
+        if (!d.moving) {const sc = SC[d.c.scene]; for (const h of sc.hs || []) if (Math.hypot(d.vx - h.x, d.vy - h.y) <= h.r) {if (h.act === 'rot') {turn(d.i, d.c); return } zoom(d.i, d.c, h.to, h.x, h.y, 1); return } return }
+        d.g.remove(); const j = slotAt(e.clientX, e.clientY);
+        if (d.peel) {
+          const make = SC[d.c.scene].peel.make;
+          if (j >= 0 && j !== d.i && !st.slots[j]) {st.cards[make] = {id: make, scene: make}; st.slots[j] = make}
+          else if (j >= 0 && st.slots[j] && SC[st.cards[st.slots[j]].scene].accept?.[make]) st.cards[st.slots[j]].scene = SC[st.cards[st.slots[j]].scene].accept[make];
+          else d.c.peeled = 0;
+          render(); check(); return
+        }
+        if (j >= 0 && j !== d.i) {
+          const t = st.slots[j], tc = t && st.cards[t], acc = tc && SC[tc.scene].accept?.[d.c.scene];
+          if (acc) {tc.scene = acc; st.slots[d.i] = null; delete st.cards[d.c.id]} else {st.slots[j] = d.c.id; st.slots[d.i] = t}
+        }
+        render(); check()
+      });
+      addEventListener('pointercancel', () => {if (drag) {drag.g?.remove(); if (drag.peel) drag.c.peeled = 0; drag = null; render()} });
+      board.addEventListener('click', e => {const b = e.target.closest('.out'); if (!b || busy || st.done) return; const i = +b.dataset.i, c = st.cards[st.slots[i]]; zoom(i, c, SC[c.scene].up, 150, 150, -1)});
+
+      $('begin').onclick = () => {const n = Math.max(0, allowedMax()); if (n !== cur || (cur < 6 ? st.done : gs?.done)) startLevel(n); else $('intro').hidden = true};
+      $('lv').onclick = e => {const b = e.target.closest('button'); if (!b || b.disabled) return; startLevel(+b.dataset.c)};
+      $('gateB').onclick = () => {$('gate').hidden = true; levels(); $('intro').hidden = false};
+      $('chapters').onclick = () => {levels(); $('intro').hidden = false};
+      $('next').onclick = () => {$('won').hidden = true; if ((cur < 6 && cur % 3 === 2) || cur === 19) {finText(); $('fin').hidden = false} else startLevel(cur + 1)};
+      $('again').onclick = () => {$('fin').hidden = true; startLevel(cur >= 19 ? 0 : cur < 3 ? 3 : 6)};
+      const hintText = () => {const on = (cur < 6 ? board : gb).classList.contains('hint'); $('hinttxt').textContent = on ? (cur < 6 ? CH[cur].hint[L] : T[L].genHint) : ''};
+      $('hint').onclick = () => {(cur < 6 ? board : gb).classList.toggle('hint'); hintText()};
+      $('reset').onclick = () => {if (!busy) {if (cur < 6) load(cur); else gLoad(cur)} };
+      $('dome').innerHTML = `<circle cx="150" cy="80" r="90" fill="url(#halo)"/><path d="M60,150V128C60,80 120,58 150,40C180,58 240,80 240,128V150Z" fill="${G}"/><path d="M60,150V128C60,80 120,58 150,40" fill="none" stroke="#fff1c4" stroke-width="2"/><rect x="148" y="16" width="4" height="26" fill="${G}"/>${cres(150, 12, 8, -20, '#fff1c4')}${[90, 120, 150, 180, 210].map(x => `<polygon points="${star8(x, 118, 7)}" fill="#7a4a10"/>`).join('')}`;
+      /* ---------- more text ---------- */
+      Object.assign(T.en, {
+        diff: ['Easy', 'Medium', 'Hard', 'Expert', 'Master'], chapters: 'Levels', reset: 'Restart level', cont3: 'Continue to level 7',
+        l5: 'From level 7 the ink channels grow: tap a tile to turn it, drag it to swap. Gold-framed tiles are fixed, and cloth hides a tile until you tap it.',
+        genName: 'Letter', genHint: 'Start from the inkwell and the paper and work inward. Gold-framed tiles are already right. Tap a cloth to see what it hides.',
+        moves: 'Moves', time: 'Time', revealed: 'is revealed', allDone: 'All twenty levels are complete.', doneWord: 'Well done',
+        joinT: 'Join the game', joinP: 'Enter the game code your teacher gave you, and choose a nickname.', code: 'Game code', nick: 'Nickname', joinB: 'Join', demoCode: 'Demo mode: the code is NUR123',
+        badCode: 'That game code is not right.', badNick: 'Choose a nickname of 2 to 20 letters.', netErr: 'Could not connect. Try again.',
+        blkT: 'Your account is paused', blkP: 'Ask your teacher to unblock you.', gateV: 'Ask your teacher to verify your account to unlock this level.', gateC: 'Your teacher has not opened this level yet.', gateO: 'Finish the levels before it first.', locked: 'Locked',
+        lbT: 'Leaderboard', lvlShort: 'Level', verified: 'Verified', pending: 'Waiting for verification', you: 'you',
+        admin: 'Teacher and admin panel', admT: 'Admin panel', toGame: 'Back to the game', logout: 'Sign out', email: 'Email', pw: 'Password', login: 'Sign in', notAdmin: 'This account is not an admin.',
+        setT: 'Game settings', gcode: 'Game code', maxL: 'Levels open to players (1 to 20)', unvM: 'Levels allowed before verification', save: 'Save', saved: 'Saved',
+        plT: 'Players', search: 'Search players', lvl: 'Level', starsH: 'Stars', timeH: 'Time played', lastH: 'Last active', statusH: 'Status', actH: 'Actions',
+        verify: 'Verify', unverify: 'Unverify', block: 'Block', unblock: 'Unblock', resetP: 'Reset progress', del: 'Delete', sure: 'Confirm?', details: 'Details', blockedS: 'Blocked', activeS: 'Active',
+        tP: 'Players', tV: 'Verified', tB: 'Blocked', tA: 'Average level', tT: 'Active today', demoMode: 'Demo mode: data stays in this browser, and the sample players are made up.', onlineMode: 'Live', none: 'No players yet.', levelStats: 'Level', secs: 's', never: 'never', ago: 'ago'
+      });
+      Object.assign(T.ar, {
+        diff: ['سهل', 'متوسط', 'صعب', 'خبير', 'أستاذ'], chapters: 'المستويات', reset: 'أعد المستوى', cont3: 'تابع إلى المستوى 7',
+        l5: 'من المستوى 7 تكبر سواقي الحبر: انقر على البلاطة لتُديرها، واسحبها لتبادلها. البلاطات ذات الإطار الذهبي ثابتة، والقماش يُخفي البلاطة حتى تنقر عليه.',
+        genName: 'حرف', genHint: 'ابدأ من المحبرة ومن الورقة واعمل نحو الوسط. البلاطات ذات الإطار الذهبي في مكانها الصحيح. انقر على القماش لترى ما تحته.',
+        moves: 'الحركات', time: 'الوقت', revealed: '', allDone: 'أكملتَ المستويات العشرين كلّها.', doneWord: 'أحسنت',
+        joinT: 'انضمّ إلى اللعبة', joinP: 'أدخل رمز اللعبة الذي أعطاك إيّاه معلّمك، واختر اسمًا مستعارًا.', code: 'رمز اللعبة', nick: 'الاسم المستعار', joinB: 'انضمّ', demoCode: 'وضع العرض: الرمز هو NUR123',
+        badCode: 'رمز اللعبة غير صحيح.', badNick: 'اختر اسمًا مستعارًا من 2 إلى 20 حرفًا.', netErr: 'تعذّر الاتصال. حاول مرة أخرى.',
+        blkT: 'حسابك موقوف', blkP: 'اطلب من معلّمك أن يرفع الإيقاف.', gateV: 'اطلب من معلّمك توثيق حسابك لفتح هذا المستوى.', gateC: 'لم يفتح معلّمك هذا المستوى بعد.', gateO: 'أكمل المستويات التي قبله أولًا.', locked: 'مُقفل',
+        lbT: 'لوحة المتصدّرين', lvlShort: 'المستوى', verified: 'موثّق', pending: 'بانتظار التوثيق', you: 'أنت',
+        admin: 'لوحة المعلّم والمشرف', admT: 'لوحة الإشراف', toGame: 'العودة إلى اللعبة', logout: 'تسجيل الخروج', email: 'البريد الإلكتروني', pw: 'كلمة المرور', login: 'دخول', notAdmin: 'هذا الحساب ليس مشرفًا.',
+        setT: 'إعدادات اللعبة', gcode: 'رمز اللعبة', maxL: 'المستويات المفتوحة للاعبين (1 إلى 20)', unvM: 'المستويات المسموحة قبل التوثيق', save: 'حفظ', saved: 'تمّ الحفظ',
+        plT: 'اللاعبون', search: 'ابحث عن لاعب', lvl: 'المستوى', starsH: 'النجوم', timeH: 'مدّة اللعب', lastH: 'آخر نشاط', statusH: 'الحالة', actH: 'الإجراءات',
+        verify: 'وثّق', unverify: 'ألغِ التوثيق', block: 'أوقف', unblock: 'ارفع الإيقاف', resetP: 'صفّر التقدّم', del: 'احذف', sure: 'متأكّد؟', details: 'التفاصيل', blockedS: 'موقوف', activeS: 'نشِط',
+        tP: 'اللاعبون', tV: 'موثّقون', tB: 'موقوفون', tA: 'متوسّط المستوى', tT: 'نشِطون اليوم', demoMode: 'وضع العرض: البيانات تبقى في هذا المتصفّح، واللاعبون النموذجيون غير حقيقيين.', onlineMode: 'مباشر', none: 'لا يوجد لاعبون بعد.', levelStats: 'المستوى', secs: 'ث', never: 'أبدًا', ago: 'مضت'
+      });
+      const GL = 'ابتثجحخدذزسشصض';
+      const GN = {en: ['Alif', 'Bāʾ', 'Tāʾ', 'Thāʾ', 'Jīm', 'Ḥāʾ', 'Khāʾ', 'Dāl', 'Dhāl', 'Zāy', 'Sīn', 'Shīn', 'Ṣād', 'Ḍād'], ar: ['الألف', 'الباء', 'التاء', 'الثاء', 'الجيم', 'الحاء', 'الخاء', 'الدال', 'الذال', 'الزاي', 'السين', 'الشين', 'الصاد', 'الضاد']};
+      const TIER = i => i < 4 ? 0 : i < 8 ? 1 : i < 13 ? 2 : i < 17 ? 3 : 4;
+      const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+      const mmss = s => {s = Math.max(0, Math.round(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0')};
+
+      /* ---------- backend: Supabase when configured, otherwise a demo kept in this browser ---------- */
+      const CFG = window.NUR_CONFIG || {};
+      const B = (() => {
+        const ls = {get: (k, d) => {try {const v = JSON.parse(localStorage.getItem(k)); return v ?? d} catch (e) {return d} }, set: (k, v) => {try {localStorage.setItem(k, JSON.stringify(v))} catch (e) { } }};
+        const recordLogic = (p, s, level, secs, moves, stars) => {
+          if (p.blocked) throw new Error('blocked'); const cap = Math.min(s.max_level, p.verified ? 20 : s.unverified_max);
+          if (level < 1 || level > cap || level > p.best + 1) throw new Error('level_locked');
+          const old = p.stats?.[level]?.st || 0, st = Math.max(old, Math.min(3, Math.max(1, stars)));
+          return {...p, best: Math.max(p.best, level), stars: p.stars - old + st, play_seconds: p.play_seconds + Math.min(Math.max(secs, 0), 7200), stats: {...p.stats, [level]: {s: secs, m: moves, st}}, last_active: new Date().toISOString()}
+        };
+        if (!(CFG.supabaseUrl && CFG.supabaseAnonKey)) {
+          const seed = () => {const p = [['Yasmine', 14, 1, 0], ['Adam', 11, 1, 0], ['Imran', 9, 0, 0], ['Salma', 7, 1, 0], ['Hamza', 4, 0, 1], ['Nour', 2, 0, 0]].map(([n, b, v, bl], i) => ({id: 's' + i, nickname: n, best: b, verified: !!v, blocked: !!bl, stars: b * 2 + i % 3, play_seconds: b * 150 + i * 41, stats: Object.fromEntries([...Array(b)].map((_, k) => [k + 1, {s: 60 + k * 25 + i * 7, m: k < 6 ? 0 : 12 + k * 3, st: 1 + (k + i) % 3}])), created_at: new Date(Date.now() - 864e5 * (i + 3)).toISOString(), last_active: new Date(Date.now() - 36e5 * (i * 5 + 1)).toISOString()})); ls.set('nur-demo-players', p); return p};
+          const all = () => ls.get('nur-demo-players', null) || seed(), save = p => ls.set('nur-demo-players', p);
+          const settings = () => ls.get('nur-demo-settings', {game_code: 'NUR123', max_level: 20, unverified_max: 6});
+          const me = () => {const id = ls.get('nur-demo-me', null); return id && all().find(p => p.id === id) || null};
+          return {
+            mode: 'demo',
+            async init() {return me()},
+            async join(code, nick) {
+              if (code.trim().toUpperCase() !== settings().game_code.toUpperCase()) throw new Error('bad_code'); if (nick.trim().length < 2 || nick.trim().length > 20) throw new Error('bad_nick');
+              const now = new Date().toISOString(), p = {id: 'me' + Date.now(), nickname: nick.trim(), best: 0, verified: false, blocked: false, stars: 0, play_seconds: 0, stats: {}, created_at: now, last_active: now}; save([...all(), p]); ls.set('nur-demo-me', p.id); return p
+            },
+            async rules() {const s = settings(); return {max_level: s.max_level, unverified_max: s.unverified_max}},
+            async record(level, secs, moves, stars) {const p = me(); if (!p) throw new Error('not_joined'); const n = recordLogic(p, settings(), level, secs, moves, stars); save(all().map(x => x.id === n.id ? n : x)); return n},
+            async leaderboard() {return all().filter(p => !p.blocked).sort((a, b) => b.best - a.best || b.stars - a.stars).slice(0, 10)},
+            async isAdmin() {return true}, async adminLogin() {return true},
+            async settings() {return settings()}, async saveSettings(s) {ls.set('nur-demo-settings', s)},
+            async players() {return all()}, async updatePlayer(id, patch) {save(all().map(p => p.id === id ? {...p, ...patch} : p))}, async deletePlayer(id) {save(all().filter(p => p.id !== id))}, async logout() { }
+          }
+        }
+        let sb = null;
+        const ready = new Promise((res, rej) => {
+          const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+          s.onload = () => {try {sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey); res()} catch (e) {rej(e)} }; s.onerror = () => rej(new Error('net')); document.head.appendChild(s)
+        });
+        const ok = ({data, error}) => {if (error) throw new Error(error.message || 'error'); return data};
+        const uid = async () => {await ready; const {data} = await sb.auth.getSession(); return data.session?.user?.id || null};
+        return {
+          mode: 'online',
+          async init() {const id = await uid(); if (!id) return null; return ok(await sb.from('players').select('*').eq('id', id).maybeSingle())},
+          async join(code, nick) {await ready; if (!await uid()) ok(await sb.auth.signInAnonymously()); return ok(await sb.rpc('join_game', {p_code: code, p_nick: nick}))},
+          async rules() {await ready; const d = ok(await sb.rpc('get_rules')); return Array.isArray(d) ? d[0] : d},
+          async record(level, secs, moves, stars) {await ready; return ok(await sb.rpc('record_level', {p_level: level, p_secs: Math.round(secs), p_moves: moves, p_stars: stars}))},
+          async leaderboard() {await ready; return ok(await sb.from('players').select('id,nickname,best,stars').eq('blocked', false).order('best', {ascending: false}).order('stars', {ascending: false}).limit(10))},
+          async isAdmin() {if (!await uid()) return false; return !!ok(await sb.rpc('is_admin'))},
+          async adminLogin(email, pw) {await ready; ok(await sb.auth.signInWithPassword({email, password: pw})); return this.isAdmin()},
+          async settings() {await ready; return ok(await sb.from('settings').select('*').eq('id', 1).single())},
+          async saveSettings(s) {await ready; ok(await sb.from('settings').update({game_code: s.game_code, max_level: s.max_level, unverified_max: s.unverified_max}).eq('id', 1))},
+          async players() {await ready; return ok(await sb.from('players').select('*').order('best', {ascending: false}))},
+          async updatePlayer(id, patch) {await ready; ok(await sb.from('players').update(patch).eq('id', id))},
+          async deletePlayer(id) {await ready; ok(await sb.from('players').delete().eq('id', id))},
+          async logout() {await ready; await sb.auth.signOut()}
+        }
+      })();
+
+      /* ---------- player state and level gating ---------- */
+      let player = null, rules = {max_level: 20, unverified_max: 20}, cur = 0, gs = null;
+      const allowedMax = () => Math.min(best, rules.max_level - 1, player && !player.verified ? rules.unverified_max - 1 : 19);
+      const gateReason = i => i > best ? 'gateO' : i > rules.max_level - 1 ? 'gateC' : (player && !player.verified && i > rules.unverified_max - 1) ? 'gateV' : null;
+      function showGate(i) {$('gateT').textContent = `${T[L].lvlShort} ${i + 1} · ${T[L].locked}`; $('gateP').textContent = T[L][gateReason(i)]; $('gate').hidden = false}
+      function startLevel(i) {
+        i = Math.max(0, Math.min(19, i)); if (gateReason(i)) {showGate(i); return }
+        cur = i; for (const id of ['won', 'fin', 'intro', 'gate']) $(id).hidden = true;
+        if (i < 6) {$('gboard').hidden = true; board.hidden = false; gs = null; load(i)} else {board.hidden = true; $('gboard').hidden = false; gLoad(i)}
+      }
+      async function markDone(i, secs, moves, stars) {
+        found[i] = 1; if (i + 1 > best) {best = i + 1; try {localStorage.setItem('nur-best', best)} catch (e) { } }
+        if (player) {try {player = await B.record(i + 1, secs, moves, stars); best = Math.max(best, player.best)} catch (e) { } refreshSide()} levels()
+      }
+      async function refreshSide() {
+        if (!player) {$('side').hidden = true; return } $('side').hidden = false;
+        $('meNick').textContent = player.nickname; $('meBadge').textContent = player.verified ? T[L].verified : T[L].pending; $('meBadge').className = 'badge ' + (player.verified ? 'ok' : 'wait');
+        $('meLvl').textContent = `${T[L].lvlShort} ${player.best}/20 · ★ ${player.stars}`;
+        try {const rows = await B.leaderboard(); $('lb').innerHTML = rows.map(r => `<li class="${r.id === player.id ? 'me' : ''}"><span>${esc(r.nickname)}${r.id === player.id ? ` (${T[L].you})` : ''}</span><span>${T[L].lvlShort} ${esc(r.best)} · ★ ${esc(r.stars)}</span></li>`).join('')} catch (e) { }
+      }
+
+      /* ---------- generated ink-channel levels 7 to 20 ---------- */
+      const gb = $('gboard');
+      const mul = a => () => {a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296};
+      const GB = {src: [1], snk: [3], str: [0, 2], crv: [0, 1]}, DR = [[-1, 0], [0, 1], [1, 0], [0, -1]];
+      const gEdges = t => GB[t.t].map(e => (e + t.rot) % 4);
+      function fitRot(type, set) {for (let r = 0; r < 4; r++) {const e = GB[type].map(x => (x + r) % 4); if (e.length === set.length && e.every(x => set.includes(x))) return r} return 0}
+      function gTrace(g) {
+        const N = g.N, s = g.cells.findIndex(t => t.t === 'src'); let pos = s, out = gEdges(g.cells[s])[0], seen = new Set([s]);
+        for (let k = 0; k < N * N; k++) {
+          const r = Math.floor(pos / N) + DR[out][0], c = pos % N + DR[out][1]; if (r < 0 || c < 0 || r >= N || c >= N) return false; const np = r * N + c, t = g.cells[np], inn = (out + 2) % 4;
+          if (t.veil || !gEdges(t).includes(inn) || seen.has(np)) return false; if (t.t === 'snk') return true; if (t.t === 'src') return false; out = gEdges(t).find(e => e !== inn); pos = np; seen.add(np)
+        } return false
+      }
+      function gMake(i) {
+        const k = i - 6, R = mul(1000 + i * 7919), N = k < 4 ? 3 : k < 9 ? 4 : 5, want = Math.max(4, Math.round(N * N * Math.min(.95, .55 + .03 * k)));
+        let path = []; for (let a = 0; a < 4000 && path.length < want; a++) {
+          let p = [Math.floor(R() * N * N)], used = new Set(p);
+          while (p.length < want) {const cur = p[p.length - 1], nb = DR.map(([dr, dc]) => {const r = Math.floor(cur / N) + dr, c = cur % N + dc; return r >= 0 && c >= 0 && r < N && c < N ? r * N + c : -1}).filter(x => x >= 0 && !used.has(x)); if (!nb.length) break; const n = nb[Math.floor(R() * nb.length)]; p.push(n); used.add(n)}
+          if (p.length > path.length) path = p
+        }
+        const dirTo = (a, b) => b - a === -N ? 0 : b - a === 1 ? 1 : b - a === N ? 2 : 3, cells = [];
+        path.forEach((p, j) => {
+          const e = []; if (j > 0) e.push(dirTo(p, path[j - 1])); if (j < path.length - 1) e.push(dirTo(p, path[j + 1]));
+          const t = j === 0 ? 'src' : j === path.length - 1 ? 'snk' : (Math.abs(e[0] - e[1]) === 2 ? 'str' : 'crv'); cells[p] = {t, rot: fitRot(t, e), path: 1, sp: p, sr: fitRot(t, e)}
+        });
+        for (let p = 0; p < N * N; p++)if (!cells[p]) cells[p] = {t: R() < .5 ? 'str' : 'crv', rot: Math.floor(R() * 4)};
+        const locks = k < 3 ? 2 : k < 6 ? 1 : 0, mid = path.slice(1, -1).sort(() => R() - .5); for (let j = 0; j < locks && j < mid.length; j++)cells[mid[j]].lock = 1;
+        let par = 0; for (const t of cells) if (!t.lock) {const r0 = t.rot; t.rot = Math.floor(R() * 4); if (t.path) {const need = t.t === 'str' ? ((r0 - t.rot) % 2 + 2) % 2 : ((r0 - t.rot) % 4 + 4) % 4; par += need} }
+        const free = cells.map((t, p) => t.lock ? -1 : p).filter(p => p >= 0), sw = k < 1 ? 0 : Math.round(N * N * Math.min(1, .15 + .07 * k));
+        for (let j = 0; j < sw; j++) {const a = free[Math.floor(R() * free.length)], b = free[Math.floor(R() * free.length)]; if (a !== b) {[cells[a], cells[b]] = [cells[b], cells[a]]; par += 1} }
+        const veils = k < 7 ? 0 : Math.min(N, k - 6); for (let j = 0; j < veils; j++) {const p = free[Math.floor(R() * free.length)]; if (!cells[p].lock) cells[p].veil = 1}
+        const g = {i, N, cells, par: Math.max(1, par), moves: 0, t0: performance.now(), done: false}; if (gTrace(g)) cells[free[0]].rot = (cells[free[0]].rot + 1) % 4; return g
+      }
+      const gEP = ['M50,50V0', 'M50,50H100', 'M50,50V100', 'M50,50H0'], gD = {src: gEP[1], snk: gEP[3], str: 'M50,0V100', crv: 'M50,0A50,50 0 0 0 100,50'};
+      function gSvg(t, ink, letter) {
+        const d = gD[t.t]; let inner = `<path d="${d}" stroke="${G}" stroke-width="16" fill="none"/><path d="${d}" stroke="#2a1d14" stroke-width="11" fill="none"/>` +
+          (ink ? `<path d="${d}" stroke="#120c18" stroke-width="5" fill="none" stroke-linecap="round" class="flowS"/>` : `<path d="${d}" stroke="#f3e4c0" stroke-opacity=".4" stroke-width="2" stroke-dasharray="1 5" fill="none" stroke-linecap="round"/>`);
+        if (t.t === 'src') inner += `<circle cx="50" cy="50" r="17" fill="#8a6a2a" stroke="#f0c96a" stroke-width="2"/><circle cx="50" cy="50" r="9" fill="#120c18"/>`;
+        if (t.t === 'snk') inner += `<rect x="30" y="30" width="40" height="40" fill="#f3e8cc" stroke="${G}" stroke-width="1.5"/>`;
+        return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="url(#z2)"/><rect width="100" height="100" fill="#0c1633" opacity=".62"/><g transform="rotate(${t.rot * 90} 50 50)">${inner}</g>` +
+          (t.t === 'snk' && ink ? `<text x="50" y="62" text-anchor="middle" font-family="Amiri,serif" font-weight="700" font-size="34" fill="#120c18">${letter}</text>` : '') +
+          (t.lock ? `<rect x="3" y="3" width="94" height="94" fill="none" stroke="${G}" stroke-width="4"/><polygon points="${star8(88, 12, 6)}" fill="${G}"/>` : '') +
+          (t.veil ? `<rect width="100" height="100" fill="#7a1e2a"/>${[25, 50, 75].map(x => `<path d="M${x},0C${x - 4},40 ${x + 4},70 ${x},100" stroke="#5a1220" stroke-width="2" fill="none"/>`).join('')}<path d="M0,3H100" stroke="${G}" stroke-width="4"/>` : '') + `</svg>`
+      }
+      function gLoad(i) {gs = gMake(i); setChap(); $('hinttxt').textContent = ''; gb.classList.remove('hint'); gRender()}
+      function gRender() {
+        const g = gs; gb.style.gridTemplate = `repeat(${g.N},1fr)/repeat(${g.N},1fr)`; gb.style.gap = g.N > 4 ? '4px' : '6px';
+        gb.innerHTML = g.cells.map((t, p) => `<div class="gc${t.lock ? ' lk' : ''}" data-p="${p}">${gSvg(t, g.done, GL[g.i - 6])}</div>`).join('');
+        $('letters').innerHTML = `<div class="lt ${found[g.i] ? 'on' : ''}" title="${GN[L][g.i - 6]}"><b>${found[g.i] ? GL[g.i - 6] : ''}</b></div><div class="mv">${T[L].moves}: ${g.moves}</div>`
+      }
+      let gd = null;
+      gb.addEventListener('pointerdown', e => {const el = e.target.closest('.gc'); if (!el || !gs || gs.done || busy) return; const p = +el.dataset.p, r = el.getBoundingClientRect(); gd = {p, r, x0: e.clientX, y0: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, moving: false}; e.preventDefault()});
+      addEventListener('pointermove', e => {
+        if (!gd) return; if (!gd.moving) {if (Math.hypot(e.clientX - gd.x0, e.clientY - gd.y0) < 8 || gs.cells[gd.p].lock) return; gd.moving = true; const g = document.createElement('div'); g.className = 'ghost'; g.style.width = gd.r.width + 'px'; g.style.height = gd.r.height + 'px'; g.innerHTML = gSvg(gs.cells[gd.p], false, ''); document.body.appendChild(g); gd.g = g; gb.children[gd.p].classList.add('lifted')}
+        gd.g.style.left = e.clientX - gd.ox + 'px'; gd.g.style.top = e.clientY - gd.oy + 'px'; const q = gAt(e.clientX, e.clientY);[...gb.children].forEach((c, k) => c.classList.toggle('over', k === q && k !== gd.p))
+      });
+      const gAt = (x, y) => [...gb.children].findIndex(el => {const r = el.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom});
+      addEventListener('pointerup', e => {
+        if (!gd) return; const d = gd; gd = null; const c = gs.cells;
+        if (!d.moving) {
+          const t = c[d.p]; if (t.veil) {t.veil = 0; gRender(); return } if (t.lock) return;
+          if (reduce) {t.rot = (t.rot + 1) % 4; gs.moves++; gRender(); gCheck(); return } busy = true; const s = gb.children[d.p].firstElementChild; s.style.transition = 'transform .2s ease'; s.style.transform = 'rotate(90deg)';
+          setTimeout(() => {t.rot = (t.rot + 1) % 4; gs.moves++; busy = false; gRender(); gCheck()}, 210); return
+        }
+        d.g.remove(); const q = gAt(e.clientX, e.clientY); if (q >= 0 && q !== d.p && !c[q].lock) {[c[q], c[d.p]] = [c[d.p], c[q]]; gs.moves++} gRender(); gCheck()
+      });
+      addEventListener('pointercancel', () => {if (gd) {gd.g?.remove(); gd = null; gRender()} });
+      function gCheck() {
+        const g = gs; if (g.done || !gTrace(g)) return; g.done = true; const secs = (performance.now() - g.t0) / 1000, stars = g.moves <= g.par * 1.3 + 2 ? 3 : g.moves <= g.par * 2 + 5 ? 2 : 1; g.stars = stars; g.secs = secs;
+        markDone(g.i, secs, g.moves, stars); gRender(); setTimeout(() => {wonText(); $('won').hidden = false; $('next').focus()}, reduce ? 300 : 1600)
+      }
+
+      /* ---------- join, blocked, admin ---------- */
+      $('joinF').onsubmit = async e => {
+        e.preventDefault(); $('jerr').textContent = ''; const btn = e.submitter; if (btn) btn.disabled = true;
+        try {player = await B.join($('jcode').value, $('jnick').value); best = Math.max(best, player.best); rules = await B.rules(); $('join').hidden = true; afterPlayer()}
+        catch (err) {const m = String(err.message || ''); $('jerr').textContent = T[L][m.includes('bad_code') ? 'badCode' : m.includes('bad_nick') ? 'badNick' : 'netErr']} finally {if (btn) btn.disabled = false}
+      };
+      function afterPlayer() {if (player.blocked) {$('blocked').hidden = false; return } best = Math.max(best, player.best || 0); for (let k = 0; k < player.best; k++)found[k] = 1; levels(); refreshSide()}
+      async function initPlayer() {try {player = await B.init(); if (player) {rules = await B.rules(); afterPlayer()} else {$('join').hidden = false; $('demoHint').textContent = B.mode === 'demo' ? T[L].demoCode : ''} } catch (e) {player = null} }
+      setInterval(() => {if (player && !document.hidden && location.hash !== '#admin') B.init().then(p => {if (p) {player = p; if (p.blocked) $('blocked').hidden = false; else {$('blocked').hidden = true; B.rules().then(r => {rules = r; levels()})} refreshSide()} }).catch(() => { })}, 20000);
+
+      let adminOn = false, plist = [], openRow = null;
+      async function route() {
+        const a = location.hash === '#admin'; $('admin').hidden = !a; document.querySelector('main').hidden = a; if (!a) return;
+        $('admMode').textContent = B.mode === 'demo' ? T[L].demoMode : T[L].onlineMode;
+        adminOn = await B.isAdmin().catch(() => false); $('admLogin').hidden = adminOn; $('admBody').hidden = !adminOn; $('admOut').hidden = !adminOn || B.mode === 'demo'; if (adminOn) loadAdmin()
+      }
+      addEventListener('hashchange', route);
+      $('admLogin').onsubmit = async e => {e.preventDefault(); $('aerr').textContent = ''; try {const ok = await B.adminLogin($('aemail').value, $('apw').value); if (!ok) {$('aerr').textContent = T[L].notAdmin; return } route()} catch (err) {$('aerr').textContent = String(err.message || T[L].netErr)} };
+      $('admOut').onclick = async () => {await B.logout(); player = null; route()};
+      async function loadAdmin() {try {const s = await B.settings(); $('sCode').value = s.game_code; $('sMax').value = s.max_level; $('sUnv').value = s.unverified_max} catch (e) { } refreshPlayers()}
+      $('setF').onsubmit = async e => {
+        e.preventDefault(); const s = {game_code: $('sCode').value.trim().toUpperCase(), max_level: Math.min(20, Math.max(1, +$('sMax').value)), unverified_max: Math.min(20, Math.max(1, +$('sUnv').value))};
+        try {await B.saveSettings(s); $('setMsg').textContent = T[L].saved; rules = {max_level: s.max_level, unverified_max: s.unverified_max}; levels()} catch (err) {$('setMsg').textContent = String(err.message)} setTimeout(() => $('setMsg').textContent = '', 2500)
+      };
+      async function refreshPlayers() {try {plist = await B.players()} catch (e) {plist = []} drawPlayers()}
+      const ago = t => {if (!t) return T[L].never; const m = Math.round((Date.now() - new Date(t)) / 60000); const v = m < 60 ? m + (L === 'ar' ? ' د' : ' min') : m < 1440 ? Math.round(m / 60) + (L === 'ar' ? ' س' : ' h') : Math.round(m / 1440) + (L === 'ar' ? ' ي' : ' d'); return L === 'ar' ? 'منذ ' + v : v + ' ' + T[L].ago};
+      function drawPlayers() {
+        const q = $('q').value.trim().toLowerCase(), rows = plist.filter(p => !q || String(p.nickname).toLowerCase().includes(q)), day = Date.now() - 864e5, t = T[L];
+        const n = plist.length, avg = n ? (plist.reduce((a, p) => a + (p.best || 0), 0) / n).toFixed(1) : '0';
+        $('tiles').innerHTML = [[t.tP, n], [t.tV, plist.filter(p => p.verified).length], [t.tB, plist.filter(p => p.blocked).length], [t.tA, avg], [t.tT, plist.filter(p => new Date(p.last_active) > day).length]].map(([k, v]) => `<div class="tile"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('');
+        $('pbody').innerHTML = rows.length ? rows.map(p => {
+          const id = esc(p.id); return `<tr data-id="${id}"><td data-l="${esc(t.nick)}"><input class="nk" value="${esc(p.nickname)}" maxlength="20" aria-label="${esc(t.nick)}"></td>
+  <td data-l="${esc(t.lvl)}"><div class="bar"><i style="width:${Math.min(100, (p.best || 0) * 5)}%"></i></div>${esc(p.best || 0)}/20</td><td data-l="${esc(t.starsH)}">★ ${esc(p.stars || 0)}</td><td data-l="${esc(t.timeH)}" class="num">${mmss(p.play_seconds)}</td><td data-l="${esc(t.lastH)}">${esc(ago(p.last_active))}</td>
+  <td data-l="${esc(t.statusH)}"><span class="badge ${p.verified ? 'ok' : 'wait'}">${esc(p.verified ? t.verified : t.pending)}</span>${p.blocked ? ` <span class="badge bad">${esc(t.blockedS)}</span>` : ''}</td>
+  <td data-l="${esc(t.actH)}" class="acts"><button data-a="ver">${esc(p.verified ? t.unverify : t.verify)}</button><button data-a="blk">${esc(p.blocked ? t.unblock : t.block)}</button><button data-a="det">${esc(t.details)}</button><button data-a="rst">${esc(t.resetP)}</button><button data-a="del">${esc(t.del)}</button></td></tr>` +
+            (openRow === p.id ? `<tr class="det"><td colspan="7">${Object.keys(p.stats || {}).length ? Object.entries(p.stats).sort((a, b) => a[0] - b[0]).map(([lv, s]) => `<span class="chip">${esc(t.levelStats)} ${esc(lv)}: ${mmss(s.s)} · ${esc(s.m)} ${esc(t.moves)} · ${'★'.repeat(Math.max(0, Math.min(3, +s.st || 0)))}</span>`).join('') : esc(t.none)}</td></tr>` : '')
+        }).join('') : `<tr><td colspan="7">${esc(t.none)}</td></tr>`
+      }
+      $('q').oninput = drawPlayers;
+      $('pbody').addEventListener('click', async e => {
+        const b = e.target.closest('button'); if (!b) return; const id = b.closest('tr').dataset.id, p = plist.find(x => String(x.id) === id); if (!p) return; const a = b.dataset.a;
+        if (a === 'det') {openRow = openRow === p.id ? null : p.id; drawPlayers(); return }
+        if ((a === 'del' || a === 'rst') && !b.dataset.sure) {b.dataset.sure = 1; b.textContent = T[L].sure; b.classList.add('warn'); return }
+        try {if (a === 'ver') await B.updatePlayer(p.id, {verified: !p.verified}); if (a === 'blk') await B.updatePlayer(p.id, {blocked: !p.blocked}); if (a === 'rst') await B.updatePlayer(p.id, {best: 0, stars: 0, play_seconds: 0, stats: {}}); if (a === 'del') await B.deletePlayer(p.id)} catch (err) { } refreshPlayers()
+      });
+      $('pbody').addEventListener('change', async e => {const i = e.target.closest('.nk'); if (!i) return; const id = i.closest('tr').dataset.id, v = i.value.trim(); if (v.length < 2 || v.length > 20) {i.value = plist.find(x => String(x.id) === id)?.nickname || ''; return } try {await B.updatePlayer(plist.find(x => String(x.id) === id).id, {nickname: v})} catch (err) { } refreshPlayers()});
+      setInterval(() => {if (adminOn && location.hash === '#admin' && !document.hidden && !document.activeElement?.classList.contains('nk')) refreshPlayers()}, 10000);
+
+      setLang(L);
+      $('lang').onclick = () => setLang(L === 'ar' ? 'en' : 'ar');
+      load(0); route(); initPlayer();
+    }
+  </script>
+</body>
+
+</html>
