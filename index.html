@@ -204,12 +204,27 @@ header{max-width:none;padding-inline:max(3vw,16px)}
 .ov{position:fixed;inset:0;z-index:60;border-radius:0;box-shadow:none;padding:calc(var(--hh,72px) + 12px) max(4vw,16px) max(28px,env(safe-area-inset-bottom));justify-content:safe center;background:radial-gradient(circle at 50% 35%,#16285efa,#070d22fc)}
 .ov>*{max-width:min(100%,760px)}
 body>header{position:relative;z-index:70}
+body>header{position:sticky;top:0;z-index:70;align-items:center;padding-block:10px;background:#070d22f2;border-bottom:1px solid #c08f3a66;margin-bottom:12px}
+body>header h1{font-size:30px}
+@media(max-width:700px),(max-height:560px){body>header{position:relative;padding-block:8px}body>header h1{font-size:24px}}
 @media(min-width:1000px) and (min-height:561px){
  main{display:grid;grid-template-columns:auto minmax(320px,1fr);grid-auto-rows:min-content;gap:14px 36px;align-items:start;padding:10px max(3vw,24px) 40px}
  .wrap{--s:min(calc(100vh - 110px),60vw,900px);grid-row:1/span 4}
  .hud,#hinttxt,.side{width:100%;--s:100%;max-width:none}
  .hud{margin-top:0}
 }
+
+/* v8: unified login card and header user area */
+#join .jcard{width:min(100%,560px);margin:0;padding:24px clamp(16px,4vw,32px);display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 20px 50px #0008}
+#join .jcard h2{font-size:clamp(26px,4vw,34px)}
+#join .frm{width:100%}
+#join{background:radial-gradient(circle at 50% 30%,#0f1d48fa,#070d22fd)}
+.hu{display:flex;align-items:center;gap:8px}.hu:empty{display:none}
+.huav{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid #c08f3a;overflow:hidden}.huav svg{width:30px;height:30px}
+.hun{color:var(--ink);max-width:12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icb{width:40px;min-height:40px;padding:0;border-radius:50%;justify-content:center}
+#acF{max-width:560px}
+@media(max-width:700px){.hun{display:none}.hu button span{display:none}.hu button{width:40px;padding:0;justify-content:center}}
 </style></head><body>
 <svg id="bgp" aria-hidden="true"><rect width="100%" height="100%" fill="url(#girih)"/></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
@@ -229,7 +244,7 @@ body>header{position:relative;z-index:70}
 </div>
 <div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="mhead"><h3 id="mT"></h3><button type="button" id="mX" class="mx">×</button></div><div id="mBody"></div></div></div>
 <div id="toast" class="toast" role="status" hidden></div>
-<header><h1 id="h1">Nūr<span>نور</span></h1><div class="hdr"><div class="chap" id="chap"></div><button type="button" class="langb"><i data-ic="globe"></i><span class="ln"></span></button><button type="button" id="snd" class="sndb"></button></div></header>
+<header><h1 id="h1">Nūr<span>نور</span></h1><div class="hdr"><div class="chap" id="chap"></div><div class="hu" id="hu"></div><button type="button" class="langb"><i data-ic="globe"></i><span class="ln"></span></button><button type="button" id="snd" class="sndb"></button></div></header>
 <main>
  <div class="wrap">
   <div id="board"></div>
@@ -241,7 +256,7 @@ body>header{position:relative;z-index:70}
    <div class="lv" id="lv"></div>
    <button class="pri" id="begin" data-t="begin"></button>
   </div>
-  <div class="ov" id="join" hidden><h2 data-t="joinT"></h2>
+  <div class="ov" id="join" hidden><div class="jcard card"><h2 data-t="joinT"></h2>
    <div class="seg" id="seg"><button type="button" data-m="guest"><i data-ic="user"></i><span data-t="mGuest"></span></button><button type="button" data-m="register"><i data-ic="mail"></i><span data-t="mReg"></span></button><button type="button" data-m="login"><i data-ic="out"></i><span data-t="mLogin"></span></button></div>
    <p id="joinP"></p>
    <form id="joinF" class="frm" novalidate>
@@ -251,7 +266,7 @@ body>header{position:relative;z-index:70}
     <label class="f-acct"><span data-t="pw"></span><input id="jpw" type="password" autocomplete="current-password"></label>
     <div class="f-av"><span class="small" data-t="avT"></span><div id="avs"></div></div>
     <div class="f-av"><span class="small" data-t="subjT"></span><div class="subs" id="subs"></div></div>
-    <p class="err" id="jerr" aria-live="polite"></p><button class="pri" id="jgo"><span id="jgoT"></span></button><p class="small" id="demoHint"></p></form></div>
+    <p class="err" id="jerr" aria-live="polite"></p><button class="pri" id="jgo"><span id="jgoT"></span></button><p class="small" id="demoHint"></p></form></div></div>
   <div class="ov" id="blocked" hidden><h2 data-t="blkT"></h2><p data-t="blkP"></p></div>
   <div class="ov" id="gate" hidden><h2 id="gateT"></h2><p id="gateP"></p><button class="pri" id="gateB"><i data-ic="grid"></i><span data-t="chapters"></span></button></div>
   <div class="ov" id="won" hidden><div class="big" id="wonL"></div><h2 id="wonT"></h2><p id="wonP"></p><div class="lesson" id="lesson"></div><button class="pri" id="next"><span data-t="next"></span><i data-ic="play"></i></button></div>
@@ -273,8 +288,8 @@ body>header{position:relative;z-index:70}
 </main>
 <section id="admin" hidden>
  <nav class="anav" data-ta="admT">
-  <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><b data-t="admT"></b><span id="admMode" class="badge ok"></span><span class="ver small">v7 · 2026-12-06</span></div>
-  <div class="tabs" id="atabs" hidden><button data-v="ov"><i data-ic="chart"></i><span data-t="navOv"></span></button><button data-v="pl"><i data-ic="users"></i><span data-t="plT"></span></button><button data-v="st"><i data-ic="gear"></i><span data-t="setT"></span></button></div>
+  <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><b data-t="admT"></b><span id="admMode" class="badge ok"></span><span class="ver small">v8 · 2026-12-06</span></div>
+  <div class="tabs" id="atabs" hidden><button data-v="ov"><i data-ic="chart"></i><span data-t="navOv"></span></button><button data-v="pl"><i data-ic="users"></i><span data-t="plT"></span></button><button data-v="st"><i data-ic="gear"></i><span data-t="setT"></span></button><button data-v="ac"><i data-ic="user"></i><span data-t="myAcc"></span></button></div>
   <div class="aright"><button type="button" class="langb"><i data-ic="globe"></i><span class="ln"></span></button>
    <a href="#" class="nbtn"><i data-ic="back"></i><span data-t="toGame"></span></a><button id="admOut" hidden><i data-ic="out"></i><span data-t="logout"></span></button></div>
  </nav>
@@ -286,11 +301,12 @@ body>header{position:relative;z-index:70}
     <div class="cols"><div class="card"><h3><i data-ic="book"></i><span data-t="bySubj"></span></h3><div id="subTiles"></div></div><div class="card"><h3><i data-ic="clock"></i><span data-t="recentT"></span></h3><ul id="recent" class="recent"></ul></div></div></div>
    <div id="vPl" hidden><div class="card"><div class="row"><h3><i data-ic="users"></i><span data-t="plT"></span></h3><div class="row"><button type="button" id="fsubB"><i data-ic="book"></i><span id="fsubT"></span></button><input id="q" type="search" data-tp="search" data-ta="search"></div></div>
     <div class="scroll"><table class="stack"><thead><tr><th data-t="nick"></th><th data-t="acct"></th><th data-t="subjH"></th><th data-t="lvl"></th><th data-t="timeH"></th><th data-t="lastH"></th><th data-t="statusH"></th><th data-t="actH"></th></tr></thead><tbody id="pbody"></tbody></table></div></div></div>
+   <form id="acF" class="card frm" hidden><h3><i data-ic="user"></i><span data-t="myAcc"></span></h3><label><span data-t="dispN"></span><input id="acN" maxlength="40" autocomplete="name"></label><label><span data-t="email"></span><input id="acE" type="email" autocomplete="email"></label><label><span data-t="newPw"></span><input id="acP" type="password" minlength="6" autocomplete="new-password"></label><label><span data-t="newPw2"></span><input id="acP2" type="password" autocomplete="new-password"></label><div class="row"><button class="pri"><i data-ic="save"></i><span data-t="save"></span></button><span id="acMsg" class="small" aria-live="polite"></span></div></form>
    <form id="setF" class="card frm" hidden><h3><i data-ic="gear"></i><span data-t="setT"></span></h3><label><span data-t="gcode"></span><input id="sCode" maxlength="12" required></label><label><span data-t="maxL"></span><input id="sMax" type="number" min="1" max="20" required></label><label><span data-t="unvM"></span><input id="sUnv" type="number" min="1" max="20" required></label><label class="chk"><input id="sOrd" type="checkbox" checked><span data-t="inOrder"></span></label><div class="row"><button class="pri"><i data-ic="save"></i><span data-t="save"></span></button><span id="setMsg" class="small" aria-live="polite"></span></div></form>
   </div>
  </div>
 </section>
-<footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v7 · 2026-12-06</span></footer>
+<footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v8 · 2026-12-06</span></footer>
 <script src="config.js"></script>
 <script>
 {
@@ -462,7 +478,7 @@ let L='ar',best=0;try{best=Math.min(19,+localStorage.getItem('nur-best')||0)}cat
 try{L=localStorage.getItem('nur-lang')||'ar'}catch(e){}if(!['ar','en','nl'].includes(L))L='ar';
 function setLang(l){L=l;const t=T[l],r=document.documentElement;r.lang=l;r.dir=l==='ar'?'rtl':'ltr';document.title=t.title;
  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t[e.dataset.t];$('q').placeholder=t.search;$('fsubT').textContent=fsub?t['s_'+fsub]:t.allSubj;
- $('h1').innerHTML=l==='ar'?'نور':'Nūr<span>نور</span>';document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t[e.dataset.tp]);document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.ta]));document.querySelectorAll('.langb .ln').forEach(e=>e.textContent=LANGS[l]);document.querySelectorAll('.langb').forEach(b=>b.setAttribute('aria-label',t.langL));if(typeof SFX!=='undefined')sndIcon();board.setAttribute('aria-label',t.board);
+ $('h1').innerHTML=l==='ar'?'نور':'Nūr<span>نور</span>';document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t[e.dataset.tp]);document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.ta]));document.querySelectorAll('.langb .ln').forEach(e=>e.textContent=LANGS[l]);document.querySelectorAll('.langb').forEach(b=>b.setAttribute('aria-label',t.langL));if(typeof SFX!=='undefined')sndIcon();if(typeof drawHU==='function')try{drawHU()}catch(e){}board.setAttribute('aria-label',t.board);
  levels();if(st){setChap();hintText();if(cur<6)render();else gRender();if(!$('won').hidden)wonText();if(!$('fin').hidden)finText();refreshSide();if(location.hash==='#admin'){route()}}else $('chap').textContent=t.sub;
  if(!$('join').hidden)setMode(jm);try{localStorage.setItem('nur-lang',l)}catch(e){}}
 const board=document.getElementById('board');
@@ -681,7 +697,7 @@ for(const [k,a,e,n] of [
  ['spGo','بسم الله، لنبدأ','Bismillah, let’s begin','Bismillah, laten we beginnen'],['spSkip','تخطَّ','Skip','Overslaan'],['spListen','استمع إلى البسملة','Listen to the Basmala','Luister naar de basmala'],
  ['inOrder','يجب إكمال المستويات بالترتيب','Players must finish levels in order','Spelers moeten de niveaus op volgorde spelen']])
  {T.ar[k]=a;T.en[k]=e;T.nl[k]=n}
-const friendlyErr=(m,t)=>/anonymous/i.test(m)?t.anonOff:/(does not exist|could not find the function|schema cache|permission denied)/i.test(m)?t.dbOld:/not_admin/.test(m)?t.notAdm:/failed to fetch|network|net$/i.test(m)?t.netErr:'';
+const friendlyErr=(m,t)=>/email address .*(is invalid|not authorized)|email_address_invalid|not authorized/i.test(m)?t.mailRej:/rate limit/i.test(m)?t.mailRate:/anonymous/i.test(m)?t.anonOff:/(does not exist|could not find the function|schema cache|permission denied)/i.test(m)?t.dbOld:/not_admin/.test(m)?t.notAdm:/failed to fetch|network|net$/i.test(m)?t.netErr:'';
 function showErr(x){const m=String(x?.message||x||''),t=T[L];const el=$('toast');el.textContent=friendlyErr(m,t)||m;el.hidden=false;clearTimeout(showErr.h);showErr.h=setTimeout(()=>el.hidden=true,7000)}
 for(const [k,a,e,n] of [['anonOff','الدخول كضيف غير مفعّل في Supabase. فعّل «Allow anonymous sign-ins».','Guest sign-in is turned off in Supabase. Turn on “Allow anonymous sign-ins”.','Inloggen als gast staat uit in Supabase. Zet “Allow anonymous sign-ins” aan.'],
  ['dbOld','قاعدة البيانات غير محدّثة: شغّل ملف schema.sql من جديد في Supabase.','The database is out of date: run schema.sql again in Supabase.','De database is verouderd: voer schema.sql opnieuw uit in Supabase.'],
@@ -727,7 +743,7 @@ const B=(()=>{
    async leaderboard(){return all().filter(p=>p.joined&&!p.blocked).sort((a,b)=>b.best-a.best||b.stars-a.stars).slice(0,10)},
    async isAdmin(){return true},async adminLogin(){return true},
    async settings(){return settings()},async saveSettings(s){ls.set('nur-demo-settings',s)},
-   async players(){return all()},async updatePlayer(id,patch){save(all().map(p=>p.id===id?{...p,...patch}:p))},async deletePlayer(id){save(all().filter(p=>p.id!==id))},async logout(){ls.del('nur-demo-me')}}}
+   async players(){return all()},async updatePlayer(id,patch){save(all().map(p=>p.id===id?{...p,...patch}:p))},async deletePlayer(id){save(all().filter(p=>p.id!==id))},async logout(){ls.del('nur-demo-me')},async myAccount(){return ls.get('nur-demo-acc',{email:'admin@example.com',name:'Admin'})},async updateAccount(a){const c=ls.get('nur-demo-acc',{email:'admin@example.com',name:'Admin'});ls.set('nur-demo-acc',{email:a.email||c.email,name:a.name??c.name});return {}}}}
  let sb=null;
  const ready=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';
   s.onload=()=>{try{sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);res()}catch(e){rej(e)}};s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)});
@@ -736,7 +752,7 @@ const B=(()=>{
  const api={mode:'online',
   async init(){const id=await uid();if(!id)return null;return ok(await sb.from('players').select('*').eq('id',id).maybeSingle())},
   async checkCode(code){await ready;if(!ok(await sb.rpc('check_code',{p_code:code})))throw new Error('bad_code')},
-  async join(code,nick,av,sub){await ready;okNick(nick.trim());return ok(await sb.rpc('join_game',{p_code:code,p_nick:nick,p_avatar:av,p_subject:sub}))},
+  async join(code,nick,av,sub){await ready;okNick(nick.trim());const p=ok(await sb.rpc('join_game',{p_code:code,p_nick:nick,p_avatar:av,p_subject:sub}));try{await sb.auth.updateUser({data:{display_name:nick.trim(),nickname:nick.trim()}})}catch(e){}return p},
   async guest(code,nick,av,sub){okNick(nick.trim());await api.checkCode(code);if(!await uid())ok(await sb.auth.signInAnonymously());return api.join(code,nick,av,sub)},
   async register(email,pw,code,nick,av,sub){okNick(nick.trim());await api.checkCode(code);
    const d=ok(await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:location.origin+location.pathname}}));
@@ -755,20 +771,24 @@ const B=(()=>{
   async players(){await ready;return ok(await sb.rpc('admin_players'))},
   async updatePlayer(id,patch){await ready;ok(await sb.rpc('admin_update_player',{p_id:id,p_patch:patch}))},
   async deletePlayer(id){await ready;ok(await sb.rpc('admin_delete_user',{p_id:id}))},
-  async logout(){await ready;await sb.auth.signOut()}};
+  async logout(){await ready;await sb.auth.signOut()},
+  async myAccount(){await ready;const {data}=await sb.auth.getUser();const u=data.user||{};return {email:u.email||'',name:u.user_metadata?.display_name||''}},
+  async updateAccount(a){await ready;const cur=await api.myAccount(),q={data:{display_name:a.name}};if(a.email&&a.email!==cur.email)q.email=a.email;if(a.password)q.password=a.password;ok(await sb.auth.updateUser(q));return {emailSent:!!q.email}}};
  return api})();
 
 /* ---------- player state and level gating ---------- */
 let player=null,rules={max_level:20,unverified_max:20},cur=0,gs=null;
-const allowedMax=()=>Math.min(best,rules.max_level-1,player&&!player.verified?rules.unverified_max-1:19);
-const gateReason=i=>(rules.in_order!==false&&i>best)?'gateO':i>rules.max_level-1?'gateC':(player&&!player.verified&&i>rules.unverified_max-1)?'gateV':null;
+let isAdm=false;const allowedMax=()=>Math.min(best,rules.max_level-1,player&&!player.verified&&!isAdm?rules.unverified_max-1:19);
+const gateReason=i=>(rules.in_order!==false&&i>best)?'gateO':i>rules.max_level-1?'gateC':(player&&!player.verified&&!isAdm&&i>rules.unverified_max-1)?'gateV':null;
 function showGate(i){SFX.play('nope');pollMe();$('gateT').textContent=`${T[L].lvlShort} ${i+1} · ${T[L].locked}`;const gr=gateReason(i);$('gateP').textContent=T[L][gr]+(gr==='gateV'?' '+T[L].gateV2:'');$('gate').hidden=false}
 function startLevel(i){i=Math.max(0,Math.min(19,i));if(gateReason(i)){showGate(i);return}
  cur=i;for(const id of ['won','fin','intro','gate'])$(id).hidden=true;
  if(i<6){$('gboard').hidden=true;board.hidden=false;gs=null;load(i)}else{board.hidden=true;$('gboard').hidden=false;gLoad(i)}}
 async function markDone(i,secs,moves,stars){found[i]=1;if(i+1>best){best=i+1;try{localStorage.setItem('nur-best',best)}catch(e){}}
  if(player){try{player=await B.record(i+1,secs,moves,stars);best=Math.max(best,player.best)}catch(e){showErr(e)}refreshSide()}levels()}
-async function refreshSide(){$('board').dataset.s=curSubj();$('gboard').dataset.s=curSubj();if(!player){$('side').hidden=true;return}$('side').hidden=false;
+function drawHU(){const t=T[L],h=$('hu');if(!h)return;if(player){h.innerHTML=`<span class="huav">${avatarSvg(player.avatar,30)}</span><b class="hun">${esc(player.nickname||'')}</b><button type="button" id="huOut" class="icb" title="${esc(t.logoutP)}" aria-label="${esc(t.logoutP)}">${ic('out')}</button>`;$('huOut').onclick=()=>$('outP').click()}
+ else{h.innerHTML=`<button type="button" data-hm="login">${ic('out')}<span>${esc(t.mLogin)}</span></button><button type="button" class="pri" data-hm="register">${ic('user')}<span>${esc(t.mReg)}</span></button>`;h.querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>{setMode(b.dataset.hm);$('join').hidden=false})}}
+async function refreshSide(){drawHU();$('board').dataset.s=curSubj();$('gboard').dataset.s=curSubj();if(!player){$('side').hidden=true;return}$('side').hidden=false;
  $('avme').innerHTML=avatarSvg(player.avatar,56);$('avme').setAttribute('aria-label',T[L].changeAv);$('avme').title=T[L].changeAv;
  $('meNick').textContent=player.nickname;$('meBadge').textContent=player.verified?T[L].verified:T[L].pending;$('meBadge').className='badge '+(player.verified?'ok':'wait');
  $('meLvl').textContent=`${T[L].lvlShort} ${player.best}/20 · ★ ${player.stars}`;drawSubs($('subs2'),player.subject||'islamic');
@@ -853,7 +873,7 @@ $('joinF').onsubmit=async e=>{e.preventDefault();const t=T[L],code=$('jcode').va
   player=p;rules=await B.rules();$('join').hidden=true;afterPlayer()}
  catch(x){const m=String(x.message||'');err(friendlyErr(m,t)||(m.includes('check_mail')?t.checkMail:m.includes('bad_code')?t.badCode:m.includes('bad_nick')?t.badNick:(m.includes('taken')||/already/i.test(m))?t.taken:m.includes('not confirmed')?t.unconf:m.includes('bad_login')?t.badLogin:/password/i.test(m)?t.pwShort:`${t.netErr} (${m})`))}
  finally{$('jgo').disabled=false}};
-function afterPlayer(){if(player.blocked){$('blocked').hidden=false;return}best=Math.max(best,player.best||0);for(const k of Object.keys(player.stats||{}))found[k-1]=1;levels();refreshSide()}
+function afterPlayer(){if(player.blocked){$('blocked').hidden=false;return}B.isAdmin().then(a=>{if(a&&B.mode==='online'){isAdm=true;levels()}}).catch(()=>{});best=Math.max(best,player.best||0);for(const k of Object.keys(player.stats||{}))found[k-1]=1;levels();refreshSide()}
 async function pollMe(){if(!player||document.hidden)return;try{const p=await B.init();if(!p)return;const was=player.verified;rules=await B.rules();player={...player,...p};
  if(p.blocked){$('blocked').hidden=false;return}if(p.verified&&!was){SFX.play('win');showMsg(T[L].nowVer);if(!$('gate').hidden&&!gateReason(cur))$('gate').hidden=true}levels();refreshSide()}catch(e){}}
 setInterval(pollMe,15000);addEventListener('focus',pollMe);
@@ -862,7 +882,7 @@ async function initPlayer(){try{player=await B.init();if(player){rules=await B.r
 $('avme').onclick=()=>{openModal(T[L].changeAv,null,null,null,box=>{drawAvs(box,player.avatar);box.onclick=async e=>{const b=e.target.closest('.avb');if(!b)return;closeModal();try{player=await B.setProfile({avatar:b.dataset.av})||player}catch(x){}refreshSide()}})};
 
 $('subs2').onclick=async e=>{const b=e.target.closest('.sub');if(!b)return;SFX.play('reveal');player.subject=b.dataset.sub;refreshSide();levels();if(cur>=6&&gs){gRender();setChap()}else if(cur<6)load(cur);try{player=await B.setProfile({subject:b.dataset.sub})||player}catch(x){showErr(x)}};
-$('outP').onclick=async()=>{try{await B.logout()}catch(e){}player=null;$('side').hidden=true;best=0;found=[];try{localStorage.removeItem('nur-best')}catch(e){}levels();setMode('guest');$('join').hidden=false};
+$('outP').onclick=async()=>{try{await B.logout()}catch(e){}player=null;$('side').hidden=true;best=0;found=[];try{localStorage.removeItem('nur-best')}catch(e){}levels();drawHU();setMode('guest');$('join').hidden=false};
 setInterval(()=>{if(player&&!document.hidden&&location.hash!=='#admin')B.init().then(p=>{if(p){player=p;if(p.blocked)$('blocked').hidden=false;else{$('blocked').hidden=true;B.rules().then(r=>{rules=r;levels()})}refreshSide()}}).catch(()=>{})},20000);
 
 /* ---------- admin: navbar with three views ---------- */
@@ -871,7 +891,11 @@ async function route(){const a=location.hash==='#admin';$('admin').hidden=!a;doc
  $('admMode').textContent=B.mode==='demo'?T[L].modeDemo:T[L].onlineMode;$('admMode').title=B.mode==='demo'?T[L].demoMode:'';$('demoNote').textContent=B.mode==='demo'?T[L].demoMode:'';
  adminOn=await B.isAdmin().catch(()=>false);$('admLogin').hidden=adminOn;$('admBody').hidden=!adminOn;$('atabs').hidden=!adminOn;$('admOut').hidden=!adminOn||B.mode==='demo';if(adminOn){showView(aview);loadAdmin()}}
 addEventListener('hashchange',route);
-function showView(v){aview=v;for(const [k,id] of [['ov','vOv'],['pl','vPl'],['st','setF']])$(id).hidden=k!==v;document.querySelectorAll('#atabs button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)})}
+function showView(v){aview=v;for(const [k,id] of [['ov','vOv'],['pl','vPl'],['st','setF'],['ac','acF']])$(id).hidden=k!==v;if(v==='ac')loadAcc();document.querySelectorAll('#atabs button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)})}
+async function loadAcc(){try{const a=await B.myAccount();$('acN').value=a.name||'';$('acE').value=a.email||'';$('acP').value='';$('acP2').value=''}catch(e){showErr(e)}}
+$('acF').onsubmit=async e=>{e.preventDefault();const t=T[L],m=$('acMsg'),pw=$('acP').value;m.textContent='';
+ if(!/^\S+@\S+\.\S+$/.test($('acE').value.trim())){m.textContent=t.badMail;return}if(pw&&pw.length<6){m.textContent=t.pwShort;return}if(pw!==$('acP2').value){m.textContent=t.pwMis;return}
+ try{const r=await B.updateAccount({name:$('acN').value.trim(),email:$('acE').value.trim(),password:pw});m.textContent=r&&r.emailSent?t.accMail:t.saved;$('acP').value='';$('acP2').value=''}catch(err){showErr(err)}};
 $('atabs').onclick=e=>{const b=e.target.closest('button');if(b)showView(b.dataset.v)};
 
 $('admLogin').onsubmit=async e=>{e.preventDefault();$('aerr').textContent='';try{const ok=await B.adminLogin($('aemail').value,$('apw').value);if(!ok){$('aerr').textContent=T[L].notAdmin;return}route()}catch(err){$('aerr').textContent=/invalid/i.test(err.message)?T[L].badLogin:String(err.message||T[L].netErr)}};
@@ -909,7 +933,12 @@ function showDet(p){const t=T[L];openModal(p.nickname||t.notJoined,null,null,nul
  `<h4>${esc(t.perLvl)}</h4>`+(st.length?`<table class="dt"><thead><tr><th>${esc(t.lvlShort)}</th><th>${esc(t.time)}</th><th>${esc(t.moves)}</th><th>★</th></tr></thead><tbody>${st.map(([lv,x])=>`<tr><td>${esc(lv)}</td><td>${mmss(x.s)}</td><td>${esc(x.m)}</td><td>${'★'.repeat(Math.max(0,Math.min(3,+x.st||0)))}</td></tr>`).join('')}</tbody></table>`:`<p class="small">${esc(t.none)}</p>`)+
  `<div class="dacts"><button type="button" data-d="ver">${ic(p.verified?'undo':'check')}<span>${esc(p.verified?t.unverify:t.verify)}</span></button><button type="button" data-d="blk">${ic(p.blocked?'check':'ban')}<span>${esc(p.blocked?t.unblock:t.block)}</span></button></div>`;
  b.onclick=async e=>{const x=e.target.closest('[data-d]');if(!x)return;const patch=x.dataset.d==='ver'?{verified:!p.verified}:{blocked:!p.blocked};try{await B.updatePlayer(p.id,patch);Object.assign(p,patch);showDet(p)}catch(err){showErr(err)}refreshPlayers()}})}
-for(const [k,a,e,n] of [['perLvl','نتائج كل مستوى','Results per level','Resultaten per niveau'],['joinedH','انضمّ في','Joined','Lid sinds'],['notAdm','هذا الحساب ليس مشرفًا. أضِفه إلى جدول admins.','This account is not an admin. Add it to the admins table.','Dit account is geen beheerder. Voeg het toe aan de tabel admins.'],
+for(const [k,a,e,n] of [['mailRej','رفض Supabase هذا البريد. بدون خادم بريد خاص، لا يرسل Supabase إلا إلى بريد أعضاء الفريق، ويرفض نطاقات تجريبية مثل example.com.','Supabase refused this email. Without your own email server, Supabase only sends to your team members’ addresses, and it refuses test domains such as example.com.','Supabase weigert dit e-mailadres. Zonder eigen mailserver stuurt Supabase alleen naar adressen van teamleden, en testdomeinen zoals example.com worden geweigerd.'],
+ ['mailRate','Supabase أرسل رسائل كثيرة. حاول بعد ساعة، أو أوقف «Confirm email».','Supabase has sent too many emails. Try again in an hour, or turn off “Confirm email”.','Supabase heeft te veel e-mails verstuurd. Probeer het over een uur opnieuw, of zet “Confirm email” uit.'],
+ ['myAcc','حسابي','My account','Mijn account'],['dispN','الاسم الظاهر','Display name','Weergavenaam'],['newPw','كلمة مرور جديدة (اتركها فارغة إن لم تُرد تغييرها)','New password (leave empty to keep it)','Nieuw wachtwoord (laat leeg om het te houden)'],
+ ['newPw2','أعد كتابة كلمة المرور الجديدة','Repeat the new password','Herhaal het nieuwe wachtwoord'],['pwMis','كلمتا المرور غير متطابقتين.','The passwords do not match.','De wachtwoorden komen niet overeen.'],
+ ['accMail','حُفظ. افتح بريدك الجديد لتأكيد تغيير العنوان.','Saved. Open your new email to confirm the address change.','Opgeslagen. Open je nieuwe e-mail om de wijziging te bevestigen.'],
+ ['perLvl','نتائج كل مستوى','Results per level','Resultaten per niveau'],['joinedH','انضمّ في','Joined','Lid sinds'],['notAdm','هذا الحساب ليس مشرفًا. أضِفه إلى جدول admins.','This account is not an admin. Add it to the admins table.','Dit account is geen beheerder. Voeg het toe aan de tabel admins.'],
  ['nowVer','تمّ توثيق حسابك! فُتحت مستويات جديدة.','Your account is verified! New levels are open.','Je account is geverifieerd! Nieuwe niveaus zijn open.'],
  ['gateV2','سيُفتح المستوى تلقائيًا بعد التوثيق، ابقَ في هذه الصفحة.','It opens by itself once you are verified, so you can stay on this page.','Het gaat vanzelf open zodra je bent geverifieerd, je kunt op deze pagina blijven.']]){T.ar[k]=a;T.en[k]=e;T.nl[k]=n}
 $('pbody').addEventListener('change',async e=>{const i=e.target.closest('.nk');if(!i)return;const id=i.closest('tr').dataset.id,p=plist.find(x=>String(x.id)===id),v=i.value.trim();if(!p)return;if(v.length<2||v.length>20){i.value=p.nickname||'';return}try{await B.updatePlayer(p.id,{nickname:v})}catch(err){showErr(err)}refreshPlayers()});
@@ -955,7 +984,7 @@ $('spAudio').onclick=()=>{try{spAudio.currentTime=0;spAudio.play().catch(()=>{})
 const closeSplash=()=>{$('splash').hidden=true;try{spAudio.pause()}catch(e){}try{sessionStorage.setItem('nur-splash','1')}catch(e){}};
 $('spGo').onclick=closeSplash;$('spSkip').onclick=closeSplash;
 try{if(sessionStorage.getItem('nur-splash')||location.hash==='#admin')$('splash').hidden=true}catch(e){}
-console.log('Nūr v7 · 2026-12-06');
+console.log('Nūr v8 · 2026-12-06');
 $('snd').onclick=()=>{SFX.set(!SFX.on);sndIcon();SFX.play('ui')};
 const setHH=()=>{const h=document.querySelector('body>header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};addEventListener('resize',setHH);new ResizeObserver(setHH).observe(document.querySelector('body>header'));
 fillIcons();

@@ -93,7 +93,7 @@ begin
            coalesce(p.created_at, u.created_at), coalesce(p.last_active, u.last_sign_in_at, u.created_at),
            u.email::text, coalesce(u.is_anonymous, false), p.id is not null
     from auth.users u left join players p on p.id = u.id
-    where not exists (select 1 from admins a where a.user_id = u.id)
+    where p.id is not null or not exists (select 1 from admins a where a.user_id = u.id)
     order by (p.id is not null) desc, coalesce(p.best, 0) desc, u.created_at desc;
 end $$;
 
@@ -122,7 +122,12 @@ create or replace function public.admin_delete_user(p_id uuid) returns void
 language plpgsql security definer set search_path = public as $$
 begin
   if not public.is_admin() then raise exception 'not_admin'; end if;
-  delete from auth.users where id = p_id and not exists (select 1 from admins where user_id = p_id);
+  if exists (select 1 from admins where user_id = p_id) then
+    -- An admin keeps their login: only their player profile and progress are removed.
+    delete from players where id = p_id;
+  else
+    delete from auth.users where id = p_id;
+  end if;
 end $$;
 
 -- What players may play: the level cap and the levels allowed before verification.
@@ -141,7 +146,7 @@ begin
   if not found then raise exception 'not_joined'; end if;
   if p.blocked then raise exception 'blocked'; end if;
   select * into s from settings where id = 1;
-  cap := least(s.max_level, case when p.verified then 20 else s.unverified_max end);
+  cap := least(s.max_level, case when p.verified or public.is_admin() then 20 else s.unverified_max end);
   if p_level < 1 or p_level > cap or (s.in_order and p_level > p.best + 1) then raise exception 'level_locked'; end if;
   old := coalesce((p.stats -> (p_level::text) ->> 'st')::int, 0);
   st := greatest(old, least(3, greatest(1, p_stars)));
