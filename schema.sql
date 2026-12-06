@@ -97,6 +97,26 @@ begin
     order by (p.id is not null) desc, coalesce(p.best, 0) desc, u.created_at desc;
 end $$;
 
+-- The admin changes a player: verify, block, rename or reset progress (added in update 4).
+create or replace function public.admin_update_player(p_id uuid, p_patch jsonb) returns public.players
+language plpgsql security definer set search_path = public as $$
+declare p players;
+begin
+  if not public.is_admin() then raise exception 'not_admin'; end if;
+  update players set
+    verified = coalesce((p_patch->>'verified')::boolean, verified),
+    blocked = coalesce((p_patch->>'blocked')::boolean, blocked),
+    nickname = case when char_length(trim(coalesce(p_patch->>'nickname',''))) between 2 and 20 then trim(p_patch->>'nickname') else nickname end,
+    best = coalesce((p_patch->>'best')::int, best),
+    stars = coalesce((p_patch->>'stars')::int, stars),
+    play_seconds = coalesce((p_patch->>'play_seconds')::int, play_seconds),
+    stats = coalesce(p_patch->'stats', stats)
+  where id = p_id
+  returning * into p;
+  if p.id is null then raise exception 'player_not_found'; end if;
+  return p;
+end $$;
+
 -- Deletes a player's account completely (never an admin).
 create or replace function public.admin_delete_user(p_id uuid) returns void
 language plpgsql security definer set search_path = public as $$
@@ -139,7 +159,12 @@ end $$;
 revoke all on function public.join_game(text, text, text, text), public.set_profile(text, text), public.get_rules(), public.record_level(int, int, int, int),
   public.is_admin(), public.admin_players(), public.admin_delete_user(uuid), public.check_code(text) from public, anon;
 grant execute on function public.join_game(text, text, text, text), public.set_profile(text, text), public.get_rules(), public.record_level(int, int, int, int),
-  public.is_admin(), public.admin_players(), public.admin_delete_user(uuid) to authenticated;
+  public.is_admin(), public.admin_players(), public.admin_delete_user(uuid), public.admin_update_player(uuid, jsonb) to authenticated;
+revoke execute on function public.admin_update_player(uuid, jsonb) from public, anon;
+-- Newer Supabase projects do not give tables to signed-in users by default, so grant what the game reads.
+grant select on public.players to authenticated;
+grant select, update on public.settings to authenticated;
+grant select on public.admins to authenticated;
 grant execute on function public.check_code(text) to anon, authenticated;
 
 alter table public.settings enable row level security;
