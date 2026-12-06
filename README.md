@@ -1,22 +1,23 @@
 # Nūr (نور): a panel puzzle game with player accounts and an admin panel
 
-The game is one web page (`index.html`). It has 20 levels in Arabic and English. Players join with a game code and a nickname, the way they do in Kahoot. Teachers and admins use `yoursite/#admin`.
+The game is one web page (`index.html`). It has 20 levels in Arabic, English and Dutch. Players join with a game code, as a **guest** (nickname only) or with an **email account** (keeps progress on any device). They choose an avatar and a subject: Islamic studies, Quran, Arabic or Hadith. Teachers and admins use `yoursite/#admin`.
 
 Until you fill in `config.js`, the game runs in **demo mode**. In demo mode, everything is saved only in the browser, and the admin panel shows sample players that are made up.
 
 ## Files
 - `index.html`: the game, the player panel and the admin panel
 - `config.js`: your Supabase keys go here
-- `schema.sql`: the database tables, the security rules and the server checks
+- `schema.sql`: the database tables, the security rules and the server checks. It's safe to run again after every update.
+- `icon.svg`, `icon-180.png`, `icon-192.png`, `icon-512.png` and `manifest.webmanifest`: the game icon
 
 ## Set up accounts (free Supabase plan, about 15 minutes)
 1. Create a free account at https://supabase.com, then click **New project**.
 2. Open **SQL Editor**, click **New query**, paste all of `schema.sql`, and click **Run**.
-3. Go to **Authentication > Sign In / Providers** and turn on **Allow anonymous sign-ins**. This lets kids play with just a nickname, with no email. To slow down spam accounts, also turn on CAPTCHA protection there.
+3. Go to **Authentication > Sign In / Providers** and turn on **Allow anonymous sign-ins**, so guests can play with just a nickname. For email accounts, go to **Authentication > URL Configuration** and set **Site URL** to your game's address, for example `https://yourname.github.io/nur/`. The confirmation email then links back to the game. If you'd rather skip email confirmation, turn off **Confirm email** under **Sign In / Providers > Email**.
 4. Go to **Authentication > Users > Add user** and create your admin account with your email and a password. Tick **Auto confirm**.
 5. Back in the SQL Editor, run this line with your email:
    `insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';`
-6. Open **Project Settings > API**. Copy the **Project URL** and the **anon public** key into `config.js`. The anon key is designed to be public. Never paste the `service_role` key.
+6. Open **Project Settings > API Keys**. Copy the **Publishable key** (it starts with `sb_publishable_`) into `config.js`. The legacy **anon** key also works. Get the **Project URL** from the **Connect** button at the top of the dashboard; it looks like `https://abcd1234.supabase.co`. These two values are safe to make public. Never paste the **Secret** key (`sb_secret_...`) or the `service_role` key.
 
 ## Put it online
 You can use any static host. These are free:
