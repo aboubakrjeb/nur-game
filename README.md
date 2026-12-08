@@ -3,7 +3,7 @@
 **Play:** https://aboubakrjeb.github.io/nur-game/
 **Code:** https://github.com/aboubakrjeb/nur-game
 
-The game is one web page (`index.html`). Each subject has its own panel puzzles (fifteen so far, growing to 25), in Arabic, English and Dutch. Players join with a game code, as a **guest** (nickname only) or with an **email account** (keeps progress on any device). They choose an avatar and a subject: Islamic studies, Quran, Arabic or Hadith. Teachers and admins use `yoursite/#admin`.
+The game is one web page (`index.html`). Each subject has its own panel puzzles (twenty so far, growing to 25), in Arabic, English and Dutch. Players join with a game code, as a **guest** (nickname only) or with an **email account** (keeps progress on any device). They choose an avatar and a subject: Islamic studies, Quran, Arabic or Hadith. Teachers and admins use `yoursite/#admin`.
 
 Until you fill in `config.js`, the game runs in **demo mode**. In demo mode, everything is saved only in the browser, and the admin panel shows sample players that are made up.
 

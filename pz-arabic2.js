@@ -4,7 +4,7 @@
 (function(){
 'use strict';
 if(!window.NurPZ||!NurPZ.kit||!NurPZ.kit.person)return;
-const {T3,AR,INK,star8,arch,f1,SRC,stars,person,glow}=NurPZ.kit;
+const {T3,AR,INK,star8,arch,f1,SRC,stars,person,glow,date}=NurPZ.kit;
 const S={};
 const lat=(x,y,s,t,fill='#7a5a1c')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="'Reem Kufi',sans-serif" font-size="${s}" fill="${fill}">${t}</text>`;
 const paper=on=>`<rect width="300" height="300" fill="${on?'#f6e0a0':'url(#pzpaper)'}"/>${on?glow(150,150,150,.6):''}<rect x="14" y="14" width="272" height="272" rx="10" fill="none" stroke="#c9a467" stroke-width="2"/>`;
@@ -192,6 +192,85 @@ S.a_qtray={label:T3('كلمات السؤال','The question words','De vraagwoor
  peels:QORD.map((n,i)=>({x:20+(i%2)*140,y:64+Math.floor(i/2)*112,w:120,h:96,make:'a_qw_'+n}))};
 for(const n of QORD)S['a_qw_'+n]={label:T3(QW[n].w,QW[n].t,QW[n].t),art:`<rect width="300" height="300" fill="#f6ecd2"/>${AR(150,190,110,QW[n].w,INK,'text-anchor="middle"')}`};
 
+/* =====================================================================
+   16 · Past, present, command: كَتَبَ · يَكْتُبُ · اُكْتُبْ
+   ===================================================================== */
+NurPZ.kinds({k_madi:'#e2ac46',k_mud:'#e2ac46',k_amr:'#e2ac46',k_ism:'#e2ac46'});
+const roomB=`<rect width="300" height="300" fill="url(#pzwall)"/><rect y="250" width="300" height="50" fill="#cdb98f"/>`;
+const TPIC={madi:{k:'k_madi',lab:T3('أمس: رسالة مكتوبة','Yesterday: a finished letter','Gisteren: een af geschreven brief'),art:`${roomB}<rect x="40" y="50" width="90" height="80" rx="6" fill="#fff6dc" stroke="#b39660" stroke-width="3"/>${AR(85,86,18,'أَمْسِ','#8a3a1a','text-anchor="middle"')}<path d="M60,108h50" stroke="#b39660" stroke-width="3"/><rect x="150" y="150" width="110" height="80" rx="4" fill="#f6ecd2" stroke="#8a6a2a" stroke-width="2"/>${[0,1,2,3].map(i=>`<path d="M165,${168+i*14}h80" stroke="#5a3a10" stroke-width="2"/>`).join('')}<path d="M196,250l14,-30" stroke="#5a3a10" stroke-width="4"/>${AR(205,140,16,'✓','#147a72','text-anchor="middle"')}`},
+ mud:{k:'k_mud',lab:T3('الآن: ولد يكتب','Now: a boy writing','Nu: een jongen die schrijft'),art:`${roomB}${person(110,250,1.3,'#1d3f86')}<rect x="150" y="196" width="110" height="10" fill="#8a5a30"/><rect x="160" y="170" width="80" height="26" fill="#f6ecd2"/><path d="M174,184h30" stroke="#5a3a10" stroke-width="2"/><path d="M204,190l18,-24" stroke="#b8542e" stroke-width="5"/>${AR(80,70,18,'الآنَ','#147a72','text-anchor="middle"')}`},
+ amr:{k:'k_amr',lab:T3('المعلّم يأمر: اكتب!','The teacher says: write!','De leraar zegt: schrijf!'),art:`${roomB}${person(90,250,1.3,'#147a72')}<path d="M112,182l40,-20" stroke="#147a72" stroke-width="9" stroke-linecap="round"/>${person(220,256,.9,'#1d3f86')}<rect x="120" y="60" width="140" height="56" rx="16" fill="#fff6dc"/><path d="M150,116l-14,20l34,-20Z" fill="#fff6dc"/>${AR(190,98,26,'!','#2a1d14','text-anchor="middle"')}`}};
+for(const [n,p] of Object.entries(TPIC))S['a_tp_'+n]=pk(p.k,p.art,p.lab);
+const TW={madi:{k:'k_madi',w:'كَتَبَ',t:'kataba · he wrote'},mud:{k:'k_mud',w:'يَكْتُبُ',t:'yaktubu · he writes'},amr:{k:'k_amr',w:'اُكْتُبْ',t:'uktub · write!'},ism:{k:'k_ism',w:'كَاتِب',t:'kātib · a writer'}};
+for(const [n,o] of Object.entries(TW)){const ps=[{e:'t',at:150,k:o.k}];
+ S['a_tw_'+n]={label:T3(o.w,o.t,o.t),art:card(o.w,o.t,0),ports:ps,power:[{k:o.k,to:'a_tw_'+n+'On'}]};S['a_tw_'+n+'On']={label:T3(o.w,o.t,o.t),art:card(o.w,o.t,1),ports:ps}}
+
+/* =====================================================================
+   17 · Pronouns: أَنَا · أَنْتَ · هُوَ · نَحْنُ (and هِيَ left over)
+   The speaker is the boy in blue; an arrow shows who is meant.
+   ===================================================================== */
+NurPZ.kinds({k_ana:'#e2ac46',k_anta:'#e2ac46',k_huwa:'#e2ac46',k_nahnu:'#e2ac46',k_hiya:'#e2ac46'});
+const arrow=(x1,y1,x2,y2)=>`<path d="M${x1},${y1}L${x2},${y2}" stroke="#b8542e" stroke-width="5" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="7" fill="#b8542e"/>`;
+const PPIC={ana:{k:'k_ana',lab:T3('يشير إلى نفسه','Pointing to himself','Wijst naar zichzelf'),art:`${yard}${person(150,280,1.8,'#1d3f86',{mood:'glad'})}${arrow(210,130,166,150)}`},
+ anta:{k:'k_anta',lab:T3('يكلّم صاحبه أمامه','Talking to his friend in front of him','Praat met zijn vriend tegenover hem'),art:`${yard}${person(90,280,1.4,'#1d3f86',{mood:'glad'})}${person(220,280,1.4,'#3f7a3a',{mood:'glad'})}${arrow(120,180,190,180)}`},
+ huwa:{k:'k_huwa',lab:T3('يتحدّث عن ولد بعيد','Talking about a boy far away','Praat over een jongen ver weg'),art:`${yard}${person(80,280,1.4,'#1d3f86',{mood:'glad'})}${person(80+130,280,1.1,'#7a2a4a')}${person(240,184,.5,'#3f7a3a')}${arrow(110,180,226,150)}`},
+ nahnu:{k:'k_nahnu',lab:T3('يشير إلى نفسه وأصحابه','Pointing to himself and his friends','Wijst naar zichzelf en zijn vrienden'),art:`${yard}${[70,130,190,250].map((x,i)=>person(x,280,1.1,i===0?'#1d3f86':['#3f7a3a','#7a2a4a','#b8542e'][i-1],{mood:'glad'})).join('')}<ellipse cx="160" cy="230" rx="130" ry="66" fill="none" stroke="#b8542e" stroke-width="4" stroke-dasharray="8 6"/>`}};
+for(const [n,p] of Object.entries(PPIC))S['a_pp2_'+n]=pk(p.k,p.art,p.lab);
+const PW={ana:{w:'أَنَا',t:'anā · I'},anta:{w:'أَنْتَ',t:'anta · you'},huwa:{w:'هُوَ',t:'huwa · he'},nahnu:{w:'نَحْنُ',t:'naḥnu · we'},hiya:{w:'هِيَ',t:'hiya · she'}};
+for(const [n,o] of Object.entries(PW)){const k='k_'+n,ps=[{e:'t',at:150,k}];
+ S['a_pw_'+n]={label:T3(o.w,o.t,o.t),art:card(o.w,o.t,0),ports:ps,power:[{k,to:'a_pw_'+n+'On'}]};S['a_pw_'+n+'On']={label:T3(o.w,o.t,o.t),art:card(o.w,o.t,1),ports:ps}}
+
+/* =====================================================================
+   18 · Colours agree with the noun: قَلَمٌ أَحْمَرُ · سَيَّارَةٌ حَمْرَاءُ · بَابٌ أَخْضَرُ · شَجَرَةٌ خَضْرَاءُ
+   ===================================================================== */
+NurPZ.kinds({k_ahmar:'#e2ac46',k_hamra:'#e2ac46',k_akhdar:'#e2ac46',k_khadra:'#e2ac46'});
+const RED='#c83a2a',GRN='#3f8a3a';
+const CPIC={ahmar:{k:'k_ahmar',lab:T3('قَلَمٌ (مذكّر)','A pen (masculine)','Een pen (mannelijk)'),n:'قَلَمٌ',art:`<g transform="rotate(-30 150 160)"><rect x="70" y="140" width="150" height="34" rx="6" fill="${RED}"/><path d="M220,140l40,17l-40,17Z" fill="#e8c88a"/><path d="M248,152l12,5l-12,5Z" fill="#2a1d14"/></g>`},
+ hamra:{k:'k_hamra',lab:T3('سَيَّارَةٌ (مؤنّث)','A car (feminine)','Een auto (vrouwelijk)'),n:'سَيَّارَةٌ',art:`<path d="M50,200V170L90,130H200L240,170H260V200Z" fill="${RED}"/><path d="M100,138H150V168H76ZM160,138H196L226,168H160Z" fill="#cfe0ff"/><circle cx="95" cy="204" r="22" fill="#2a2a2a"/><circle cx="215" cy="204" r="22" fill="#2a2a2a"/>`},
+ akhdar:{k:'k_akhdar',lab:T3('بَابٌ (مذكّر)','A door (masculine)','Een deur (mannelijk)'),n:'بَابٌ',art:`<rect x="90" y="60" width="120" height="180" rx="6" fill="${GRN}" stroke="#2a5a2a" stroke-width="4"/><rect x="106" y="80" width="88" height="60" fill="none" stroke="#2a5a2a" stroke-width="3"/><circle cx="190" cy="160" r="7" fill="#e2ac46"/>`},
+ khadra:{k:'k_khadra',lab:T3('شَجَرَةٌ (مؤنّث)','A tree (feminine)','Een boom (vrouwelijk)'),n:'شَجَرَةٌ',art:`<path d="M150,250V160" stroke="#6a4a2a" stroke-width="20"/>${[[150,110,60],[100,140,44],[200,140,44]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${GRN}"/>`).join('')}`}};
+for(const [n,p] of Object.entries(CPIC))S['a_cp_'+n]=pk(p.k,`<rect width="300" height="300" fill="#f6ecd2"/>${p.art}${AR(150,286,24,p.n,INK,'text-anchor="middle"')}`,p.lab);
+const CW={ahmar:{w:'أَحْمَرُ',t:'aḥmaru · red (he)'},hamra:{w:'حَمْرَاءُ',t:'ḥamrāʾu · red (she)'},akhdar:{w:'أَخْضَرُ',t:'akhḍaru · green (he)'},khadra:{w:'خَضْرَاءُ',t:'khaḍrāʾu · green (she)'}};
+for(const [n,o] of Object.entries(CW)){const k='k_'+n,ps=[{e:'t',at:150,k}],col=n==='ahmar'||n==='hamra'?RED:GRN;
+ const art=on=>`${paper(on)}${plug(on,'#e2ac46')}<rect x="120" y="44" width="60" height="22" rx="11" fill="${col}"/>${AR(150,190,70,o.w,on?'#5a3a10':INK,'text-anchor="middle"')}${lat(150,262,18,o.t)}`;
+ S['a_cw_'+n]={label:T3(o.w,o.t,o.t),art:art(0),ports:ps,power:[{k,to:'a_cw_'+n+'On'}]};S['a_cw_'+n+'On']={label:T3(o.w,o.t,o.t),art:art(1),ports:ps}}
+
+/* =====================================================================
+   19 · Arabic digits: ٤ ٥ ٦ ٨ (and ٧ left over)
+   ===================================================================== */
+const DG={4:'٤',5:'٥',6:'٦',7:'٧',8:'٨'};
+NurPZ.kinds({k_d4:'#e2ac46',k_d5:'#e2ac46',k_d6:'#e2ac46',k_d7:'#e2ac46',k_d8:'#e2ac46'});
+const CNT={4:{lab:T3('أربع تفاحات','Four apples','Vier appels'),it:(x,y)=>`<circle cx="${x}" cy="${y}" r="20" fill="#c83a2a"/><path d="M${x},${y-20}v-8" stroke="#5a3a1a" stroke-width="3"/>`},
+ 5:{lab:T3('خمس تمرات','Five dates','Vijf dadels'),it:(x,y)=>date(x,y,2.4)},
+ 6:{lab:T3('ستّة كتب','Six books','Zes boeken'),it:(x,y)=>book(x,y,'#147a72',.55)},
+ 8:{lab:T3('ثمانية نجوم','Eight stars','Acht sterren'),it:(x,y)=>`<polygon points="${star8(x,y,20,.5)}" fill="#e2ac46"/>`}};
+for(const n of [4,5,6,8]){const o=CNT[n],k='k_d'+n;
+ S['a_np2_'+n]=pk(k,`<rect width="300" height="300" fill="#f6ecd2"/>${[...Array(n)].map((_,i)=>o.it(60+(i%4)*60,90+Math.floor(i/4)*80)).join('')}`,o.lab)}
+for(const n of [4,5,6,7,8]){const k='k_d'+n,ps=[{e:'t',at:150,k}],w=['','','','','أَرْبَعَة','خَمْسَة','سِتَّة','سَبْعَة','ثَمَانِيَة'][n];
+ const art=on=>`${paper(on)}${plug(on,'#e2ac46')}<text x="150" y="200" text-anchor="middle" font-family="Amiri,serif" font-size="140" font-weight="700" fill="${on?'#5a3a10':INK}">${DG[n]}</text>${AR(150,262,22,w,'#7a5a1c','text-anchor="middle"')}`;
+ S['a_dg_'+n]={label:T3(DG[n],String(n),String(n)),art:art(0),ports:ps,power:[{k,to:'a_dg_'+n+'On'}]};S['a_dg_'+n+'On']={label:T3(DG[n],String(n),String(n)),art:art(1),ports:ps}}
+
+/* =====================================================================
+   20 · Sound plurals: مُعَلِّمُونَ for men, مُعَلِّمَاتٌ for women
+   The word takes the ending that fits it; ة falls away before ـَات.
+   ===================================================================== */
+NurPZ.kinds({k_mun:'#e2ac46',k_mat:'#e2ac46',k_slmun:'#e2ac46',k_slmat:'#e2ac46'});
+const SPIC={mun:{k:'k_mun',lab:T3('معلّمون','Men teachers','Leraren (mannen)'),art:`${roomB}${board}${[60,110,160].map((x,i)=>person(x,250,.9,['#147a72','#1d3f86','#7a4a2a'][i],{mood:'glad'})).join('')}`},
+ mat:{k:'k_mat',lab:T3('معلّمات','Women teachers','Leraressen'),art:`${roomB}${board}${[60,110,160].map((x,i)=>woman(x,250,.9,['#7a2a4a','#5a4a7a','#b8542e'][i],'glad')).join('')}`},
+ slmun:{k:'k_slmun',lab:T3('رجال يصلّون','Men praying','Mannen die bidden'),art:`${roomB}${[70,150,230].map(x=>person(x,250,1,'#f4f1ea')).join('')}<path d="${arch(120,90,60,150)}" fill="#147a72"/>`},
+ slmat:{k:'k_slmat',lab:T3('نساء يصلّين','Women praying','Vrouwen die bidden'),art:`${roomB}${[70,150,230].map(x=>woman(x,250,1,'#e8e0cc','')).join('')}<path d="${arch(120,90,60,150)}" fill="#147a72"/>`}};
+for(const [n,p] of Object.entries(SPIC))S['a_sp_'+n]=pk(p.k,p.art,p.lab);
+const SW={mu:{w:'مُعَلِّم',t:'muʿallim'},mua:{w:'مُعَلِّمَة',t:'muʿallima'},sl:{w:'مُسْلِم',t:'muslim'},sla:{w:'مُسْلِمَة',t:'muslima'},
+ mun:{w:'مُعَلِّمُونَ',t:'muʿallimūna',k:'k_mun'},mat:{w:'مُعَلِّمَاتٌ',t:'muʿallimātun',k:'k_mat'},slmun:{w:'مُسْلِمُونَ',t:'muslimūna',k:'k_slmun'},slmat:{w:'مُسْلِمَاتٌ',t:'muslimātun',k:'k_slmat'}};
+for(const [n,o] of Object.entries(SW)){const ps=o.k?[{e:'t',at:150,k:o.k}]:[];
+ const art=on=>`${paper(on)}${o.k?plug(on,'#e2ac46'):''}${AR(150,186,o.w.length>8?54:70,o.w,on?'#5a3a10':INK,'text-anchor="middle"')}${lat(150,262,20,o.t)}`;
+ S['a_sw_'+n]={label:T3(o.w,o.t,o.t),art:art(0),ports:ps,...(o.k?{power:[{k:o.k,to:'a_sw_'+n+'On'}]}:{})};if(o.k)S['a_sw_'+n+'On']={label:T3(o.w,o.t,o.t),art:art(1),ports:ps}}
+S.a_sw_mu.accept={a_un:'a_sw_mun'};S.a_sw_mua.accept={a_at:'a_sw_mat'};S.a_sw_sl.accept={a_un:'a_sw_slmun'};S.a_sw_sla.accept={a_at:'a_sw_slmat'};
+S.a_sptray={label:T3('علامتا الجمع: ـُونَ و ـَات','The plural endings: -ūna and -āt','De meervoudsuitgangen: -ūna en -āt'),art:`<rect width="300" height="300" fill="url(#pzwood)"/>${AR(150,44,20,'جَمْعُ السَّالِمِ','#f6e7b8','text-anchor="middle"')}${[['ـُونَ','for men',30],['ـَات','for women',160]].map(([w,t,x])=>`<rect x="${x}" y="70" width="110" height="160" rx="10" fill="#f6ecd2"/>${AR(x+55,160,46,w,INK,'text-anchor="middle"')}${lat(x+55,214,14,t)}`).join('')}`,
+ peels:[{x:26,y:66,w:118,h:168,make:'a_un',keep:1},{x:156,y:66,w:118,h:168,make:'a_at',keep:1}]};
+S.a_un={label:T3('ـُونَ','-ūna','-ūna'),art:`<rect width="300" height="300" fill="#f6ecd2"/>${AR(150,190,100,'ـُونَ',INK,'text-anchor="middle"')}`};
+S.a_at={label:T3('ـَات','-āt','-āt'),art:`<rect width="300" height="300" fill="#f6ecd2"/>${AR(150,190,100,'ـَات',INK,'text-anchor="middle"')}`};
+
 NurPZ.scenes(S);
 NurPZ.add({id:'arabic-vowels',subject:'arabic',start:5,
  title:T3('أصوات الحروف','The sounds of the letters','De klanken van de letters'),
@@ -339,6 +418,81 @@ NurPZ.add({id:'arabic-vowels',subject:'arabic',start:5,
    p:T3('عرفتَ السؤال من جوابه. «مَنْ» للعاقل، و«مَا» لغير العاقل من الأشياء، و«أَيْنَ» للمكان، و«مَتَى» للزمان. ولاحظ أن «مَنْ هٰذَا؟» و«مَا هٰذَا؟» تتشابهان، والجواب وحده فرّق بينهما: «أبي» شخص، و«كتاب» شيء.',
     'You found each question from its answer. Man is for people, mā for things, ayna for places, matā for times. Notice that man hādhā? and mā hādhā? look the same; only the answer told them apart: “my father” is a person, “a book” is a thing.',
     'Je vond elke vraag aan de hand van het antwoord. Man is voor mensen, mā voor dingen, ayna voor plaatsen, matā voor tijden. Merk op dat man hādhā? en mā hādhā? er hetzelfde uitzien; alleen het antwoord maakte het verschil: “mijn vader” is een persoon, “een boek” is een ding.'),
-   src:SRC('قواعد النحو العربي: أدوات الاستفهام','Arabic grammar: question words','Arabische grammatica: vraagwoorden')}}
+   src:SRC('قواعد النحو العربي: أدوات الاستفهام','Arabic grammar: question words','Arabische grammatica: vraagwoorden')}},
+{id:'zaman',grid:[2,4],par:4,diff:1,reveal:'كتب',
+  title:T3('كَتَبَ · يَكْتُبُ · اُكْتُبْ','He wrote · he writes · write!','Hij schreef · hij schrijft · schrijf!'),
+  cards:[{id:'p1',scene:'a_tp_madi',at:0},{id:'p2',scene:'a_tp_mud',at:1},{id:'p3',scene:'a_tp_amr',at:2},
+   {id:'amr',scene:'a_tw_amr',at:4},{id:'madi',scene:'a_tw_madi',at:5},{id:'ism',scene:'a_tw_ism',at:6},{id:'mud',scene:'a_tw_mud',at:7}],
+  goal:{powered:['madi','mud','amr']},keep:['p1','p2','p3','madi','mud','amr'],
+  sol:[['move','madi',4],['move','mud',5],['move','amr',6]],
+  hint:T3('ضع تحت كل صورة الفعل الذي يناسب زمنها: ما انتهى أمس، وما يحدث الآن، وما يُطلب أن يُفعل. «كَاتِب» اسم لا فعل.',
+   'Put the verb that fits the time of each picture under it: what finished yesterday, what is happening now, and what someone is told to do. Kātib is a noun, not a verb.',
+   'Zet onder elke afbeelding het werkwoord dat bij de tijd past: wat gisteren af was, wat nu gebeurt, en wat iemand moet doen. Kātib is een zelfstandig naamwoord, geen werkwoord.'),
+  learn:{h:T3('الماضي والمضارع والأمر','Past, present and command','Verleden, heden en gebiedende wijs'),ar:'كَتَبَ ← يَكْتُبُ ← اُكْتُبْ',key:'كَتَبَ · يَكْتُبُ · اُكْتُبْ',
+   tr:T3('','kataba (he wrote) · yaktubu (he writes) · uktub (write!)','kataba (hij schreef) · yaktubu (hij schrijft) · uktub (schrijf!)'),
+   p:T3('الفعل في العربية ثلاثة أزمنة: الماضي «كَتَبَ» لما انتهى، والمضارع «يَكْتُبُ» لما يحدث الآن أو بعدُ، ويبدأ بحرف زائد مثل الياء، والأمر «اُكْتُبْ» لطلب الفعل، وآخره ساكن. والحروف الثلاثة ك ت ب باقية في الثلاثة، وكذلك في «كَاتِب»، لكنه اسم لمن يكتب.',
+    'An Arabic verb has three forms for time. The past, kataba, is for what is finished. The present, yaktubu, is for what is happening now or later, and it starts with an added letter such as yāʾ. The command, uktub, asks someone to do it, and its last letter has sukūn. The three root letters k-t-b stay in all three, and in kātib too, but kātib is a noun: a person who writes.',
+    'Een Arabisch werkwoord heeft drie vormen voor tijd. Het verleden, kataba, is voor wat af is. Het heden, yaktubu, is voor wat nu of straks gebeurt, en begint met een extra letter zoals yāʾ. De gebiedende wijs, uktub, vraagt iemand het te doen, en de laatste letter heeft sukūn. De drie stamletters k-t-b blijven in alle drie, en ook in kātib, maar kātib is een zelfstandig naamwoord: iemand die schrijft.'),
+   src:SRC('قواعد الصرف العربي: أزمنة الفعل','Arabic word forms: verb tenses','Arabische woordvormen: werkwoordstijden')}},
+ {id:'damir',grid:[2,5],par:5,diff:1,reveal:'أنا',
+  title:T3('أَنَا · أَنْتَ · هُوَ · نَحْنُ','I · you · he · we','Ik · jij · hij · wij'),
+  cards:[{id:'p1',scene:'a_pp2_ana',at:0},{id:'p2',scene:'a_pp2_anta',at:1},{id:'p3',scene:'a_pp2_huwa',at:2},{id:'p4',scene:'a_pp2_nahnu',at:3},
+   {id:'hiya',scene:'a_pw_hiya',at:5},{id:'nahnu',scene:'a_pw_nahnu',at:6},{id:'ana',scene:'a_pw_ana',at:7},{id:'huwa',scene:'a_pw_huwa',at:8},{id:'anta',scene:'a_pw_anta',at:9}],
+  goal:{powered:['ana','anta','huwa','nahnu']},keep:['p1','p2','p3','p4','ana','anta','huwa','nahnu'],
+  sol:[['move','ana',5],['move','anta',6],['move','huwa',7],['move','nahnu',8]],
+  hint:T3('المتكلّم هو الولد بالأزرق، والسهم يدلّ على من يقصده. ضع تحت كل صورة الضمير المناسب. وضمير واحد يبقى بلا صورة.',
+   'The speaker is the boy in blue, and the arrow shows who he means. Put the right pronoun under each picture. One pronoun is left without a picture.',
+   'De spreker is de jongen in het blauw, en de pijl toont wie hij bedoelt. Zet het juiste voornaamwoord onder elke afbeelding. Eén voornaamwoord blijft zonder afbeelding.'),
+  learn:{h:T3('الضمائر','Pronouns','Persoonlijke voornaamwoorden'),ar:'أَنَا · أَنْتَ · هُوَ · نَحْنُ · هِيَ',key:'أَنَا · نَحْنُ',
+   tr:T3('','anā (I) · anta (you) · huwa (he) · naḥnu (we) · hiya (she)','anā (ik) · anta (jij) · huwa (hij) · naḥnu (wij) · hiya (zij)'),
+   p:T3('«أَنَا» للمتكلّم وحده، و«نَحْنُ» للمتكلّم مع غيره، و«أَنْتَ» لمن تخاطبه أمامك، و«هُوَ» للغائب الذي تتحدّث عنه. وبقي «هِيَ» لأنه للمؤنّثة الغائبة، ولم تكن في الصور بنت بعيدة. ومثل التاء المربوطة، تتغيّر الضمائر للمؤنّث: «أَنْتِ» بكسر التاء للبنت.',
+    'Anā is the speaker alone, naḥnu is the speaker with others, anta is the one you talk to in front of you, and huwa is someone absent you talk about. Hiya was left over: it is for a girl or woman who is absent, and no picture showed one. Like tāʾ marbūṭa, pronouns change for the feminine: anti, with kasra, is “you” for a girl.',
+    'Anā is de spreker alleen, naḥnu is de spreker met anderen, anta is degene tegen wie je praat, en huwa is iemand die er niet is en over wie je praat. Hiya bleef over: het is voor een meisje of vrouw die er niet is, en geen afbeelding toonde er een. Net als tāʾ marbūṭa veranderen voornaamwoorden voor het vrouwelijke: anti, met kasra, is “jij” voor een meisje.'),
+   src:SRC('قواعد النحو العربي: الضمائر','Arabic grammar: pronouns','Arabische grammatica: voornaamwoorden')}},
+ {id:'alwan',grid:[2,4],par:4,diff:2,reveal:'لون',
+  title:T3('أَحْمَرُ أم حَمْرَاءُ؟','Aḥmar or ḥamrāʾ?','Aḥmar of ḥamrāʾ?'),
+  cards:[{id:'p1',scene:'a_cp_ahmar',at:0},{id:'p2',scene:'a_cp_hamra',at:1},{id:'p3',scene:'a_cp_akhdar',at:2},{id:'p4',scene:'a_cp_khadra',at:3},
+   {id:'hamra',scene:'a_cw_hamra',at:4},{id:'akhdar',scene:'a_cw_akhdar',at:5},{id:'khadra',scene:'a_cw_khadra',at:6},{id:'ahmar',scene:'a_cw_ahmar',at:7}],
+  goal:{powered:['ahmar','hamra','akhdar','khadra']},keep:['p1','p2','p3','p4','ahmar','hamra','akhdar','khadra'],
+  sol:[['move','ahmar',4],['move','hamra',5],['move','akhdar',6]],
+  hint:T3('ضع تحت كل صورة لونها. انظر إلى الاسم: المذكّر يأخذ «أَفْعَل» مثل «أَحْمَرُ»، والمؤنّث يأخذ «فَعْلَاء» مثل «حَمْرَاءُ».',
+   'Put the colour under each picture. Look at the noun: a masculine noun takes the af ʿal form, like aḥmaru; a feminine noun takes the faʿlāʾ form, like ḥamrāʾu.',
+   'Zet de kleur onder elke afbeelding. Kijk naar het zelfstandig naamwoord: een mannelijk woord krijgt de vorm afʿal, zoals aḥmaru; een vrouwelijk woord krijgt de vorm faʿlāʾ, zoals ḥamrāʾu.'),
+  learn:{h:T3('ألوان تتبع الاسم','Colours that follow the noun','Kleuren die het woord volgen'),ar:'قَلَمٌ أَحْمَرُ · سَيَّارَةٌ حَمْرَاءُ · بَابٌ أَخْضَرُ · شَجَرَةٌ خَضْرَاءُ',key:'أَحْمَرُ · حَمْرَاءُ',
+   tr:T3('','qalamun aḥmaru (a red pen) · sayyāratun ḥamrāʾu (a red car) · bābun akhḍaru (a green door) · shajaratun khaḍrāʾu (a green tree)','qalamun aḥmaru (een rode pen) · sayyāratun ḥamrāʾu (een rode auto) · bābun akhḍaru (een groene deur) · shajaratun khaḍrāʾu (een groene boom)'),
+   p:T3('الصفة في العربية تتبع موصوفها في التذكير والتأنيث. وللألوان وزنان: «أَفْعَل» للمذكّر: أَحْمَر، أَخْضَر، أَزْرَق. و«فَعْلَاء» للمؤنّث: حَمْرَاء، خَضْرَاء، زَرْقَاء. والقلم والباب مذكّران، والسيارة والشجرة مؤنّثتان بالتاء المربوطة.',
+    'In Arabic, a describing word follows its noun in masculine and feminine. Colours have two patterns: afʿal for masculine (aḥmar red, akhḍar green, azraq blue) and faʿlāʾ for feminine (ḥamrāʾ, khaḍrāʾ, zarqāʾ). Pen and door are masculine; car and tree are feminine, with tāʾ marbūṭa.',
+    'In het Arabisch volgt een beschrijvend woord zijn zelfstandig naamwoord in mannelijk en vrouwelijk. Kleuren hebben twee patronen: afʿal voor mannelijk (aḥmar rood, akhḍar groen, azraq blauw) en faʿlāʾ voor vrouwelijk (ḥamrāʾ, khaḍrāʾ, zarqāʾ). Pen en deur zijn mannelijk; auto en boom zijn vrouwelijk, met tāʾ marbūṭa.'),
+   src:SRC('قواعد النحو العربي: النعت','Arabic grammar: describing words','Arabische grammatica: bijvoeglijke naamwoorden')}},
+ {id:'arqam',grid:[2,5],par:5,diff:1,reveal:'٥',
+  title:T3('٤ ٥ ٦ ٨','4 5 6 8 in Arabic digits','4 5 6 8 in Arabische cijfers'),
+  cards:[{id:'p4',scene:'a_np2_4',at:0},{id:'p5',scene:'a_np2_5',at:1},{id:'p6',scene:'a_np2_6',at:2},{id:'p8',scene:'a_np2_8',at:3},
+   {id:'d6',scene:'a_dg_6',at:5},{id:'d4',scene:'a_dg_4',at:6},{id:'d8',scene:'a_dg_8',at:7},{id:'d7',scene:'a_dg_7',at:8},{id:'d5',scene:'a_dg_5',at:9}],
+  goal:{powered:['d4','d5','d6','d8']},keep:['p4','p5','p6','p8','d4','d5','d6','d8'],
+  sol:[['move','d4',5],['move','d5',6],['move','d6',7],['move','d8',8]],
+  hint:T3('عُدّ ما في كل صورة، وضع تحتها الرقم العربي الذي يساويه. انتبه إلى ٤ و٦: يتشابهان، و٥ دائرة صغيرة. ورقم واحد يبقى بلا صورة.',
+   'Count what is in each picture, and put the Arabic digit for that number under it. Careful with ٤ (4) and ٦ (6): they look alike. ٥ (5) is a little circle. One digit is left without a picture.',
+   'Tel wat er in elke afbeelding staat, en zet het Arabische cijfer voor dat getal eronder. Let op ٤ (4) en ٦ (6): ze lijken op elkaar. ٥ (5) is een rondje. Eén cijfer blijft zonder afbeelding.'),
+  learn:{h:T3('الأرقام العربية','Arabic digits','Arabische cijfers'),ar:'٤ أَرْبَعَة، ٥ خَمْسَة، ٦ سِتَّة، ٨ ثَمَانِيَة',key:'٤، ٥، ٦، ٨',
+   tr:T3('','٤ arbaʿa (4) · ٥ khamsa (5) · ٦ sitta (6) · ٨ thamāniya (8)','٤ arbaʿa (4) · ٥ khamsa (5) · ٦ sitta (6) · ٨ thamāniya (8)'),
+   p:T3('هذه الأرقام تُكتب في كثير من البلاد العربية: ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩. وبقي ٧ لأن سبعة لم تكن في الصور. وانتبه إلى أن ٧ و٨ يشبهان حرف V مقلوبًا وغير مقلوب. ومع أن الكلمات تُكتب من اليمين، فالأعداد تُقرأ من اليسار: ١٢ اثنا عشر.',
+    'These digits are used in many Arab countries: ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩. ٧ (7) was left over, because no picture had seven things. Notice that ٧ and ٨ look like a V and an upside-down V. Words are written from the right, but numbers are read from the left: ١٢ is twelve.',
+    'Deze cijfers worden in veel Arabische landen gebruikt: ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩. ٧ (7) bleef over, omdat geen afbeelding zeven dingen had. Let op dat ٧ en ٨ op een V en een omgekeerde V lijken. Woorden worden van rechts geschreven, maar getallen lees je van links: ١٢ is twaalf.'),
+   src:SRC('الأرقام العربية المشرقية','Eastern Arabic numerals','Oost-Arabische cijfers')}},
+ {id:'jam',grid:[2,5],par:7,diff:2,reveal:'ون',
+  title:T3('مُعَلِّمُونَ ومُعَلِّمَاتٌ','Muʿallimūna and muʿallimātun','Muʿallimūna en muʿallimātun'),
+  cards:[{id:'p1',scene:'a_sp_mun',at:0},{id:'p2',scene:'a_sp_mat',at:1},{id:'p3',scene:'a_sp_slmun',at:2},{id:'p4',scene:'a_sp_slmat',at:3},{id:'tray',scene:'a_sptray',at:4},
+   {id:'w2',scene:'a_sw_mua',at:5},{id:'w3',scene:'a_sw_sl',at:6},{id:'w1',scene:'a_sw_mu',at:7},{id:'w4',scene:'a_sw_sla',at:8}],
+  goal:{powered:['w1','w2','w3','w4']},keep:['p1','p2','p3','p4','w1','w2','w3','w4'],
+  sol:[['move','w1',5],['move','w2',6],['peel','tray','a_un','w1'],['peel','tray','a_at','w2'],['peel','tray','a_un','w3'],['peel','tray','a_at','w4']],
+  hint:T3('ضع تحت كل صورة مفردها، ثم اجمعه: للرجال خذ «ـُونَ»، وللنساء خذ «ـَات». الكلمة لا تقبل إلا العلامة التي تناسبها.',
+   'Put the singular word under each picture, then make it plural: for men take -ūna, for women take -āt. A word only takes the ending that fits it.',
+   'Zet het enkelvoudige woord onder elke afbeelding en maak het dan meervoud: voor mannen neem -ūna, voor vrouwen neem -āt. Een woord neemt alleen de uitgang die erbij past.'),
+  learn:{h:T3('الجمع السالم','The sound plural','Het regelmatige meervoud'),ar:'مُعَلِّم ← مُعَلِّمُونَ · مُعَلِّمَة ← مُعَلِّمَاتٌ',key:'مُعَلِّمُونَ · مُعَلِّمَاتٌ',
+   tr:T3('','muʿallim → muʿallimūna (men teachers) · muʿallima → muʿallimātun (women teachers)','muʿallim → muʿallimūna (leraren) · muʿallima → muʿallimātun (leraressen)'),
+   p:T3('هذا جمع «سالم» لأن الكلمة تبقى كما هي وتُزاد عليها علامة: «ـُونَ» لجمع المذكّر، و«ـَات» لجمع المؤنّث. ولاحظ أن التاء المربوطة تسقط قبل «ـَات»: مُعَلِّمَة ← مُعَلِّمَات. وفي القرآن: «إِنَّ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ» (33:35).',
+    'This plural is called “sound” because the word stays whole and an ending is added: -ūna for men, -āt for women. Notice that tāʾ marbūṭa drops before -āt: muʿallima → muʿallimāt. In the Qur’an: “inna l-muslimīna wa-l-muslimāt”, the Muslim men and the Muslim women (33:35).',
+    'Dit meervoud heet “regelmatig” omdat het woord heel blijft en er een uitgang bij komt: -ūna voor mannen, -āt voor vrouwen. Let op dat tāʾ marbūṭa wegvalt voor -āt: muʿallima → muʿallimāt. In de Koran: “inna l-muslimīna wa-l-muslimāt”, de moslimmannen en de moslimvrouwen (33:35).'),
+   src:SRC('قواعد النحو العربي: جمع المذكّر والمؤنّث السالم؛ القرآن 33:35','Arabic grammar: the sound plural; Qur’an 33:35','Arabische grammatica: het regelmatige meervoud; Koran 33:35')}}
  ]});
 })();

@@ -475,9 +475,9 @@ main.noside #side{display:none!important}
   </div>
  </div>
 </section>
-<footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v15 · 2026-12-08</span></footer>
-<script src="config.js?v=15"></script>
-<script src="pz-engine.js?v=15"></script><script src="pz-chapters.js?v=15"></script><script src="pz-extra.js?v=15"></script><script src="pz-quran.js?v=15"></script><script src="pz-hadith.js?v=15"></script><script src="pz-kit2.js?v=15"></script><script src="pz-islamic2.js?v=15"></script><script src="pz-quran2.js?v=15"></script><script src="pz-arabic2.js?v=15"></script><script src="pz-hadith2.js?v=15"></script><script src="pz-yusuf.js?v=15"></script><script src="stories.js?v=15"></script>
+<footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v16 · 2026-12-08</span></footer>
+<script src="config.js?v=16"></script>
+<script src="pz-engine.js?v=16"></script><script src="pz-chapters.js?v=16"></script><script src="pz-extra.js?v=16"></script><script src="pz-quran.js?v=16"></script><script src="pz-hadith.js?v=16"></script><script src="pz-kit2.js?v=16"></script><script src="pz-islamic2.js?v=16"></script><script src="pz-quran2.js?v=16"></script><script src="pz-arabic2.js?v=16"></script><script src="pz-hadith2.js?v=16"></script><script src="pz-yusuf.js?v=16"></script><script src="stories.js?v=16"></script>
 <script>
 {
 const G='#e2ac46',IV='#f1e6c9',TE='#b8542e',TL='#147a72',LA='#1d3f86',NV='#0c1633';
@@ -1306,10 +1306,10 @@ $('spAudio').onclick=()=>{try{spAudio.currentTime=0;spAudio.play().catch(()=>{})
 const closeSplash=()=>{$('splash').hidden=true;try{spAudio.pause()}catch(e){}try{sessionStorage.setItem('nur-splash','1')}catch(e){}};
 $('spGo').onclick=closeSplash;$('spSkip').onclick=closeSplash;
 try{if(sessionStorage.getItem('nur-splash')||location.hash==='#admin')$('splash').hidden=true}catch(e){}
-console.log('Nūr v15 · 2026-12-08');
+console.log('Nūr v16 · 2026-12-08');
 /* a phone can keep an old copy of this page for a while; if the site has a newer version, reload once to get it */
 (async()=>{try{const r=await fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/Nūr v(\d+) · /);
- if(m&&+m[1]>15&&sessionStorage.getItem('nur-upd')!==m[1]){sessionStorage.setItem('nur-upd',m[1]);location.reload()}}catch(e){}})();
+ if(m&&+m[1]>16&&sessionStorage.getItem('nur-upd')!==m[1]){sessionStorage.setItem('nur-upd',m[1]);location.reload()}}catch(e){}})();
 /* show or hide the player panel (player card, subjects, leaderboard) */
 const sideOn=()=>{try{return localStorage.getItem('nur-side')!=='off'}catch(e){return true}};
 function drawSideT(){const on=sideOn(),b=$('sideT');document.querySelector('main').classList.toggle('noside',!on);if(!b)return;b.innerHTML=ic('users')+`<span>${esc(on?tr3('إخفاء اللوحة','Hide panel','Paneel verbergen'):tr3('إظهار اللوحة','Show panel','Paneel tonen'))}</span>`;b.setAttribute('aria-expanded',on);b.hidden=!player}
@@ -1333,6 +1333,6 @@ window.NUR_PZHOST={SFX,markDone,get L(){return L}};
 load(0);route();initPlayer();
 }
 </script>
-<script src="nur-fbimg.js?v=15"></script>
-<script src="nur-extras.js?v=15"></script>
+<script src="nur-fbimg.js?v=16"></script>
+<script src="nur-extras.js?v=16"></script>
 </body></html>

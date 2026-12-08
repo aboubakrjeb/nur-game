@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 if(!window.NurPZ||!NurPZ.kit||!NurPZ.kit.person)return;
-const {T3,AR,arch,star8,TE,f1,SRC,stars,person,stream,trail,label,date,glow}=NurPZ.kit;
+const {T3,AR,arch,star8,TE,f1,SRC,stars,person,stream,trail,label,date,glow,hills,INK}=NurPZ.kit;
 const S={};
 
 /* =====================================================================
@@ -266,6 +266,95 @@ const poorArt=on=>`<rect width="300" height="300" fill="${on?'#f2d79a':'url(#pzw
 S.i_z_poor={label:T3('أسرة فقيرة','A poor family','Een arm gezin'),art:poorArt(0),ports:[{e:'l',at:150,k:'zak'}],sink:1,power:[{k:'zak',to:'i_z_poorOn'}]};
 S.i_z_poorOn={label:T3('وصلتهم زكاة الزرع','The zakat of the harvest reached them','De zakat van de oogst bereikte hen'),art:poorArt(1),ports:S.i_z_poor.ports,sink:1};
 
+/* =====================================================================
+   16 · The adhan in pairs, the iqama single (Bukhari 605)
+   A phrase said twice passes the adhan on; said once, it passes the iqama on.
+   ===================================================================== */
+NurPZ.kinds({adhan:'#7fe0c9',iqama:'#ffd98a'});
+const PH=[{w:'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللَّهُ',t:'I bear witness there is no god but Allah'},{w:'أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ',t:'… that Muhammad is the Messenger of Allah'},{w:'حَيَّ عَلَى الصَّلَاةِ',t:'Come to the prayer'},{w:'حَيَّ عَلَى الفَلَاحِ',t:'Come to success'}];
+const phArt=(i,n,on,k)=>`<rect width="300" height="300" fill="${on?'#f2e2bc':'url(#pzpaper)'}"/>${on?glow(150,150,140,.5):''}${AR(150,110,i<2?22:28,PH[i].w,INK,'text-anchor="middle"')}<text x="150" y="146" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#7a5a1c">${PH[i].t}</text>
+ <g>${[...Array(n)].map((_,j)=>`<circle cx="${150+(j-(n-1)/2)*60}" cy="214" r="24" fill="${n===2?'#7fe0c9':'#ffd98a'}" stroke="#5a3a10" stroke-width="3"/><text x="${150+(j-(n-1)/2)*60}" y="222" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#2a1d14">${j+1}</text>`).join('')}</g>
+ ${AR(150,276,18,n===2?'مَرَّتَيْنِ':'مَرَّةً وَاحِدَةً','#5a3a10','text-anchor="middle"')}<path d="M0,150H18M282,150H300" stroke="${on?(k==='adhan'?'#7fe0c9':'#ffd98a'):'#c9b48a'}" stroke-width="5"/>`;
+PH.forEach((p,i)=>{
+ S['i_ad_'+i+'_2']={label:T3('تُقال مرّتين','Said twice','Twee keer gezegd'),art:(c,x)=>phArt(i,2,x.on,'adhan'),ports:[{e:'l',at:150,k:'adhan'},{e:'r',at:150,k:'adhan'}],tap:[{x:150,y:200,r:110,set:'i_ad_'+i+'_1'}]};
+ S['i_ad_'+i+'_1']={label:T3('تُقال مرّة','Said once','Eén keer gezegd'),art:(c,x)=>phArt(i,1,x.on,'iqama'),ports:[{e:'l',at:150,k:'iqama'},{e:'r',at:150,k:'iqama'}],tap:[{x:150,y:200,r:110,set:'i_ad_'+i+'_2'}]}});
+const headArt=k=>`<rect width="300" height="300" fill="url(#pzday)"/><rect y="250" width="300" height="50" fill="#c9b07a"/>${k==='adhan'?`<rect x="120" y="60" width="44" height="190" fill="#efe2c2" stroke="#b39660" stroke-width="2"/><path d="M120,60L142,24L164,60Z" fill="#147a72"/>${[0,1,2].map(i=>`<path d="M${180+i*16},${90-i*6}a${26+i*16},${26+i*16} 0 0 1 0,${30+i*22}" stroke="#7fe0c9" stroke-width="3" fill="none"/>`).join('')}`:`<rect x="40" y="150" width="220" height="100" fill="#efe2c2"/>${[70,110,150,190,230].map(x=>person(x,250,.7,'#f4f1ea')).join('')}`}
+ ${AR(150,44,30,k==='adhan'?'الأَذَان':'الإِقَامَة','#0b1430','text-anchor="middle"')}<path d="M276,150H300" stroke="${k==='adhan'?'#7fe0c9':'#ffd98a'}" stroke-width="5"/>`;
+S.i_ad_hA={label:T3('الأذان: يشفع','The adhan: in pairs','De adhan: in paren'),art:headArt('adhan'),src:['adhan'],ports:[{e:'r',at:150,k:'adhan'}]};
+S.i_ad_hI={label:T3('الإقامة: توتر','The iqama: single','De iqama: enkel'),art:headArt('iqama'),src:['iqama'],ports:[{e:'r',at:150,k:'iqama'}]};
+
+/* =====================================================================
+   17 · Straighten your rows (Bukhari 723)
+   A worshipper passes the row on, shoulder to shoulder, only when he stands level with the others.
+   ===================================================================== */
+NurPZ.kinds({saff:'#9fe3c8'});
+const saffBg=on=>`<rect width="300" height="300" fill="${on?'#f2e2bc':'#e9dcc0'}"/>${[0,1,2].map(i=>`<rect x="0" y="${70+i*80}" width="300" height="70" fill="#147a72" opacity="${i===1?.35:.12}"/>`).join('')}<path d="M0,150H300" stroke="${on?'#9fe3c8':'#00000010'}" stroke-width="4" stroke-dasharray="${on?'':'4 6'}"/>`;
+const wArt=(st,on,c)=>{const y={lvl:150,ahead:96,behind:204}[st];return `${saffBg(on)}<g transform="translate(150 ${y})"><ellipse cx="0" cy="0" rx="56" ry="26" fill="${c}"/><circle cx="0" cy="0" r="20" fill="#f4f1ea"/><path d="M-50,0h-10M50,0h10" stroke="${c}" stroke-width="10" stroke-linecap="round"/></g>
+ ${st==='lvl'?AR(150,40,18,'كَتِفًا بِكَتِف','#147a72','text-anchor="middle"'):AR(150,40,18,st==='ahead'?'مُتَقَدِّم':'مُتَأَخِّر','#8a3a1a','text-anchor="middle"')}`};
+const WS=['ahead','behind','lvl'],WC={w1:'#1d3f86',w2:'#7a4a2a',w3:'#5a4a7a',w4:'#3f7a3a'};
+for(const w in WC)WS.forEach((st,i)=>{S['i_sf_'+w+st]={label:st==='lvl'?T3('مصلٍّ مستوٍ في الصفّ','A worshipper level in the row','Een biddende recht in de rij'):st==='ahead'?T3('مصلٍّ متقدّم عن الصفّ','A worshipper ahead of the row','Een biddende vóór de rij'):T3('مصلٍّ متأخّر عن الصفّ','A worshipper behind the row','Een biddende achter de rij'),
+ art:(c,x)=>wArt(st,x.on,WC[w]),ports:st==='lvl'?[{e:'l',at:150,k:'saff'},{e:'r',at:150,k:'saff'},{e:'t',at:150,k:'saff'}]:[],tap:[{x:150,y:150,r:130,set:'i_sf_'+w+WS[(i+1)%3]}]}});
+S.i_sf_imam={label:T3('الإمام','The imam','De imam'),art:`<rect width="300" height="300" fill="#e9dcc0"/><path d="${arch(100,150,100,250)}" fill="#147a72"/><g transform="translate(150 210)"><ellipse rx="56" ry="26" fill="#f4f1ea"/><circle r="20" fill="#e8e0cc"/></g><rect x="60" y="18" width="180" height="38" rx="19" fill="#fff6dc" opacity=".92"/>${AR(150,46,22,'سَوُّوا صُفُوفَكُمْ','#0b1430','text-anchor="middle"')}<path d="M150,276V300" stroke="#9fe3c8" stroke-width="5"/>`,src:['saff'],ports:[{e:'b',at:150,k:'saff'}]};
+
+/* =====================================================================
+   18 · Prostrate on seven bones (Bukhari 812); do not spread the forearms on the ground (Bukhari 822)
+   ===================================================================== */
+NurPZ.kinds({sujud:'#9fe3c8'});
+const U4=k=>[{e:'l',at:150,k},{e:'r',at:150,k},{e:'t',at:150,k},{e:'b',at:150,k}];
+const mat=on=>`<rect width="300" height="300" fill="${on?'#f2e2bc':'#e9dcc0'}"/><rect x="20" y="180" width="260" height="100" rx="6" fill="#147a72"/><rect x="30" y="190" width="240" height="80" rx="4" fill="none" stroke="#e2ac46" stroke-width="2"/>`;
+const BP={
+ jabha:{n:'الجَبْهَةُ وَالأَنْفُ',t:T3('الجبهة والأنف','Forehead and nose','Voorhoofd en neus'),d:d=>`<g transform="translate(150 ${d?150:90})"><circle r="44" fill="#c98f62"/><path d="M-44,-6C-44,-60 44,-60 44,-6C30,-26 -30,-26 -44,-6Z" fill="#f4f1ea"/><path d="M0,10l10,26h-14Z" fill="#a87a52"/></g>`},
+ yadan:{n:'اليَدَانِ',t:T3('اليدان','The two hands','De twee handen'),d:d=>[100,200].map(x=>`<ellipse cx="${x}" cy="${d?196:130}" rx="34" ry="18" fill="#c98f62" stroke="#9a6440" stroke-width="2"/>${[0,1,2,3].map(i=>`<path d="M${x-18+i*12},${d?180:114}v-16" stroke="#c98f62" stroke-width="8" stroke-linecap="round"/>`).join('')}`).join('')},
+ rukba:{n:'الرُّكْبَتَانِ',t:T3('الركبتان','The two knees','De twee knieën'),d:d=>[100,200].map(x=>`<path d="M${x},${d?100:40}V${d?184:124}" stroke="#e8e0cc" stroke-width="40" stroke-linecap="round"/><circle cx="${x}" cy="${d?190:130}" r="24" fill="#e8e0cc" stroke="#b8a888" stroke-width="2"/>`).join('')},
+ qadam:{n:'أَطْرَافُ القَدَمَيْنِ',t:T3('أطراف القدمين','The tips of the feet','De tenen'),d:d=>[110,190].map(x=>`<path d="M${x-20},${d?120:60}C${x-24},${d?170:110} ${x+24},${d?170:110} ${x+20},${d?120:60}Z" fill="#c98f62" stroke="#9a6440" stroke-width="2"/><path d="M${x-14},${d?176:116}h28" stroke="#9a6440" stroke-width="${d?8:0}" stroke-linecap="round"/>`).join('')}};
+for(const p in BP){const o=BP[p];
+ S['i_sj_'+p]={label:T3(o.t.ar+': لم يمسّ الأرض',o.t.en+': not on the ground',o.t.nl+': niet op de grond'),art:`${mat(0)}${o.d(0)}${AR(150,292,18,o.n,'#5a3a10','text-anchor="middle"')}`,ports:U4('sujud'),sink:1,tap:[{x:150,y:150,r:130,set:'i_sj_'+p+'D'}]};
+ S['i_sj_'+p+'D']={label:T3(o.t.ar+' على الأرض',o.t.en+' on the ground',o.t.nl+' op de grond'),art:(c,x)=>`${mat(x.on)}${o.d(1)}${AR(150,292,18,o.n,'#5a3a10','text-anchor="middle"')}`,ports:U4('sujud'),tap:[{x:150,y:150,r:130,set:'i_sj_'+p}]}}
+const elbowArt=(flat,on)=>`${mat(on)}${[90,210].map(x=>flat?`<path d="M${x-60},226H${x+40}" stroke="#c98f62" stroke-width="26" stroke-linecap="round"/>`:`<path d="M${x-40},120L${x},226" stroke="#c98f62" stroke-width="26" stroke-linecap="round"/><ellipse cx="${x+6}" cy="230" rx="24" ry="12" fill="#c98f62"/>`).join('')}
+ ${AR(150,50,20,flat?'الذِّرَاعَانِ مَبْسُوطَتَانِ':'الذِّرَاعَانِ مَرْفُوعَتَانِ',flat?'#8a3a1a':'#147a72','text-anchor="middle"')}${AR(150,292,18,'المِرْفَقَانِ','#5a3a10','text-anchor="middle"')}`;
+S.i_sj_elbowF={label:T3('الذراعان مبسوطتان على الأرض','Forearms spread flat on the ground','Onderarmen plat op de grond'),art:elbowArt(1,0),ports:U4('sujud'),sink:1,tap:[{x:150,y:180,r:130,set:'i_sj_elbowU'}]};
+S.i_sj_elbowU={label:T3('الذراعان مرفوعتان عن الأرض','Forearms raised off the ground','Onderarmen van de grond'),art:(c,x)=>elbowArt(0,x.on),ports:U4('sujud'),tap:[{x:150,y:180,r:130,set:'i_sj_elbowF'}]};
+S.i_sj_start={label:T3('الله أكبر: إلى السجود','Allāhu akbar: down into prostration','Allāhu akbar: naar de neerknieling'),art:`<rect width="300" height="300" fill="#e9dcc0"/><path d="${arch(100,160,100,270)}" fill="#147a72"/><rect x="60" y="20" width="180" height="48" rx="24" fill="#fff6dc" opacity=".92"/>${AR(150,56,30,'اللَّهُ أَكْبَرُ','#0b1430','text-anchor="middle"')}`,src:['sujud'],ports:U4('sujud')};
+const sajdaArt=on=>`<rect width="300" height="300" fill="${on?'#f2d79a':'#e9dcc0'}"/>${on?glow(150,180,150,.6):''}<rect x="10" y="220" width="280" height="50" rx="6" fill="#147a72"/>
+ <g transform="translate(150 220)"><path d="M-90,0C-90,-40 -60,-70 -10,-70C30,-70 60,-40 70,0" fill="#f4f1ea" stroke="#c9c2b0" stroke-width="2"/><circle cx="-100" cy="-14" r="18" fill="#c98f62"/><path d="M-118,-20C-118,-42 -82,-42 -82,-20Z" fill="#f4f1ea"/></g>
+ ${on?[[48,218],[60,212],[110,220],[160,220],[220,220],[250,220],[272,220]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="7" fill="#e2ac46" stroke="#8a6a2a" stroke-width="2"/>`).join('')+AR(150,60,22,'سَبْعَةُ أَعْظُمٍ','#5a3a10','text-anchor="middle"'):AR(150,60,20,'السُّجُود','#5a3a10','text-anchor="middle"')}`;
+S.i_sj_end={label:T3('ساجد','In prostration','In neerknieling'),art:sajdaArt(0),ports:U4('sujud'),sink:1,power:[{k:'sujud',to:'i_sj_endOn'}]};
+S.i_sj_endOn={label:T3('سجد على سبعة أعظم','He prostrated on seven bones','Hij knielde neer op zeven botten'),art:sajdaArt(1),ports:U4('sujud'),sink:1};
+
+/* =====================================================================
+   19 · The night prayer two by two, then one rakʿa as witr before dawn (Bukhari 990)
+   ===================================================================== */
+NurPZ.kinds({layl:'#cfe0ff',witr:'#ffd98a'});
+const nightBg=on=>`<rect width="300" height="300" fill="url(#pznight)"/>${stars(18,200,5)}${on?glow(150,160,130,.35):''}`;
+const rk=(n,on)=>`${nightBg(on)}${[...Array(n)].map((_,j)=>{const x=150+(j-(n-1)/2)*70;return `<path d="M${x-26},230L${x-20},150H${x+20}L${x+26},230Z" fill="${on?'#147a72':'#3a5a6a'}"/><path d="${arch(x-12,172,24,186)}" fill="#0b2a2a"/>`}).join('')}${AR(150,80,26,n===2?'رَكْعَتَانِ':'الوِتْرُ: رَكْعَةٌ','#fff1c4','text-anchor="middle"')}`;
+S.i_n_pair={label:T3('ركعتان من صلاة الليل','Two rakʿas of the night prayer','Twee rakʿa van het nachtgebed'),art:(c,x)=>rk(2,x.on),ports:U4('layl')};
+S.i_n_witr={label:T3('ركعة واحدة: الوتر','One rakʿa: the witr','Eén rakʿa: de witr'),art:rk(1,0),ports:U4('layl'),sink:1,power:[{k:'layl',to:'i_n_witrOn'}]};
+S.i_n_witrOn={label:T3('أوترتْ له ما صلّى','It made what he prayed odd','Het maakte wat hij bad oneven'),art:rk(1,1),ports:[...U4('layl'),...U4('witr')],sink:1,src:['witr']};
+S.i_n_isha={label:T3('بعد العشاء: صلاة الليل','After ʿIshāʾ: the night prayer','Na ʿIshāʾ: het nachtgebed'),art:`${nightBg(0)}<path d="M200,70a40,40 0 1 0 0,80a32,32 0 1 1 0,-80Z" fill="#fff1c4"/>${person(110,250,1.2,'#f4f1ea')}${AR(120,60,24,'صَلَاةُ اللَّيْلِ','#fff1c4','text-anchor="middle"')}${AR(150,290,18,'مَثْنَى مَثْنَى','#cfe0ff','text-anchor="middle"')}`,src:['layl'],ports:U4('layl')};
+const dawnArt=on=>`<rect width="300" height="300" fill="${on?'url(#pzdawn)':'url(#pznight)'}"/>${on?glow(150,250,150,.9):stars(14,200,6)}${hills('#3a3050','#2a2440')}${on?AR(150,70,24,'جَاءَ الصُّبْحُ','#fff1c4','text-anchor="middle"')+AR(150,110,18,'آخِرُ صَلَاتِهِ وِتْرٌ','#ffe3a0','text-anchor="middle"'):AR(150,70,22,'قَبْلَ الفَجْر','#cfe0ff','text-anchor="middle"')}`;
+S.i_n_dawn={label:T3('قبيل الفجر','Just before dawn','Vlak voor de dageraad'),art:dawnArt(0),ports:U4('witr'),sink:1,power:[{k:'witr',to:'i_n_dawnOn'}]};
+S.i_n_dawnOn={label:T3('جاء الصبح وآخر صلاته وتر','Dawn came, and his last prayer was the witr','De dageraad kwam, en zijn laatste gebed was de witr'),art:dawnArt(1),ports:U4('witr'),sink:1};
+
+/* =====================================================================
+   20 · Ḥajj: Minā, ʿArafāt until sunset, al-Mashʿar al-Ḥarām at Muzdalifa, then Minā (2:198–199)
+   Each place takes the pilgrims in and sends them on at its own height, so only the right order joins.
+   ===================================================================== */
+NurPZ.kinds({hajj:'#fff1c4'});
+const pil=(y)=>[60,110,160,210,250].map((x,i)=>person(x,y,.5,'#f4f1ea',{mood:'glad'})).join('');
+const placeArt=(k,on)=>{const B={
+ mina1:`<rect width="300" height="300" fill="url(#pzday)"/>${hills('#b8a07a','#a08a62')}${[40,100,160,220].map(x=>`<path d="M${x},230l30,-46l30,46Z" fill="#f4f1ea" stroke="#c9c2b0" stroke-width="2"/>`).join('')}${AR(150,60,22,'مِنًى · يَوْمُ الثَّامِنِ','#0b1430','text-anchor="middle"')}`,
+ arafat:`<rect width="300" height="300" fill="${on?'url(#pzdusk)':'url(#pzday)'}"/>${on?`<circle cx="230" cy="214" r="30" fill="#ffb060"/>`:`<circle cx="150" cy="60" r="28" fill="#ffd060"/>`}<path d="M60,250C90,170 210,170 240,250Z" fill="#9a8a6a"/><rect x="146" y="150" width="8" height="40" fill="#efe2c2"/>${pil(270)}${AR(150,110,22,on?'غَرَبَتِ الشَّمْسُ: أَفِيضُوا':'عَرَفَات · يَوْمُ التَّاسِعِ','#0b1430','text-anchor="middle"')}`,
+ muzd:`<rect width="300" height="300" fill="url(#pznight)"/>${stars(16,180,7)}<rect y="230" width="300" height="70" fill="#5a4a3a"/>${pil(256)}${[...Array(7)].map((_,i)=>`<circle cx="${110+i*12}" cy="276" r="4" fill="#9a8a7a"/>`).join('')}${AR(150,70,20,'مُزْدَلِفَة · المَشْعَرُ الحَرَامُ','#fff1c4','text-anchor="middle"')}`,
+ mina2:`<rect width="300" height="300" fill="url(#pzdawn)"/>${hills('#b8a07a','#a08a62')}<rect x="130" y="120" width="40" height="110" fill="#b8a888" stroke="#7a6a5a" stroke-width="3"/>${pil(276)}${AR(150,60,20,'مِنًى · جَمْرَةُ العَقَبَةِ · يَوْمُ النَّحْرِ','#fff1c4','text-anchor="middle"')}`}[k];
+ return `${B}${on&&k!=='arafat'?glow(150,150,150,.4):''}`};
+S.i_hj_mina1={label:T3('منى يوم التروية','Minā on the eighth day','Minā op de achtste dag'),art:placeArt('mina1',0),src:['hajj'],ports:[{e:'r',at:90,k:'hajj'}]};
+S.i_hj_arafat={label:T3('عرفات: الوقوف حتى الغروب','ʿArafāt: standing until sunset','ʿArafāt: staan tot zonsondergang'),art:placeArt('arafat',0),ports:[{e:'l',at:90,k:'hajj'}],power:[{k:'hajj',e:'l',to:'i_hj_arafatW'}]};
+S.i_hj_arafatW={label:T3('يقفون بعرفات ويدعون حتى تغرب الشمس','They stand at ʿArafāt and pray until the sun sets','Ze staan op ʿArafāt en bidden tot de zon ondergaat'),art:(c,x)=>placeArt('arafat',0)+glow(150,60,60,.8),ports:[{e:'l',at:90,k:'hajj'}],tap:[{x:150,y:120,r:130,set:'i_hj_arafatS'}]};
+S.i_hj_arafatS={label:T3('غربت الشمس: أفاضوا من عرفات','The sun has set: they move on from ʿArafāt','De zon is onder: ze trekken verder vanaf ʿArafāt'),art:placeArt('arafat',1),ports:[{e:'l',at:90,k:'hajj'},{e:'r',at:210,k:'hajj'}]};
+S.i_hj_muzd={label:T3('مزدلفة ليلًا','Muzdalifa at night','Muzdalifa in de nacht'),art:(c,x)=>placeArt('muzd',x.on),ports:[{e:'l',at:210,k:'hajj'},{e:'b',at:150,k:'hajj'}]};
+S.i_hj_mina2={label:T3('منى يوم النحر','Minā on the day of sacrifice','Minā op de dag van het offer'),art:(c,x)=>placeArt('mina2',x.on),ports:[{e:'t',at:150,k:'hajj'}],sink:1};
+S.i_hj_kaaba={label:T3('المسجد الحرام','The Sacred Mosque','De Heilige Moskee'),art:`<rect width="300" height="300" fill="url(#pzday)"/><rect y="200" width="300" height="100" fill="#e9e4d6"/><rect x="110" y="110" width="80" height="90" fill="#14110f"/><rect x="110" y="130" width="80" height="10" fill="#c9a040"/>${AR(150,60,20,'طَوَافُ الإِفَاضَةِ بَعْدَ مِنًى','#0b1430','text-anchor="middle"')}`,ports:[{e:'l',at:150,k:'hajj'},{e:'t',at:150,k:'hajj'}],sink:1};
+
 NurPZ.scenes(S);
 NurPZ.add({id:'islamic-worship',subject:'islamic',start:5,
  title:T3('عبادة بين يديك','Worship in your hands','Aanbidding in je handen'),
@@ -420,6 +509,83 @@ NurPZ.add({id:'islamic-worship',subject:'islamic',start:5,
    p:T3('حصدتَ الزرعين في يوم الحصاد، وأخرجتَ من زرع المطر العشر، ومن زرع البئر نصف العشر. فالذي سقاه الله بالمطر بلا تعب زكاته أكثر، والذي تعب صاحبه في سقيه بالبعير والدلو زكاته أقلّ. وهذا من عدل الشريعة. وقال الله تعالى: «كُلُوا مِن ثَمَرِهِ إِذَا أَثْمَرَ وَآتُوا حَقَّهُ يَوْمَ حَصَادِهِ».',
     'You harvested both fields on harvest day, gave a tenth from the rain-watered field and half a tenth from the well-watered field. The field Allah watered with rain at no cost gives more; the field its owner worked hard to water with a camel and bucket gives less. That is the fairness of the law. Allah says: “Eat of its fruit when it bears fruit, and give its due on the day of its harvest” (Qur’an 6:141).',
     'Je oogstte beide velden op de oogstdag, en gaf een tiende van het regenveld en een halve tiende van het putveld. Het veld dat Allah zonder moeite met regen water gaf, geeft meer; het veld dat de eigenaar met kameel en emmer moeizaam water gaf, geeft minder. Dat is de rechtvaardigheid van de wet. Allah zegt: “Eet van de vruchten als ze vrucht dragen, en geef wat het toekomt op de dag van de oogst” (Koran 6:141).'),
-   src:SRC('صحيح البخاري 1483، عن ابن عمر؛ القرآن 6:141','Sahih al-Bukhari 1483, narrated by Ibn ʿUmar; Qur’an 6:141','Sahih al-Bukhari 1483, overgeleverd door Ibn ʿUmar; Koran 6:141')}}
+   src:SRC('صحيح البخاري 1483، عن ابن عمر؛ القرآن 6:141','Sahih al-Bukhari 1483, narrated by Ibn ʿUmar; Qur’an 6:141','Sahih al-Bukhari 1483, overgeleverd door Ibn ʿUmar; Koran 6:141')}},
+{id:'adhan',grid:[2,5],par:5,diff:1,reveal:'أذان',
+  title:T3('يشفع الأذان ويوتر الإقامة','The adhan in pairs, the iqama single','De adhan in paren, de iqama enkel'),
+  cards:[{id:'hA',scene:'i_ad_hA',at:0},{id:'a0',scene:'i_ad_0_1',at:1},{id:'a1',scene:'i_ad_1_2',at:2},{id:'a2',scene:'i_ad_2_1',at:3},{id:'a3',scene:'i_ad_3_2',at:4},
+   {id:'hI',scene:'i_ad_hI',at:5},{id:'q0',scene:'i_ad_0_2',at:6},{id:'q1',scene:'i_ad_1_1',at:7},{id:'q2',scene:'i_ad_2_1',at:8},{id:'q3',scene:'i_ad_3_2',at:9}],
+  goal:{powered:['a0','a1','a2','a3','q0','q1','q2','q3']},
+  sol:[['tap','a0'],['tap','a2'],['tap','q0'],['tap','q3']],
+  hint:T3('في الصف الأعلى الأذان، وفي الأسفل الإقامة. انقر على كل جملة لتغيّر عدد مرّاتها: في الأذان تُقال كل جملة مرّتين، وفي الإقامة مرّة واحدة.',
+   'The top row is the adhan, the bottom row the iqama. Tap each phrase to change how many times it is said: in the adhan each phrase is said twice, in the iqama once.',
+   'De bovenste rij is de adhan, de onderste de iqama. Tik op elke zin om te veranderen hoe vaak hij gezegd wordt: in de adhan wordt elke zin twee keer gezegd, in de iqama één keer.'),
+  learn:{h:T3('الأذان والإقامة','The adhan and the iqama','De adhan en de iqama'),
+   ar:'فَأُمِرَ بِلاَلٌ أَنْ يَشْفَعَ الأَذَانَ وَأَنْ يُوتِرَ الإِقَامَةَ',key:'يَشْفَعَ الأَذَانَ وَيُوتِرَ الإِقَامَةَ',
+   tr:T3('','“Bilāl was told to say the adhan in pairs and the iqama singly.”','“Bilāl kreeg opdracht de adhan in paren te zeggen en de iqama enkel.”'),
+   p:T3('جعلتَ جُمل الأذان مثنى مثنى، وجمل الإقامة واحدة واحدة. الأذان نداء للناس البعيدين ليأتوا إلى المسجد، فيكرّر المؤذّن ليسمعوا، والإقامة إعلام للحاضرين بأن الصلاة تبدأ الآن، فتكون أقصر. قال أنس: لمّا كثر الناس أرادوا علامة يعرفون بها وقت الصلاة، فأُمر بلال بذلك.',
+    'You made the adhan phrases come in pairs and the iqama phrases one by one. The adhan calls people who are far away to come to the mosque, so the muʾadhdhin repeats so they hear. The iqama tells those already there that the prayer starts now, so it is shorter. Anas said: when the people grew many, they wanted a sign to know the prayer time, and Bilāl was told to do this. (In the iqama, “qad qāmati ṣ-ṣalāh”, the prayer has begun, is said twice.)',
+    'Je zette de zinnen van de adhan in paren en die van de iqama één voor één. De adhan roept mensen die ver weg zijn naar de moskee, dus de muʾadhdhin herhaalt zodat ze het horen. De iqama zegt tegen wie er al is dat het gebed nu begint, dus is hij korter. Anas zei: toen de mensen talrijk werden, wilden ze een teken om de gebedstijd te kennen, en Bilāl kreeg deze opdracht. (In de iqama wordt “qad qāmati ṣ-ṣalāh”, het gebed is begonnen, twee keer gezegd.)'),
+   src:SRC('صحيح البخاري 605، عن أنس بن مالك','Sahih al-Bukhari 605, narrated by Anas ibn Mālik','Sahih al-Bukhari 605, overgeleverd door Anas ibn Mālik')}},
+ {id:'saff',grid:[2,4],par:5,diff:1,reveal:'صف',
+  title:T3('سوّوا صفوفكم','Straighten your rows','Maak jullie rijen recht'),
+  cards:[{id:'w4',scene:'i_sf_w4lvl',at:0},{id:'imam',scene:'i_sf_imam',at:1},{id:'w1',scene:'i_sf_w1behind',at:4},{id:'w2',scene:'i_sf_w2lvl',at:5},{id:'w3',scene:'i_sf_w3ahead',at:7}],
+  goal:{powered:['w1','w2','w3','w4']},keep:['imam','w1','w2','w3','w4'],
+  sol:[['move','w4',6],['tap','w1'],['tap','w3'],['tap','w3']],
+  hint:T3('الصفّ خلف الإمام. سُدّ الفُرجة في الصف، وانقر على كل مصلٍّ متقدّم أو متأخّر حتى يقف كتفًا بكتف مع إخوانه.',
+   'The row is behind the imam. Fill the gap in the row, and tap each worshipper who stands ahead or behind until he stands shoulder to shoulder with the others.',
+   'De rij staat achter de imam. Vul het gat in de rij, en tik op elke biddende die vóór of achter staat tot hij schouder aan schouder staat met de anderen.'),
+  learn:{h:T3('تسوية الصفوف','Straight rows','Rechte rijen'),
+   ar:'سَوُّوا صُفُوفَكُمْ فَإِنَّ تَسْوِيَةَ الصُّفُوفِ مِنْ إِقَامَةِ الصَّلاَةِ',key:'سَوُّوا صُفُوفَكُمْ',
+   tr:T3('','“Straighten your rows, for straightening the rows is part of establishing the prayer.”','“Maak jullie rijen recht, want het rechtmaken van de rijen hoort bij het goed verrichten van het gebed.”'),
+   p:T3('سددتَ الفرجة، وأرجعتَ المتقدّم وقدّمتَ المتأخّر، حتى صار الصفّ خطًّا واحدًا كتفًا بكتف. فالصلاة في جماعة ليست أن يقف الناس قرب بعضهم فقط، بل أن يقفوا صفًّا مستويًا متراصًّا، فهذا من إقامة الصلاة.',
+    'You filled the gap, brought the one ahead back and the one behind forward, until the row was one straight line, shoulder to shoulder. Praying together is not only standing near each other: it is standing in one straight, close row, and that is part of establishing the prayer.',
+    'Je vulde het gat, haalde wie vóór stond terug en wie achter stond naar voren, tot de rij één rechte lijn was, schouder aan schouder. Samen bidden is niet alleen dicht bij elkaar staan: het is in één rechte, gesloten rij staan, en dat hoort bij het goed verrichten van het gebed.'),
+   src:SRC('صحيح البخاري 723، عن أنس بن مالك','Sahih al-Bukhari 723, narrated by Anas ibn Mālik','Sahih al-Bukhari 723, overgeleverd door Anas ibn Mālik')}},
+ {id:'sujud',grid:[2,4],par:6,diff:1,reveal:'سجود',
+  title:T3('على سبعة أعظم','On seven bones','Op zeven botten'),
+  cards:[{id:'start',scene:'i_sj_start',at:0},{id:'jabha',scene:'i_sj_jabha',at:1},{id:'elbow',scene:'i_sj_elbowF',at:2},{id:'yadan',scene:'i_sj_yadan',at:3},
+   {id:'rukba',scene:'i_sj_rukba',at:4},{id:'qadam',scene:'i_sj_qadam',at:5},{id:'end',scene:'i_sj_end',at:7}],
+  goal:{scene:{jabha:'i_sj_jabhaD',yadan:'i_sj_yadanD',rukba:'i_sj_rukbaD',qadam:'i_sj_qadamD',elbow:'i_sj_elbowU',end:'i_sj_endOn'},powered:['jabha','yadan','rukba','qadam','elbow']},keep:['start','jabha','yadan','rukba','qadam','elbow','end'],
+  sol:[['tap','jabha'],['tap','yadan'],['tap','rukba'],['tap','qadam'],['tap','elbow']],
+  hint:T3('انقر على كل عضو من أعضاء السجود حتى يمسّ الأرض: الجبهة مع الأنف، واليدان، والركبتان، وأطراف القدمين. أمّا الذراعان فارفعهما عن الأرض ولا تبسطهما.',
+   'Tap each part of the prostration until it touches the ground: the forehead with the nose, the two hands, the two knees and the tips of the feet. But lift the forearms off the ground: do not spread them flat.',
+   'Tik op elk deel van de neerknieling tot het de grond raakt: het voorhoofd met de neus, de twee handen, de twee knieën en de tenen. Maar til de onderarmen van de grond: leg ze niet plat.'),
+  learn:{h:T3('أعضاء السجود','The parts of prostration','De delen van de neerknieling'),
+   ar:'أُمِرْتُ أَنْ أَسْجُدَ عَلَى سَبْعَةِ أَعْظُمٍ: عَلَى الْجَبْهَةِ ـ وَأَشَارَ بِيَدِهِ عَلَى أَنْفِهِ ـ وَالْيَدَيْنِ، وَالرُّكْبَتَيْنِ، وَأَطْرَافِ الْقَدَمَيْنِ',key:'عَلَى سَبْعَةِ أَعْظُمٍ',
+   tr:T3('','“I was commanded to prostrate on seven bones: the forehead (and he pointed with his hand to his nose), the two hands, the two knees and the tips of the two feet.”','“Mij werd opgedragen neer te knielen op zeven botten: het voorhoofd (en hij wees met zijn hand naar zijn neus), de twee handen, de twee knieën en de tenen van beide voeten.”'),
+   p:T3('عددتَ السبعة: الجبهة مع الأنف واحد، ثم يدان، ثم ركبتان، ثم قدمان: سبعة. ورفعتَ الذراعين عن الأرض، لأن النبي ﷺ قال: «اعْتَدِلُوا فِي السُّجُودِ، وَلاَ يَبْسُطْ أَحَدُكُمْ ذِرَاعَيْهِ انْبِسَاطَ الْكَلْبِ».',
+    'You counted the seven: the forehead with the nose is one, then two hands, two knees and two feet: seven. And you lifted the forearms off the ground, because the Prophet ﷺ said: “Be balanced in prostration, and let none of you spread his forearms flat like a dog” (Bukhari 822).',
+    'Je telde de zeven: het voorhoofd met de neus is één, dan twee handen, twee knieën en twee voeten: zeven. En je tilde de onderarmen van de grond, omdat de Profeet ﷺ zei: “Wees evenwichtig in de neerknieling, en laat niemand zijn onderarmen plat uitspreiden zoals een hond” (Bukhari 822).'),
+   src:SRC('صحيح البخاري 812 و822','Sahih al-Bukhari 812 and 822','Sahih al-Bukhari 812 en 822')}},
+ {id:'witr',grid:[2,3],par:3,diff:1,reveal:'وتر',
+  title:T3('مثنى مثنى، ثم الوتر','Two by two, then the witr','Twee aan twee, dan de witr'),
+  cards:[{id:'isha',scene:'i_n_isha',at:0},{id:'witr',scene:'i_n_witr',at:1},{id:'p1',scene:'i_n_pair',at:2},{id:'dawn',scene:'i_n_dawn',at:3},{id:'p2',scene:'i_n_pair',at:4},{id:'p3',scene:'i_n_pair',at:5}],
+  goal:{scene:{dawn:'i_n_dawnOn'},powered:['p1','p2','p3']},keep:['isha','p1','p2','p3','witr','dawn'],
+  sol:[['move','p1',1],['move','p2',2]],
+  hint:T3('صلاة الليل ركعتان ركعتان. صِل الركعات الست بعضها ببعض من صلاة العشاء، ثم اجعل الوتر بعدها، وقبيل الفجر بعد الوتر. ما يأتي بعد الوتر لا يصله نور صلاة الليل.',
+   'The night prayer is two rakʿas at a time. Link all three pairs together, starting from ʿIshāʾ, then put the witr after them, and the time before dawn after the witr. Nothing after the witr gets the night prayer’s light.',
+   'Het nachtgebed is twee rakʿa per keer. Verbind alle drie de paren met elkaar, vanaf ʿIshāʾ, zet de witr erachter, en de tijd vóór de dageraad na de witr. Wat na de witr komt, krijgt het licht van het nachtgebed niet.'),
+  learn:{h:T3('صلاة الليل والوتر','The night prayer and the witr','Het nachtgebed en de witr'),
+   ar:'صَلاَةُ اللَّيْلِ مَثْنَى مَثْنَى، فَإِذَا خَشِيَ أَحَدُكُمُ الصُّبْحَ صَلَّى رَكْعَةً وَاحِدَةً تُوتِرُ لَهُ مَا قَدْ صَلَّى',key:'مَثْنَى مَثْنَى',
+   tr:T3('','“The night prayer is two by two. When one of you fears the dawn is near, he prays one rakʿa, which makes what he has prayed odd.”','“Het nachtgebed is twee aan twee. Wanneer iemand van jullie vreest dat de dageraad nadert, bidt hij één rakʿa, die wat hij gebeden heeft oneven maakt.”'),
+   p:T3('صلّيتَ ستّ ركعات ركعتين ركعتين، ثم ركعة الوتر فصارت سبعًا، وجاء الصبح والوتر آخر صلاتك. وكان ابن عمر يقول: «اجْعَلُوا آخِرَ صَلاَتِكُمْ بِاللَّيْلِ وِتْرًا، فَإِنَّ النَّبِيَّ ﷺ أَمَرَ بِهِ».',
+    'You prayed six rakʿas, two by two, then the one rakʿa of witr, which made seven, and dawn came with the witr as your last prayer. Ibn ʿUmar used to say: “Make the last of your night prayer witr, for the Prophet ﷺ commanded it” (Bukhari 472).',
+    'Je bad zes rakʿa, twee aan twee, dan de ene rakʿa witr, wat zeven maakte, en de dageraad kwam met de witr als je laatste gebed. Ibn ʿUmar zei altijd: “Maak het laatste van je nachtgebed witr, want de Profeet ﷺ heeft het geboden” (Bukhari 472).'),
+   src:SRC('صحيح البخاري 990 و472، عن ابن عمر','Sahih al-Bukhari 990 and 472, narrated by Ibn ʿUmar','Sahih al-Bukhari 990 en 472, overgeleverd door Ibn ʿUmar')}},
+ {id:'hajj',grid:[2,3],par:6,diff:1,reveal:'حج',
+  title:T3('فإذا أفضتم من عرفات','When you move on from ʿArafāt','Wanneer jullie van ʿArafāt verder trekken'),
+  cards:[{id:'arafat',scene:'i_hj_arafat',at:0},{id:'muzd',scene:'i_hj_muzd',at:1},{id:'kaaba',scene:'i_hj_kaaba',at:2},{id:'mina2',scene:'i_hj_mina2',at:3},{id:'mina1',scene:'i_hj_mina1',at:4}],
+  goal:{powered:['mina2']},keep:['mina1','arafat','muzd','mina2'],
+  sol:[['move','mina1',0],['move','arafat',1],['move','muzd',2],['move','mina2',5],['tap','arafat']],
+  hint:T3('رتّب أيام الحج: منى يوم الثامن، ثم عرفات يوم التاسع، ثم مزدلفة في الليل، ثم منى يوم النحر تحت مزدلفة. وفي عرفات انتظر حتى تغرب الشمس، وانقر عليها لتفيض.',
+   'Put the days of Ḥajj in order: Minā on the eighth, then ʿArafāt on the ninth, then Muzdalifa at night, then Minā on the day of sacrifice under Muzdalifa. At ʿArafāt wait until sunset, then tap it to move on.',
+   'Zet de dagen van de Ḥajj op volgorde: Minā op de achtste, dan ʿArafāt op de negende, dan Muzdalifa in de nacht, dan Minā op de dag van het offer onder Muzdalifa. Wacht op ʿArafāt tot zonsondergang, en tik er dan op om verder te trekken.'),
+  learn:{h:T3('أيام الحج','The days of Ḥajj','De dagen van de Ḥajj'),
+   ar:'فَإِذَآ أَفَضْتُم مِّنْ عَرَفَٰتٍ فَٱذْكُرُواْ ٱللَّهَ عِندَ ٱلْمَشْعَرِ ٱلْحَرَامِ ۖ وَٱذْكُرُوهُ كَمَا هَدَىٰكُمْ',key:'عِندَ ٱلْمَشْعَرِ ٱلْحَرَامِ',
+   tr:T3('','“When you move on from ʿArafāt, remember Allah at al-Mashʿar al-Ḥarām, and remember Him as He has guided you.” (Qur’an 2:198)','“Wanneer jullie van ʿArafāt verder trekken, gedenk Allah dan bij al-Mashʿar al-Ḥarām, en gedenk Hem zoals Hij jullie geleid heeft.” (Koran 2:198)'),
+   p:T3('سرتَ مع الحجّاج: من منى يوم الثامن إلى عرفات يوم التاسع، ووقفوا يدعون حتى غربت الشمس، ثم أفاضوا إلى مزدلفة وهي المشعر الحرام فباتوا بها، ثم رجعوا إلى منى يوم النحر لرمي جمرة العقبة. وطواف الإفاضة بالبيت يأتي بعد ذلك، لا قبل عرفات.',
+    'You travelled with the pilgrims: from Minā on the eighth day to ʿArafāt on the ninth, where they stood in prayer until sunset, then moved on to Muzdalifa, al-Mashʿar al-Ḥarām, to spend the night, then back to Minā on the day of sacrifice to throw at Jamrat al-ʿAqaba. The ṭawāf al-ifāḍa at the Kaaba comes after that, not before ʿArafāt.',
+    'Je reisde met de pelgrims: van Minā op de achtste dag naar ʿArafāt op de negende, waar ze in gebed stonden tot zonsondergang, dan verder naar Muzdalifa, al-Mashʿar al-Ḥarām, om er de nacht door te brengen, en terug naar Minā op de dag van het offer om te werpen bij Jamrat al-ʿAqaba. De ṭawāf al-ifāḍa bij de Kaaba komt daarna, niet vóór ʿArafāt.'),
+   src:SRC('القرآن 2:198–199','Qur’an 2:198–199','Koran 2:198–199')}}
  ]});
 })();

@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 if(!window.NurPZ||!NurPZ.kit||!NurPZ.kit.person)return;
-const {T3,AR,f1,SRC,stars,hills,person,stream,trail,glow,date}=NurPZ.kit;
+const {T3,AR,f1,SRC,stars,hills,person,stream,trail,glow,date,coin}=NurPZ.kit;
 const S={};
 
 /* =====================================================================
@@ -246,6 +246,92 @@ S.q_rh_dead={label:T3('أرض ميتة لا نبات فيها','A dead land with
 S.q_rh_live={label:T3('أحيا الله الأرض بعد موتها','Allah gave the land life after its death','Allah gaf het land leven na zijn dood'),art:landArt('live'),ports:S.q_rh_dead.ports,sink:1};
 S.q_rh_rock={label:T3('صخرة','A rock','Een rots'),art:`<rect width="300" height="300" fill="url(#pzday)"/><path d="M40,280L80,140L160,100L240,150L270,280Z" fill="#7a6a5a" stroke="#4a3a2a" stroke-width="3"/>`};
 
+/* =====================================================================
+   16 · Luqmān's advice: do not turn your cheek away, be moderate in your walk, lower your voice (31:18–19)
+   Luqmān is not drawn: his words come on a scroll.
+   ===================================================================== */
+NurPZ.kinds({adab:'#9fe3c8'});
+const Q4=k=>[{e:'l',at:150,k},{e:'r',at:150,k},{e:'t',at:150,k},{e:'b',at:150,k}];
+const lqBg=good=>`<rect width="300" height="300" fill="${good?'#f2e2bc':'url(#pzday)'}"/>${good?glow(150,150,140,.4):''}<rect y="240" width="300" height="60" fill="url(#pzsand)"/>`;
+const LQ={
+ khadd:{bad:T3('يصعّر خدّه للناس','Turning his cheek away from people','Zijn wang afwenden van mensen'),good:T3('يقبل على الناس بوجهه','Facing people kindly','Mensen vriendelijk aankijken'),w:['لَا تُصَعِّرْ خَدَّكَ','وَجْهٌ طَلْق'],
+  a:g=>`${person(200,250,1,'#7a2a4a',{mood:g?'glad':'sad'})}<g transform="translate(100 250) scale(${g?1:-1} 1)">${person(0,0,1.3,'#1d3f86',{mood:g?'glad':''})}</g>${g?'':`<path d="M70,120l-20,-14" stroke="#8a3a1a" stroke-width="3"/>`}`},
+ mashy:{bad:T3('يمشي مرحًا مختالًا','Strutting proudly','Trots rondparaderen'),good:T3('يقصد في مشيه','Walking at a modest pace','Bescheiden lopen'),w:['وَلَا تَمْشِ مَرَحًا','وَٱقْصِدْ فِي مَشْيِكَ'],
+  a:g=>`${g?person(150,250,1.3,'#1d3f86',{mood:'glad'})+`<path d="M110,262h80" stroke="#8a6a3a" stroke-width="3" stroke-dasharray="6 8"/>`:`<g transform="rotate(-10 150 250)">${person(150,250,1.5,'#b8542e')}</g><path d="M90,120l-20,-20M210,120l20,-20" stroke="#e2ac46" stroke-width="4"/>`}`},
+ sawt:{bad:T3('يرفع صوته','Raising his voice','Zijn stem verheffen'),good:T3('يغضّ من صوته','Lowering his voice','Zijn stem dempen'),w:['أَنكَرَ ٱلْأَصْوَٰتِ','وَٱغْضُضْ مِن صَوْتِكَ'],
+  a:g=>`${person(110,250,1.3,'#1d3f86',{mood:g?'glad':''})}${g?[0,1].map(i=>`<path d="M${150+i*10},${170-i*4}a${10+i*8},${10+i*8} 0 0 1 0,${20+i*16}" stroke="#147a72" stroke-width="3" fill="none"/>`).join(''):[0,1,2,3].map(i=>`<path d="M${150+i*22},${150-i*12}a${20+i*22},${20+i*22} 0 0 1 0,${40+i*44}" stroke="#b8542e" stroke-width="${6-i}" fill="none"/>`).join('')}${person(240,256,.8,'#7a2a4a',{mood:g?'glad':'sad'})}`}};
+for(const k in LQ){const o=LQ[k];
+ S['q_lq_'+k]={label:o.bad,art:`${lqBg(0)}${o.a(0)}${AR(150,50,22,o.w[0],'#8a3a1a','text-anchor="middle"')}`,ports:Q4('adab'),sink:1,tap:[{x:150,y:170,r:120,set:'q_lq_'+k+'G'}]};
+ S['q_lq_'+k+'G']={label:o.good,art:(c,x)=>`${lqBg(x.on)}${o.a(1)}${AR(150,50,22,o.w[1],'#147a72','text-anchor="middle"')}`,ports:Q4('adab'),tap:[{x:150,y:170,r:120,set:'q_lq_'+k}]}}
+S.q_lq_scroll={label:T3('وصية لقمان لابنه','Luqmān’s advice to his son','Het advies van Luqmān aan zijn zoon'),art:`<rect width="300" height="300" fill="url(#pzwood)"/><rect x="50" y="50" width="200" height="200" rx="10" fill="#f6ecd2" stroke="#b39660" stroke-width="3"/><rect x="40" y="40" width="220" height="20" rx="10" fill="#c9a467"/><rect x="40" y="240" width="220" height="20" rx="10" fill="#c9a467"/>${AR(150,130,30,'يَا بُنَيَّ','#5a3a10','text-anchor="middle"')}${AR(150,180,18,'وَصِيَّةُ لُقْمَان','#7a5a1c','text-anchor="middle"')}`,src:['adab'],ports:Q4('adab')};
+const crowdArt=on=>`<rect width="300" height="300" fill="${on?'#f2d79a':'url(#pzday)'}"/>${on?glow(150,160,150,.6):''}<rect y="240" width="300" height="60" fill="url(#pzsand)"/>${[60,120,180,240].map((x,i)=>person(x,250,.85,['#147a72','#7a2a4a','#5a4a7a','#3f7a3a'][i],{mood:on?'glad':'sad'})).join('')}${AR(150,60,20,on?'أَحَبَّهُ النَّاسُ':'النَّاس','#5a3a10','text-anchor="middle"')}`;
+S.q_lq_people={label:T3('الناس','People','Mensen'),art:crowdArt(0),ports:Q4('adab'),sink:1,power:[{k:'adab',to:'q_lq_peopleOn'}]};
+S.q_lq_peopleOn={label:T3('أحبّه الناس','People loved him','Mensen hielden van hem'),art:crowdArt(1),ports:Q4('adab'),sink:1};
+
+/* =====================================================================
+   17 · The wall about to fall, set up again; beneath it the orphans’ treasure (18:77, 18:82)
+   Neither Mūsā nor al-Khaḍir is drawn: only the wall, the bricks and the two orphans.
+   ===================================================================== */
+NurPZ.kinds({yatim:'#ffd98a'});
+const wallArt=(st)=>{const tilt=st==='lean'?14:st==='mid'?7:0;
+ return `<rect width="300" height="300" fill="url(#pzday)"/><rect y="250" width="300" height="50" fill="#a08a62"/>${st==='open'?`<path d="M90,260h120v-30h-120Z" fill="#5a3a20"/>${[0,1,2,3].map(i=>`<circle cx="${110+i*26}" cy="244" r="10" fill="#e2ac46" stroke="#8a6a2a" stroke-width="2"/>`).join('')}${glow(150,240,90,.8)}`:''}
+ <g transform="rotate(${tilt} 70 250)">${[...Array(6)].map((_,r)=>[...Array(4)].map((_,c)=>{const miss=(st==='lean'&&(r===2&&c===1||r===4&&c===2))||(st==='mid'&&r===4&&c===2);return miss?'':`<rect x="${70+c*40+(r%2)*20-(r%2&&c===3?20:0)}" y="${250-(r+1)*30}" width="${r%2&&c===3?20:38}" height="28" fill="#b8784a" stroke="#7a4a2a" stroke-width="2"/>`}).join('')).join('')}</g>
+ ${st==='lean'?AR(150,40,20,'جِدَارٌ يُرِيدُ أَن يَنقَضَّ','#8a3a1a','text-anchor="middle"'):st==='up'||st==='open'?AR(150,40,20,st==='open'?'يَسْتَخْرِجَا كَنزَهُمَا':'فَأَقَامَهُ','#147a72','text-anchor="middle"'):''}${st==='up'||st==='open'?`<path d="M276,200H300" stroke="#ffd98a" stroke-width="5"/>`:''}`};
+S.q_kh_wall={label:T3('جدار يريد أن ينقضّ','A wall about to fall down','Een muur die op instorten staat'),art:wallArt('lean'),accept:{q_kh_brick:'q_kh_wallM'}};
+S.q_kh_wallM={label:T3('الجدار يُرمَّم','The wall being repaired','De muur wordt hersteld'),art:wallArt('mid'),accept:{q_kh_brick:'q_kh_wallU'}};
+S.q_kh_wallU={label:T3('أقام الجدار','He set the wall straight','Hij zette de muur recht'),art:wallArt('up'),ports:[{e:'r',at:200,k:'yatim'}],power:[{k:'yatim',e:'r',to:'q_kh_wallO'}]};
+S.q_kh_wallO={label:T3('استخرج اليتيمان كنزهما','The two orphans took out their treasure','De twee wezen haalden hun schat tevoorschijn'),art:wallArt('open'),ports:[{e:'r',at:200,k:'yatim'}]};
+const brickT=n=>`<rect width="300" height="300" fill="url(#pzwood)"/>${AR(150,46,22,'طُوب','#f6e7b8','text-anchor="middle"')}${[...Array(n)].map((_,i)=>`<rect x="${60+i*100}" y="120" width="80" height="50" fill="#b8784a" stroke="#7a4a2a" stroke-width="3"/>`).join('')}`;
+S.q_kh_tray={label:T3('طوب','Bricks','Bakstenen'),art:brickT(2),peels:[{x:50,y:100,w:200,h:90,make:'q_kh_brick',keep:1}]};
+S.q_kh_brick={label:T3('طوبة','A brick','Een baksteen'),art:`<rect width="300" height="300" fill="url(#pzwood)"/><rect x="90" y="120" width="120" height="70" fill="#b8784a" stroke="#7a4a2a" stroke-width="4"/>`};
+S.q_kh_wage={label:T3('لو شئت لاتخذت عليه أجرًا','You could have taken a wage for it','Je had er loon voor kunnen nemen'),art:`<rect width="300" height="300" fill="url(#pzwall)"/>${[100,150,200].map(x=>coin(x,170,24)).join('')}${AR(150,80,20,'أَجْرًا؟','#5a3a10','text-anchor="middle"')}`};
+const orphArt=g=>`<rect width="300" height="300" fill="url(#pzday)"/><rect y="250" width="300" height="50" fill="#a08a62"/>${g?person(110,250,1.3,'#1d3f86',{mood:'glad'})+person(200,250,1.3,'#3f7a3a',{mood:'glad'})+`<path d="M0,200H24" stroke="#ffd98a" stroke-width="5"/>${AR(150,50,20,'بَلَغَا أَشُدَّهُمَا','#147a72','text-anchor="middle"')}`:person(120,250,.7,'#1d3f86')+person(180,250,.7,'#3f7a3a')+AR(150,50,20,'غُلَامَانِ يَتِيمَانِ','#5a3a10','text-anchor="middle"')}`;
+S.q_kh_orph={label:T3('غلامان يتيمان صغيران','Two young orphan boys','Twee jonge weesjongens'),art:orphArt(0),tap:[{x:150,y:200,r:110,set:'q_kh_orphG'}]};
+S.q_kh_orphG={label:T3('كبر اليتيمان','The orphans have grown up','De wezen zijn opgegroeid'),art:orphArt(1),src:['yatim'],ports:[{e:'l',at:200,k:'yatim'}]};
+
+/* =====================================================================
+   18 · The elephant army and the birds in flocks (105)
+   ===================================================================== */
+NurPZ.kinds({tayr:'#cfe0ff',sijjil:'#c0703a'});
+const birdS=(x,y,s,stone)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-20,0C-10,-14 0,-14 0,0C0,-14 10,-14 20,0" stroke="#2a2a3a" stroke-width="4" fill="none"/>${stone?`<circle cx="0" cy="8" r="4" fill="#c0703a"/>`:''}</g>`;
+const flockArt=(st,on)=>`<rect width="300" height="300" fill="${on?'#cfe0ff':'#a8c0d8'}"/>${[...Array(9)].map((_,i)=>birdS(50+(i%3)*90+(i>2?20:0),70+Math.floor(i/3)*50,1,st)).join('')}${AR(150,280,20,st?'تَرْمِيهِم بِحِجَارَةٍ':'طَيْرًا أَبَابِيلَ','#0b1430','text-anchor="middle"')}`;
+S.q_fl_flock={label:T3('طير أبابيل: جماعات من الطير','Birds in flocks','Vogels in zwermen'),art:(c,x)=>flockArt(0,x.on),ports:Q4('tayr'),sink:1,tap:[{x:150,y:150,r:130,set:'q_fl_flockS'}]};
+S.q_fl_flockS={label:T3('الطير تحمل حجارة من سجّيل','The birds carry stones of baked clay','De vogels dragen stenen van gebakken klei'),art:(c,x)=>flockArt(1,x.on),ports:[...Q4('tayr'),{e:'b',at:150,k:'sijjil'}],power:[{k:'tayr',to:'q_fl_flockR'}]};
+S.q_fl_flockR={label:T3('ترميهم بحجارة من سجّيل','Pelting them with stones of baked clay','Bekogelen hen met stenen van gebakken klei'),art:flockArt(1,1)+[60,150,240].map(x=>`<path d="M${x},230V300" stroke="#c0703a" stroke-width="3" stroke-dasharray="4 6"/>`).join(''),ports:[...Q4('tayr'),{e:'b',at:150,k:'sijjil'}],src:['sijjil']};
+S.q_fl_sea={label:T3('من جهة البحر','From the direction of the sea','Vanuit de richting van de zee'),art:`<rect width="300" height="300" fill="#a8c0d8"/><rect y="200" width="300" height="100" fill="url(#pzwater)"/>${[...Array(5)].map((_,i)=>birdS(60+i*44,120-(i%2)*20,.8,0)).join('')}<path d="M276,150H300" stroke="#cfe0ff" stroke-width="5"/>`,src:['tayr'],ports:[{e:'r',at:150,k:'tayr'}]};
+const elephant=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-40" rx="46" ry="30" fill="#8a8a92"/><circle cx="40" cy="-52" r="22" fill="#8a8a92"/><path d="M58,-46C70,-30 66,-10 60,0" stroke="#8a8a92" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-30,-16V0M-10,-14V0M14,-14V0M30,-16V0" stroke="#7a7a82" stroke-width="12"/><circle cx="46" cy="-56" r="3" fill="#2a2a2a"/></g>`;
+const armyArt=k=>`<rect width="300" height="300" fill="url(#pzday)"/><rect y="230" width="300" height="70" fill="url(#pzsand)"/>${k?[...Array(14)].map((_,i)=>`<path d="M${20+i*20},${270-(i%3)*8}l12,-6" stroke="#b8a070" stroke-width="4"/>`).join('')+AR(150,70,24,'كَعَصْفٍ مَّأْكُولٍ','#5a3a10','text-anchor="middle"'):elephant(110,240,1.1)+[200,240,270].map(x=>person(x,250,.6,'#5a3a3a')).join('')+AR(150,70,20,'أَصْحَابُ الفِيلِ','#5a3a10','text-anchor="middle"')}`;
+S.q_fl_army={label:T3('جيش أصحاب الفيل','The army of the elephant','Het leger van de olifant'),art:armyArt(0),ports:[{e:'t',at:150,k:'sijjil'}],sink:1,power:[{k:'sijjil',to:'q_fl_armyD'}]};
+S.q_fl_armyD={label:T3('جعلهم كعصف مأكول','He made them like eaten straw','Hij maakte hen als afgegraasd stro'),art:armyArt(1),ports:S.q_fl_army.ports,sink:1};
+S.q_fl_kaaba={label:T3('الكعبة: البيت المحفوظ','The Kaaba, the protected House','De Kaaba, het beschermde Huis'),art:`<rect width="300" height="300" fill="url(#pzday)"/><rect y="230" width="300" height="70" fill="url(#pzsand)"/><rect x="100" y="110" width="100" height="120" fill="#14110f"/><rect x="100" y="134" width="100" height="12" fill="#c9a040"/>${AR(150,70,20,'مَكَّة','#0b1430','text-anchor="middle"')}`};
+
+/* =====================================================================
+   19 · Each swims in its own orbit (36:40)
+   ===================================================================== */
+NurPZ.kinds({shams:'#ffd060',qamar:'#cfe0ff'});
+const orbBg=`<rect width="300" height="300" fill="#0b1430"/>${stars(20,300,8)}`;
+const arcT=(k,on)=>`${orbBg}<path d="M0,150C80,${k==='shams'?110:190} 220,${k==='shams'?110:190} 300,150" stroke="${k==='shams'?'#ffd060':'#cfe0ff'}" stroke-width="${on?6:3}" fill="none" stroke-dasharray="${on?'':'6 8'}"/>${on?(k==='shams'?`<circle cx="150" cy="120" r="10" fill="#ffd060" opacity=".6"/>`:`<circle cx="150" cy="180" r="8" fill="#cfe0ff" opacity=".6"/>`):''}${AR(150,270,18,k==='shams'?'فَلَكُ الشَّمْسِ':'فَلَكُ القَمَرِ',k==='shams'?'#ffd060':'#cfe0ff','text-anchor="middle"')}`;
+S.q_or_s={label:T3('جزء من فلك الشمس','Part of the sun’s orbit','Deel van de baan van de zon'),art:(c,x)=>arcT('shams',x.on),ports:[{e:'l',at:150,k:'shams'},{e:'r',at:150,k:'shams'}]};
+S.q_or_m={label:T3('جزء من فلك القمر','Part of the moon’s orbit','Deel van de baan van de maan'),art:(c,x)=>arcT('qamar',x.on),ports:[{e:'l',at:150,k:'qamar'},{e:'r',at:150,k:'qamar'}]};
+S.q_or_sun={label:T3('الشمس','The sun','De zon'),art:`${orbBg}${glow(150,150,110,.9)}<circle cx="150" cy="150" r="54" fill="#ffd060"/><path d="M204,150H300" stroke="#ffd060" stroke-width="5"/>${AR(150,270,22,'الشَّمْسُ','#ffd060','text-anchor="middle"')}`,src:['shams'],ports:[{e:'r',at:150,k:'shams'}]};
+S.q_or_moon={label:T3('القمر','The moon','De maan'),art:`${orbBg}<circle cx="150" cy="150" r="46" fill="#e8eef4"/><circle cx="134" cy="136" r="9" fill="#c8d0dc"/><circle cx="166" cy="166" r="6" fill="#c8d0dc"/><path d="M196,150H300" stroke="#cfe0ff" stroke-width="5"/>${AR(150,270,22,'القَمَرُ','#cfe0ff','text-anchor="middle"')}`,src:['qamar'],ports:[{e:'r',at:150,k:'qamar'}]};
+const endOrb=(k,on)=>`${orbBg}${on?glow(150,150,120,.5):''}<path d="M0,150H90" stroke="${k==='shams'?'#ffd060':'#cfe0ff'}" stroke-width="4"/><circle cx="170" cy="150" r="70" fill="none" stroke="${k==='shams'?'#ffd060':'#cfe0ff'}" stroke-width="3" stroke-dasharray="${on?'':'4 6'}"/>${AR(170,158,22,on?'يَسْبَحُونَ':'؟','#fff6dc','text-anchor="middle"')}`;
+S.q_or_endS={label:T3('نهاية فلك الشمس','The end of the sun’s orbit','Het einde van de baan van de zon'),art:(c,x)=>endOrb('shams',x.on),ports:[{e:'l',at:150,k:'shams'}],sink:1};
+S.q_or_endM={label:T3('نهاية فلك القمر','The end of the moon’s orbit','Het einde van de baan van de maan'),art:(c,x)=>endOrb('qamar',x.on),ports:[{e:'l',at:150,k:'qamar'}],sink:1};
+
+/* =====================================================================
+   20 · A good word is like a good tree: its root firm, its branches in the sky (14:24–26)
+   ===================================================================== */
+NurPZ.kinds({kalima:'#9fe3c8'});
+const treeP=(k,on)=>{const B={
+ far:`<rect width="300" height="300" fill="url(#pzday)"/><path d="M150,300V200" stroke="#6a4a2a" stroke-width="30"/>${[[150,120,90],[80,160,60],[220,160,60],[150,60,60]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${on?'#3f8a3a':'#5a7a4a'}"/>`).join('')}${on?[[90,140],[130,90],[180,120],[220,170],[150,170],[110,190]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#e05a3a"/>`).join('')+AR(150,24,18,'تُؤْتِي أُكُلَهَا كُلَّ حِينٍ','#0b1430','text-anchor="middle"'):AR(150,24,18,'وَفَرْعُهَا فِي السَّمَاءِ','#0b1430','text-anchor="middle"')}`,
+ trunk:`<rect width="300" height="300" fill="url(#pzday)"/><rect y="230" width="300" height="70" fill="#6a4a2a"/><path d="M150,0V300" stroke="${on?'#7a5a3a':'#6a4a2a'}" stroke-width="44"/>${[0,1,2,3].map(i=>`<path d="M136,${40+i*60}q14,10 28,0" stroke="#4a3018" stroke-width="3" fill="none"/>`).join('')}`,
+ asl:`<rect width="300" height="300" fill="#6a4a2a"/>${[...Array(16)].map((_,i)=>`<circle cx="${(i*71)%300}" cy="${(i*53)%300}" r="${3+(i%3)}" fill="#5a3a1a"/>`).join('')}<path d="M150,0V80" stroke="#6a4a2a" stroke-width="44"/>${[[-120,200],[-60,260],[0,280],[60,260],[120,200],[-90,140],[90,140]].map(([dx,y])=>`<path d="M150,60Q${150+dx/2},${y-40} ${150+dx},${y}" stroke="${on?'#c9a467':'#a07a50'}" stroke-width="10" fill="none" stroke-linecap="round"/>`).join('')}${AR(150,290,18,'أَصْلُهَا ثَابِتٌ','#f6e7b8','text-anchor="middle"')}`}[k];return B};
+const TP2={far:[{e:'b',at:150,k:'kalima'}],trunk:[{e:'b',at:150,k:'kalima'},{e:'t',at:150,k:'kalima'}],asl:[{e:'t',at:150,k:'kalima'},{e:'r',at:150,k:'kalima'}]};
+for(const k in TP2)S['q_tr_'+k]={label:{far:T3('أغصان في السماء','Branches in the sky','Takken in de hemel'),trunk:T3('جذع شجرة','A tree trunk','Een boomstam'),asl:T3('جذور في الأرض','Roots in the earth','Wortels in de aarde')}[k],art:(c,x)=>treeP(k,x.on),ports:TP2[k]};
+S.q_tr_bad={label:T3('شجرة خبيثة اجتُثّت من فوق الأرض','A bad tree uprooted from the earth','Een slechte boom, uit de aarde gerukt'),art:`<rect width="300" height="300" fill="url(#pzday)"/><rect y="220" width="300" height="80" fill="#a08a62"/><g transform="rotate(70 150 220)"><path d="M150,220V100" stroke="#5a4a3a" stroke-width="18"/><path d="M150,100l-30,-40M150,120l30,-40" stroke="#5a4a3a" stroke-width="8"/>${[-30,-10,10,30].map(d=>`<path d="M150,220l${d},30" stroke="#5a4a3a" stroke-width="5"/>`).join('')}</g>${AR(150,60,20,'مَا لَهَا مِن قَرَارٍ','#8a3a1a','text-anchor="middle"')}`,ports:[{e:'l',at:150,k:'kalima'},{e:'t',at:150,k:'kalima'},{e:'b',at:150,k:'kalima'}],sink:1};
+S.q_tr_word={label:T3('كلمة طيبة','A good word','Een goed woord'),art:`<rect width="300" height="300" fill="url(#pzpaper)"/>${AR(150,140,24,'لَا إِلٰهَ إِلَّا اللَّهُ','#147a72','text-anchor="middle"')}${AR(150,200,20,'كَلِمَةٌ طَيِّبَةٌ','#5a3a10','text-anchor="middle"')}<path d="M0,150H24" stroke="#9fe3c8" stroke-width="5"/>`,src:['kalima'],ports:[{e:'l',at:150,k:'kalima'}]};
+
 NurPZ.scenes(S);
 NurPZ.add({id:'quran-prophets',subject:'quran',start:5,
  title:T3('مع الأنبياء','With the prophets','Met de profeten'),
@@ -399,6 +485,81 @@ NurPZ.add({id:'quran-prophets',subject:'quran',start:5,
    p:T3('أدرتَ الرياح نحو البحر فأثارت سحابًا، ثم جعلتَ الأرض الميتة تحته فنزل عليها المطر فاخضرّت. هذه سلسلة الآية بترتيبها: رياح، ثم سحاب، ثم سوق إلى بلد ميت، ثم حياة. وختمت الآية بقوله: «كذلك النشور»: كما تحيا الأرض بعد موتها، يُحيي الله الناس بعد موتهم.',
     'You turned the winds towards the sea so they raised clouds, then put the dead land beneath them, and the rain fell and it turned green. That is the chain of the verse, in order: winds, then clouds, then being driven to a dead land, then life. The verse ends: “So will be the resurrection”: as the earth lives again after its death, Allah will bring people back to life after they die.',
     'Je draaide de winden naar de zee zodat ze wolken lieten opstijgen, en zette het dode land eronder, en de regen viel en het werd groen. Dat is de keten van het vers, op volgorde: winden, dan wolken, dan gedreven naar een dood land, dan leven. Het vers eindigt: “Zo zal de opstanding zijn”: zoals de aarde weer leeft na haar dood, zal Allah de mensen weer tot leven wekken na hun dood.'),
-   src:SRC('القرآن 35:9','Qur’an 35:9','Koran 35:9')}}
+   src:SRC('القرآن 35:9','Qur’an 35:9','Koran 35:9')}},
+{id:'luqman',grid:[2,3],par:5,diff:1,reveal:'لقمان',
+  title:T3('واقصد في مشيك واغضض من صوتك','Be moderate in your walk, lower your voice','Loop bescheiden, demp je stem'),
+  cards:[{id:'people',scene:'q_lq_people',at:0},{id:'khadd',scene:'q_lq_khadd',at:1},{id:'scroll',scene:'q_lq_scroll',at:2},{id:'mashy',scene:'q_lq_mashy',at:3},{id:'sawt',scene:'q_lq_sawt',at:5}],
+  goal:{scene:{khadd:'q_lq_khaddG',mashy:'q_lq_mashyG',sawt:'q_lq_sawtG',people:'q_lq_peopleOn'},powered:['khadd','mashy','sawt']},keep:['scroll','khadd','mashy','sawt','people'],
+  sol:[['tap','khadd'],['tap','mashy'],['tap','sawt'],['move','mashy',4]],
+  hint:T3('في وصية لقمان لابنه ثلاثة آداب. انقر على كل مشهد ليصير كما أوصى: يقبل على الناس بوجهه، ويمشي بتواضع، ويخفض صوته. ثم صِل الوصية بالآداب الثلاثة كلّها حتى تصل إلى الناس.',
+   'Luqmān’s advice to his son has three manners. Tap each scene so it becomes what he advised: facing people kindly, walking humbly, speaking softly. Then link the advice through all three manners until it reaches the people.',
+   'Het advies van Luqmān aan zijn zoon heeft drie manieren. Tik op elke scène zodat ze wordt wat hij aanraadde: mensen vriendelijk aankijken, nederig lopen, zacht spreken. Verbind dan het advies via alle drie de manieren tot het de mensen bereikt.'),
+  learn:{h:T3('وصية لقمان','Luqmān’s advice','Het advies van Luqmān'),
+   ar:'وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ وَلَا تَمْشِ فِي ٱلْأَرْضِ مَرَحًا ۖ ... وَٱقْصِدْ فِي مَشْيِكَ وَٱغْضُضْ مِن صَوْتِكَ ۚ إِنَّ أَنكَرَ ٱلْأَصْوَٰتِ لَصَوْتُ ٱلْحَمِيرِ',key:'وَٱقْصِدْ فِي مَشْيِكَ وَٱغْضُضْ مِن صَوْتِكَ',
+   tr:T3('','“Do not turn your cheek away from people, and do not walk proudly on the earth … Be moderate in your walk and lower your voice: the harshest of voices is the braying of donkeys.” (Qur’an 31:18–19)','“Wend je wang niet af van de mensen, en loop niet trots over de aarde … Wees bescheiden in je gang en demp je stem: de lelijkste stem is het balken van ezels.” (Koran 31:18–19)'),
+   p:T3('غيّرتَ كل مشهد إلى ما أوصى به لقمان: وجه مقبل على الناس، ومشي متواضع لا تكبّر فيه، وصوت منخفض لا صراخ. فأحبّه الناس. وهذه آداب يراها الناس كل يوم في وجهك ومشيك وصوتك.',
+    'You changed each scene into what Luqmān advised: a face turned towards people, a humble walk without pride, a lowered voice without shouting, and people came to love him. These are manners people see every day in your face, your walk and your voice.',
+    'Je veranderde elke scène in wat Luqmān aanraadde: een gezicht naar de mensen toe, een nederige gang zonder trots, een gedempte stem zonder schreeuwen, en de mensen gingen van hem houden. Dit zijn manieren die mensen elke dag zien in je gezicht, je gang en je stem.'),
+   src:SRC('القرآن 31:18–19','Qur’an 31:18–19','Koran 31:18–19')}},
+ {id:'jidar',grid:[2,3],par:5,diff:1,reveal:'كنز',
+  title:T3('جدارًا يريد أن ينقضّ فأقامه','A wall about to fall, and he set it up','Een muur die op instorten stond, en hij zette hem recht'),
+  cards:[{id:'wall',scene:'q_kh_wall',at:0},{id:'wage',scene:'q_kh_wage',at:1},{id:'tray',scene:'q_kh_tray',at:3},{id:'orph',scene:'q_kh_orph',at:4}],
+  goal:{scene:{wall:'q_kh_wallO'}},keep:['wall','orph'],
+  sol:[['peel','tray','q_kh_brick','wall'],['peel','tray','q_kh_brick','wall'],['move','orph',1],['tap','orph']],
+  hint:T3('اسحب الطوب إلى الجدار حتى يستقيم. ثم ضع اليتيمين بجانبه، وانقر عليهما ليكبرا ويستخرجا كنزهما من تحته. أمّا الأجر فلم يأخذه.',
+   'Drag bricks onto the wall until it stands straight. Then put the two orphans beside it and tap them so they grow up and take out their treasure from under it. As for a wage: none was taken.',
+   'Sleep bakstenen naar de muur tot hij recht staat. Zet dan de twee wezen ernaast en tik op hen zodat ze opgroeien en hun schat eronder vandaan halen. Loon werd er niet voor genomen.'),
+  learn:{h:T3('الجدار والكنز','The wall and the treasure','De muur en de schat'),
+   ar:'وَأَمَّا ٱلْجِدَارُ فَكَانَ لِغُلَٰمَيْنِ يَتِيمَيْنِ فِي ٱلْمَدِينَةِ وَكَانَ تَحْتَهُۥ كَنزٌ لَّهُمَا وَكَانَ أَبُوهُمَا صَٰلِحًا فَأَرَادَ رَبُّكَ أَن يَبْلُغَآ أَشُدَّهُمَا وَيَسْتَخْرِجَا كَنزَهُمَا',key:'وَكَانَ أَبُوهُمَا صَٰلِحًا',
+   tr:T3('','“As for the wall, it belonged to two orphan boys in the town, and beneath it was a treasure for them, and their father had been righteous. So your Lord wanted them to reach their full strength and take out their treasure.” (Qur’an 18:82)','“Wat de muur betreft, die was van twee weesjongens in de stad, en eronder lag een schat voor hen, en hun vader was rechtschapen. Dus wilde je Heer dat ze hun volle kracht bereikten en hun schat tevoorschijn haalden.” (Koran 18:82)'),
+   p:T3('رمّمتَ الجدار في قرية بخل أهلها فلم يُطعموا الضيفين، ولم يُؤخذ على ذلك أجر. وكان السرّ تحته: كنز ليتيمين، لو سقط الجدار لظهر الكنز وضاع منهما. فبقي مستورًا حتى كبرا واستخرجاه، رحمةً من الله، ولأن أباهما كان صالحًا.',
+    'You repaired the wall in a town whose people had refused to feed the two guests, and no wage was taken for it. The secret was underneath: a treasure for two orphans. Had the wall fallen, the treasure would have been found and lost to them. So it stayed hidden until they grew up and took it out: a mercy from Allah, because their father had been righteous.',
+    'Je herstelde de muur in een stad waarvan de mensen weigerden de twee gasten te eten te geven, en er werd geen loon voor genomen. Het geheim lag eronder: een schat voor twee wezen. Was de muur gevallen, dan was de schat gevonden en voor hen verloren. Dus bleef hij verborgen tot ze opgroeiden en hem tevoorschijn haalden: een barmhartigheid van Allah, omdat hun vader rechtschapen was.'),
+   src:SRC('القرآن 18:77 و18:82','Qur’an 18:77 and 18:82','Koran 18:77 en 18:82')}},
+ {id:'fil',grid:[2,4],par:5,diff:1,reveal:'فيل',
+  title:T3('طيرًا أبابيل','Birds in flocks','Vogels in zwermen'),
+  cards:[{id:'sea',scene:'q_fl_sea',at:0},{id:'fa',scene:'q_fl_flock',at:1},{id:'army',scene:'q_fl_army',at:2},{id:'fb',scene:'q_fl_flock',at:3},{id:'kaaba',scene:'q_fl_kaaba',at:4},{id:'fc',scene:'q_fl_flock',at:5}],
+  goal:{scene:{army:'q_fl_armyD'},powered:['fa','fb','fc']},keep:['sea','fa','fb','fc','army'],
+  sol:[['move','fc',2],['tap','fa'],['tap','fb'],['tap','fc']],
+  hint:T3('جاءت الطير جماعات من جهة البحر. اجعل الجماعات الثلاث متّصلة في السماء، وانقر على كل جماعة لتحمل حجارتها، وضع جيش الفيل تحت الطير.',
+   'The birds came in flocks from the direction of the sea. Link the three flocks together across the sky, tap each flock so it carries its stones, and put the army of the elephant under the birds.',
+   'De vogels kwamen in zwermen vanuit de richting van de zee. Verbind de drie zwermen aan elkaar door de lucht, tik op elke zwerm zodat ze haar stenen draagt, en zet het leger van de olifant onder de vogels.'),
+  learn:{h:T3('أصحاب الفيل','The people of the elephant','De mensen van de olifant'),
+   ar:'وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ ۝ تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ ۝ فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ',key:'طَيْرًا أَبَابِيلَ',
+   tr:T3('','“And He sent against them birds in flocks, pelting them with stones of baked clay, and He made them like eaten straw.” (Qur’an 105:3–5)','“En Hij zond vogels in zwermen op hen af, die hen bekogelden met stenen van gebakken klei, en Hij maakte hen als afgegraasd stro.” (Koran 105:3–5)'),
+   p:T3('جاء جيش أبرهة بفيله ليهدم الكعبة، فأرسل الله عليه طيرًا جماعات بعد جماعات، كل طائر يحمل حجارة من طين متحجّر، فصار الجيش كورق الزرع الذي أُكل. وكان ذلك في العام الذي وُلد فيه النبي ﷺ، ويُسمّى عام الفيل. والبيت لم يحمه سلاح، بل حماه الله.',
+    'Abraha’s army came with its elephant to destroy the Kaaba, and Allah sent birds against it, flock after flock, each bird carrying stones of hardened clay, until the army was like straw that had been eaten. It happened in the year the Prophet ﷺ was born, called the Year of the Elephant. No weapon protected the House: Allah protected it.',
+    'Het leger van Abraha kwam met zijn olifant om de Kaaba te vernietigen, en Allah zond vogels erop af, zwerm na zwerm, elke vogel met stenen van verharde klei, tot het leger was als stro dat was opgegeten. Het gebeurde in het jaar waarin de Profeet ﷺ geboren werd, het Jaar van de Olifant. Geen wapen beschermde het Huis: Allah beschermde het.'),
+   src:SRC('القرآن 105؛ تفسير ابن كثير','Qur’an 105; Tafsir Ibn Kathīr','Koran 105; Tafsir Ibn Kathīr')}},
+ {id:'falak',grid:[2,4],par:5,diff:1,reveal:'فلك',
+  title:T3('وكلٌّ في فلك يسبحون','Each swims in an orbit','Elk zweeft in een baan'),
+  cards:[{id:'sun',scene:'q_or_sun',at:0},{id:'m1',scene:'q_or_m',at:1},{id:'endM',scene:'q_or_endM',at:2},{id:'s1',scene:'q_or_s',at:3},{id:'moon',scene:'q_or_moon',at:4},{id:'endS',scene:'q_or_endS',at:5},{id:'s2',scene:'q_or_s',at:6},{id:'m2',scene:'q_or_m',at:7}],
+  goal:{powered:['s1','s2','m1','m2','endS','endM']},keep:['sun','moon','s1','s2','m1','m2','endS','endM'],
+  sol:[['move','s1',1],['move','s2',2],['move','endS',3],['move','m2',6]],
+  hint:T3('لكل من الشمس والقمر فلكه. اجعل أجزاء فلك الشمس في صفّها، وأجزاء فلك القمر في صفّه، ولا يدخل أحدهما فلك الآخر.',
+   'The sun and the moon each have their own orbit. Put the pieces of the sun’s orbit in its row and the pieces of the moon’s orbit in its row, so neither goes into the other’s orbit.',
+   'De zon en de maan hebben elk hun eigen baan. Zet de stukken van de baan van de zon in haar rij en die van de maan in de hare, zodat geen van beide in de baan van de ander komt.'),
+  learn:{h:T3('كلٌّ في فلك','Each in an orbit','Elk in een baan'),
+   ar:'لَا ٱلشَّمْسُ يَنۢبَغِي لَهَآ أَن تُدْرِكَ ٱلْقَمَرَ وَلَا ٱلَّيْلُ سَابِقُ ٱلنَّهَارِ ۚ وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ',key:'وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ',
+   tr:T3('','“It is not for the sun to overtake the moon, nor does the night outrun the day: each swims in an orbit.” (Qur’an 36:40)','“Het is de zon niet gegeven de maan in te halen, en de nacht loopt de dag niet voorbij: elk zweeft in een baan.” (Koran 36:40)'),
+   p:T3('جعلتَ للشمس فلكها وللقمر فلكه، فلا يصطدمان ولا يدرك أحدهما الآخر. والفعل «يَسْبَحُونَ» يصف حركتهما كأنهما يسبحان في الفضاء، وهذا من تقدير الله العزيز العليم.',
+    'You gave the sun its orbit and the moon its own, so they never collide and neither catches the other. The word yasbaḥūn, “they swim”, describes how they move, as if swimming through space. This is the measuring of Allah, the Mighty, the Knowing.',
+    'Je gaf de zon haar baan en de maan de hare, zodat ze nooit botsen en geen van beide de ander inhaalt. Het woord yasbaḥūn, “ze zwemmen”, beschrijft hoe ze bewegen, alsof ze door de ruimte zwemmen. Dit is het bepalen van Allah, de Machtige, de Wetende.'),
+   src:SRC('القرآن 36:38–40','Qur’an 36:38–40','Koran 36:38–40')}},
+ {id:'shajara',grid:[3,2],par:5,diff:1,reveal:'شجرة',
+  title:T3('كشجرة طيبة','Like a good tree','Als een goede boom'),
+  cards:[{id:'trunk',scene:'q_tr_trunk',at:0},{id:'far',scene:'q_tr_far',at:1},{id:'word',scene:'q_tr_word',at:2},{id:'asl',scene:'q_tr_asl',at:3},{id:'bad',scene:'q_tr_bad',at:4}],
+  goal:{powered:['far']},keep:['word','asl','trunk','far'],
+  sol:[['move','far',0],['move','trunk',2],['move','asl',4],['move','word',5]],
+  hint:T3('ابنِ الشجرة الطيبة في العمود الأيسر: الأغصان في الأعلى، ثم الجذع، ثم الجذور في الأسفل. وضع الكلمة الطيبة بجانب الجذور لتسقيها. والشجرة المقلوعة لا قرار لها.',
+   'Build the good tree in the left column: the branches at the top, then the trunk, then the roots at the bottom. Put the good word next to the roots to feed them. The uprooted tree has no firm place.',
+   'Bouw de goede boom in de linkerkolom: de takken bovenaan, dan de stam, dan de wortels onderaan. Zet het goede woord naast de wortels om ze te voeden. De ontwortelde boom heeft geen vaste plek.'),
+  learn:{h:T3('الكلمة الطيبة','The good word','Het goede woord'),
+   ar:'أَلَمْ تَرَ كَيْفَ ضَرَبَ ٱللَّهُ مَثَلًا كَلِمَةً طَيِّبَةً كَشَجَرَةٍ طَيِّبَةٍ أَصْلُهَا ثَابِتٌ وَفَرْعُهَا فِي ٱلسَّمَآءِ ۝ تُؤْتِيٓ أُكُلَهَا كُلَّ حِينٍۭ بِإِذْنِ رَبِّهَا',key:'أَصْلُهَا ثَابِتٌ وَفَرْعُهَا فِي ٱلسَّمَآءِ',
+   tr:T3('','“Have you not seen how Allah gives the example of a good word: like a good tree, its root firm and its branches in the sky, giving its fruit at every season by its Lord’s permission?” (Qur’an 14:24–25)','“Heb je niet gezien hoe Allah het voorbeeld geeft van een goed woord: als een goede boom, met vaste wortel en takken in de hemel, die elk seizoen vrucht geeft met toestemming van haar Heer?” (Koran 14:24–25)'),
+   p:T3('أوصلتَ الكلمة الطيبة إلى الجذور، فصعدت في الجذع حتى أثمرت الأغصان. قال ابن عباس: الكلمة الطيبة شهادة أن لا إله إلا الله. جذرها في القلب ثابت، وأعمالها الصالحة تصعد كالأغصان، وثمرها لا ينقطع. أمّا الكلمة الخبيثة فكشجرة اجتُثّت من فوق الأرض، ما لها من قرار.',
+    'You brought the good word to the roots, and it rose through the trunk until the branches bore fruit. Ibn ʿAbbās said the good word is the testimony that there is no god but Allah. Its root is firm in the heart, its good deeds rise like branches, and its fruit never stops. The bad word is like a tree torn out of the earth, with no firm place (14:26).',
+    'Je bracht het goede woord naar de wortels, en het steeg op door de stam tot de takken vrucht droegen. Ibn ʿAbbās zei dat het goede woord de getuigenis is dat er geen god is dan Allah. De wortel staat vast in het hart, de goede daden stijgen op als takken, en de vrucht houdt nooit op. Het slechte woord is als een boom die uit de aarde is gerukt, zonder vaste plek (14:26).'),
+   src:SRC('القرآن 14:24–26؛ تفسير ابن كثير','Qur’an 14:24–26; Tafsir Ibn Kathīr','Koran 14:24–26; Tafsir Ibn Kathīr')}}
  ]});
 })();
