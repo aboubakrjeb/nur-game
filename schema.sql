@@ -227,12 +227,24 @@ create table if not exists public.feedback (
 );
 create index if not exists feedback_created_idx on public.feedback (created_at desc);
 
+-- Added in update 6: pictures with feedback. Each entry is a file path in the "feedback-images" storage bucket.
+alter table public.feedback add column if not exists images text[] not null default '{}';
+alter table public.feedback drop constraint if exists feedback_images_check;
+alter table public.feedback add constraint feedback_images_check check (cardinality(images) <= 4);
+
 -- Anyone can send feedback, signed in or not. The server checks the type, the length and how often.
+-- Signed-in players can add up to 4 pictures they uploaded to their own folder of the "feedback-images" bucket.
+drop function if exists public.submit_feedback(text, int, text, text, jsonb);
 create or replace function public.submit_feedback(p_category text, p_rating int default null, p_message text default '',
-  p_nick text default '', p_context jsonb default '{}'::jsonb) returns bigint
+  p_nick text default '', p_context jsonb default '{}'::jsonb, p_images text[] default '{}') returns bigint
 language plpgsql security definer set search_path = public as $$
-declare fid bigint; uid uuid := auth.uid(); recent int; nick text;
+declare fid bigint; uid uuid := auth.uid(); recent int; nick text; imgs text[];
 begin
+  -- Keep only paths inside the sender's own folder, such as '<user id>/2026-12/abc123.jpg'. Visitors who are not signed in cannot add pictures.
+  select coalesce(array_agg(p), '{}') into imgs from (
+    select p from unnest(coalesce(p_images, '{}')) as p
+    where uid is not null and p ~ ('^' || uid::text || '/[0-9]{4}-[0-9]{2}/[A-Za-z0-9]{6,40}\.(jpe?g|png|webp)$')
+    limit 4) s;
   if p_category is null or p_category not in ('bug','hard','easy','idea','content','other','rate') then raise exception 'bad_category'; end if;
   p_message := left(trim(coalesce(p_message, '')), 4000);
   if p_category <> 'rate' and char_length(p_message) < 3 then raise exception 'too_short'; end if;
@@ -247,15 +259,15 @@ begin
     if recent >= 200 then raise exception 'rate_limited'; end if;
   end if;
   select nickname into nick from players where id = uid;
-  insert into feedback (user_id, nickname, category, rating, message, context)
-  values (uid, coalesce(nick, left(trim(coalesce(p_nick, '')), 40)), p_category, p_rating, p_message, p_context)
+  insert into feedback (user_id, nickname, category, rating, message, context, images)
+  values (uid, coalesce(nick, left(trim(coalesce(p_nick, '')), 40)), p_category, p_rating, p_message, p_context, imgs)
   returning id into fid;
   return fid;
 end $$;
 
 revoke all on function public.get_app_settings(), public.admin_save_app_settings(jsonb),
-  public.submit_feedback(text, int, text, text, jsonb) from public;
-grant execute on function public.get_app_settings(), public.submit_feedback(text, int, text, text, jsonb) to anon, authenticated;
+  public.submit_feedback(text, int, text, text, jsonb, text[]) from public;
+grant execute on function public.get_app_settings(), public.submit_feedback(text, int, text, text, jsonb, text[]) to anon, authenticated;
 grant execute on function public.admin_save_app_settings(jsonb) to authenticated;
 grant select, insert, update, delete on public.feedback to authenticated;
 
@@ -269,6 +281,23 @@ drop policy if exists "admins change feedback" on public.feedback;
 create policy "admins change feedback" on public.feedback for update to authenticated using (public.is_admin()) with check (public.is_admin());
 drop policy if exists "admins delete feedback" on public.feedback;
 create policy "admins delete feedback" on public.feedback for delete to authenticated using (public.is_admin());
+
+-- Added in update 6: a private storage bucket for feedback pictures (2 MB each at most, JPG, PNG or WebP).
+-- Players upload only into a folder named after their own user id and see only their own files.
+-- Admins see, and can delete, every picture. Nobody else can open them: the admin panel uses links that expire.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('feedback-images', 'feedback-images', false, 2097152, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "nur players upload own feedback images" on storage.objects;
+create policy "nur players upload own feedback images" on storage.objects for insert to authenticated
+  with check (bucket_id = 'feedback-images' and (storage.foldername(name))[1] = (select auth.uid())::text);
+drop policy if exists "nur players read own feedback images" on storage.objects;
+create policy "nur players read own feedback images" on storage.objects for select to authenticated
+  using (bucket_id = 'feedback-images' and ((storage.foldername(name))[1] = (select auth.uid())::text or public.is_admin()));
+drop policy if exists "nur players delete own feedback images" on storage.objects;
+create policy "nur players delete own feedback images" on storage.objects for delete to authenticated
+  using (bucket_id = 'feedback-images' and ((storage.foldername(name))[1] = (select auth.uid())::text or public.is_admin()));
 
 -- Last step: make yourself an admin. First create your admin user in
 -- Authentication > Users > Add user (email and password), then run this with your email:

@@ -1,12 +1,14 @@
 # Nūr (نور): a panel puzzle game with player accounts and an admin panel
 
-The game is one web page (`index.html`). It has 20 levels in Arabic, English and Dutch. Players join with a game code, as a **guest** (nickname only) or with an **email account** (keeps progress on any device). They choose an avatar and a subject: Islamic studies, Quran, Arabic or Hadith. Teachers and admins use `yoursite/#admin`.
+The game is one web page (`index.html`). Each subject has five panel puzzles, in Arabic, English and Dutch. Players join with a game code, as a **guest** (nickname only) or with an **email account** (keeps progress on any device). They choose an avatar and a subject: Islamic studies, Quran, Arabic or Hadith. Teachers and admins use `yoursite/#admin`.
 
 Until you fill in `config.js`, the game runs in **demo mode**. In demo mode, everything is saved only in the browser, and the admin panel shows sample players that are made up.
 
 ## Files
 - `index.html`: the game, the player panel and the admin panel
+- `pz-engine.js`, `pz-chapters.js`, `pz-extra.js`, `pz-quran.js`, `pz-hadith.js`: the puzzle engine and every level, five per subject. See `PUZZLES.md`.
 - `nur-extras.js`: the account menu (log out, switch player), tester feedback and the admin settings panel. Upload it together with `index.html`.
+- `nur-fbimg.js`: pictures with feedback (screenshots and photos). Upload it together with `index.html`.
 - `config.js`: your Supabase keys go here
 - `schema.sql`: the database tables, the security rules and the server checks. It's safe to run again after every update.
 - `icon.svg`, `icon-180.png`, `icon-192.png`, `icon-512.png` and `manifest.webmanifest`: the game icon
@@ -45,6 +47,19 @@ The server checks every finished level. A player can't skip ahead, play past the
 - **With accounts on (Supabase):** run `schema.sql` again once to add the feedback table and the settings. Feedback then arrives in your inbox from every tester automatically.
 - **In demo mode:** feedback stays in each tester's own browser. Put your email in `feedbackEmail` in `config.js`, so testers get a **Send by email** button after they send feedback.
 
+## Pictures with feedback (update 6)
+- **For testers:** the feedback form has **Add picture** (and **Take photo** on phones). Up to 4 pictures, with a preview; tap × to remove one before sending, tap a preview to see it large. On a computer, testers can also paste a screenshot (Print Screen, then Ctrl+V) or drag a file onto the form. Pictures are shrunk on the device before sending (longest side 1600 px, JPEG, usually 100 to 600 KB), so a 5 MB phone photo does not cost the tester's data.
+- **For you:** in **Feedback**, pictures show as thumbnails under the message. Click one to see it full size, step through them with the arrows, or open it in a new tab to save it. The CSV export has an `images` column with links that work for 7 days. Deleting a message also deletes its pictures.
+- **With accounts on (Supabase):** run `schema.sql` again once. It adds the `images` column, updates `submit_feedback`, creates the private storage bucket `feedback-images` (2 MB per file, JPG, PNG or WebP) and its access rules: a player can upload into and see only their own folder, and only admins see everything. Nothing has to be clicked in the Storage dashboard. Pictures need a signed-in player (guest or account); a visitor who has not joined the game can still send text and sees a short note.
+- **In demo mode:** pictures are kept in the tester's own browser (IndexedDB), next to their feedback, so you only see them on that same device. On phones, testers get a **Share with pictures** button that sends the message and pictures through WhatsApp, email or any app; on computers they are told to attach the screenshot themselves when they email.
+
 ## Good to know
 - Player accounts are tied to the browser and device the player joined on. If a player clears their browser data, they need to join again with a new nickname.
 - Collect nicknames only, never real names or emails from children. If you publish the game widely, check the child-privacy rules where you are (GDPR and its age-of-consent rules in Europe, Morocco's law 09-08).
+
+## Real puzzles for every subject (update 7)
+- Every subject now plays its own panel puzzles, five per subject. The old ink-pipe tile board and the random fact cards are gone.
+- In each level the player acts out the ayah or hadith (for example: lay the threads on the dawn horizon, carry water to the thirsty dog, put the lamp in the glass and the glass in the niche). The text on the result card is what they just did.
+- When a puzzle is solved, the unused panels leave the board, the answer glows, and the key line of the text is written across the board.
+- Levels open to players: the admin cap (1 to 20) still works. A subject with five levels simply ends after level 5 with an end screen.
+- The interface uses one design system (colours, spacing, buttons, panels, dialogs and lists), written as plain CSS variables at the end of the `<style>` block in `index.html`.

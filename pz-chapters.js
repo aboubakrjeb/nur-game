@@ -77,11 +77,11 @@ function minArt(st){const lit=!!st;return `<rect width="300" height="300" fill="
  ${[110,170,230].map(y=>`<path d="${arch(136,y,28,y+34)}" fill="#3b2418"/><rect x="118" y="${y-14}" width="64" height="4" fill="${TL}" opacity=".7"/>`).join('')}
  <rect x="126" y="34" width="48" height="36" fill="#d9b98a" stroke="#8a6a2a" stroke-width="2"/><path d="M126,34C130,18 170,18 174,34Z" fill="${TL}"/><rect x="149" y="2" width="2" height="18" fill="${G}"/>${[6,11,16].map(y=>`<circle cx="150" cy="${y}" r="3" fill="${G}"/>`).join('')}
  <path d="${arch(140,46,20,68)}" fill="${lit?'#fff1c4':'#2a1d14'}"/>${lit?`<circle cx="150" cy="56" r="40" fill="url(#halo)"/>`:''}
- ${lit?`<rect x="70" y="246" width="160" height="40" rx="8" fill="#fff6dccc"/>`+AR(150,276,28,st==='a'?'العصر':'الظهر',INK,'text-anchor="middle"'):''}`}
-const MP=[{e:'l',at:270,k:'callD'},{e:'r',at:270,k:'callD'},{e:'t',at:150,k:'callD'},{e:'l',at:270,k:'callA',hide:1},{e:'r',at:270,k:'callA',hide:1},{e:'t',at:150,k:'callA',hide:1}];
+ ${lit?`<rect x="70" y="246" width="160" height="40" rx="8" fill="#fff6dccc"/>`+AR(150,276,28,{a:'العصر',d:'الظهر',f:'الفجر',m:'المغرب'}[st],INK,'text-anchor="middle"'):''}`}
+const MP=[{e:'l',at:270,k:'callD'},{e:'r',at:270,k:'callD'},{e:'t',at:150,k:'callD'},{e:'l',at:270,k:'callA',hide:1},{e:'r',at:270,k:'callA',hide:1},{e:'t',at:150,k:'callA',hide:1},...['callF','callM'].flatMap(k=>[{e:'l',at:270,k,hide:1},{e:'r',at:270,k,hide:1},{e:'t',at:150,k,hide:1}])];
 const mLab=T3('مئذنة ينتظر مؤذّنها دخول الوقت','A minaret whose muezzin waits for the time','Een minaret waarvan de muezzin op het juiste moment wacht');
-SC.min={label:mLab,art:minArt(null),ports:MP,power:[{k:'callD',to:'minD'},{k:'callA',to:'minA'}]};
-SC.minD={label:mLab,art:minArt('d'),ports:MP};SC.minA={label:mLab,art:minArt('a'),ports:MP};
+SC.min={label:mLab,art:minArt(null),ports:MP,power:[{k:'callD',to:'minD'},{k:'callA',to:'minA'},{k:'callF',to:'minF'},{k:'callM',to:'minM'}]};
+SC.minD={label:mLab,art:minArt('d'),ports:MP};SC.minA={label:mLab,art:minArt('a'),ports:MP};SC.minF={label:mLab,art:minArt('f'),ports:MP};SC.minM={label:mLab,art:minArt('m'),ports:MP};
 
 /* qibla level */
 function kaabaArt(z){return `<rect width="300" height="300" fill="${z?'#f7e6b8':'#e9e2d2'}"/>${[0,60,120,180,240].map(x=>`<path d="${arch(x+8,60,44,110)}" fill="#cfc4ad" stroke="#b8a27a" stroke-width="2"/>`).join('')}<rect y="108" width="300" height="4" fill="#b8a27a"/>
@@ -173,12 +173,13 @@ SC.bookOpen={label:T3('في الكتاب كلمة وصورة قلم','In the boo
  ${AR(222,176,70,'قلم',INK,'text-anchor="middle"')}<line x1="48" y1="220" x2="120" y2="96" stroke="#c9a467" stroke-width="10" stroke-linecap="round"/><path d="M48,220l-6,18 14,-12z" fill="${INK}"/>`};
 
 NurPZ.scenes(SC);
+NurPZ.kit={G,IV,TE,TL,LA,INK,f,star8,arch,T3,AR,minArt};
 
 /* ---------------------------- chapters ---------------------------- */
 NurPZ.add({id:'islamic-muwaqqit',subject:'islamic',start:0,
  title:T3('الموقّت: حافظ الوقت','The keeper of time','De tijdwaarnemer'),
  levels:[
- {id:'dhuhr',grid:[2,2],par:6,reveal:'الظهر',
+ {id:'dhuhr',sol:[['move','sky',1],['move','court',3],['zoom','court'],['tap','sky'],['tap','sky']],grid:[2,2],par:6,reveal:'الظهر',
   title:T3('أقصر ظلّ','The shortest shadow','De kortste schaduw'),
   cards:[{id:'court',scene:'court',at:0},{id:'sky',scene:'sky0',at:3},{id:'min',scene:'min',at:2}],
   goal:{scene:{min:'minD'}},
@@ -190,7 +191,7 @@ NurPZ.add({id:'islamic-muwaqqit',subject:'islamic',start:0,
     'Dhuhr begins just after the sun passes its highest point in the sky. At that moment shadows are at their shortest, and then they start to grow. Great mosques had a muwaqqit, a timekeeper who watched shadows and stars to set the five daily prayers. One of them, Ibn al-Shatir of the Umayyad Mosque in Damascus, built a sundial for its minaret in 1371.',
     'Dhuhr begint net nadat de zon haar hoogste punt aan de hemel voorbij is. Dan zijn schaduwen op hun kortst en beginnen ze weer te groeien. Grote moskeeën hadden een muwaqqit, een tijdwaarnemer die schaduwen en sterren volgde om de vijf dagelijkse gebeden te bepalen. Een van hen, Ibn al-Shatir van de Omajjadenmoskee in Damascus, bouwde in 1371 een zonnewijzer voor de minaret.'),
    src:T3('المصدر: ويكيبيديا، «ابن الشاطر» و«العصر»','Source: Wikipedia, “Ibn al-Shatir” and “Asr”','Bron: Wikipedia, “Ibn al-Shatir” en “Asr”')}},
- {id:'qibla',grid:[2,2],par:7,reveal:'القبلة',
+ {id:'qibla',sol:[['move','kaaba',3],['move','court',2],['zoom','court'],['tap','sky'],['tap','sky'],['tap','sky']],grid:[2,2],par:7,reveal:'القبلة',
   title:T3('يومَ تقف الشمس فوق الكعبة','The day the sun stands over the Kaaba','De dag dat de zon boven de Kaäba staat'),
   cards:[{id:'kaaba',scene:'kaaba',at:0},{id:'court',scene:'courtQ',at:1},{id:'sky',scene:'sky5',at:2},{id:'mosque',scene:'mosque',at:3}],
   goal:{scene:{mosque:'mosqueQ'}},
@@ -202,7 +203,7 @@ NurPZ.add({id:'islamic-muwaqqit',subject:'islamic',start:0,
     'Twice a year the sun stands right above the Kaaba: around 27 or 28 May at 12:18, and around 15 or 16 July at 12:27, Makkah time. At that moment, the shadow of any upright stick the sun can reach points directly away from the Kaaba, so the qibla is the opposite direction of the shadow.',
     'Twee keer per jaar staat de zon recht boven de Kaäba: rond 27 of 28 mei om 12:18 en rond 15 of 16 juli om 12:27, tijd in Mekka. Op dat moment wijst de schaduw van elke rechtopstaande stok die de zon kan bereiken recht van de Kaäba af. De qibla is dus de tegenovergestelde richting van de schaduw.'),
    src:T3('المصدر: ويكيبيديا، «رصد القبلة بالظلّ»','Source: Wikipedia, “Qibla observation by shadows”','Bron: Wikipedia, “Qibla observation by shadows”')}},
- {id:'asr',grid:[2,3],par:9,reveal:'العصر',
+ {id:'asr',sol:[['zoom','court'],['peel','niche','staff','court'],['move','min',3],['move','sky',5],['tap','sky'],['tap','sky']],grid:[2,3],par:9,reveal:'العصر',
   title:T3('ظلّ بطول صاحبه','A shadow as long as its object','Een schaduw zo lang als het voorwerp'),
   cards:[{id:'sky',scene:'sky1',at:0},{id:'niche',scene:'niche',at:2},{id:'court',scene:'court',at:4},{id:'min',scene:'min',at:5}],
   goal:{scene:{min:'minA'}},
@@ -219,7 +220,7 @@ NurPZ.add({id:'islamic-muwaqqit',subject:'islamic',start:0,
 NurPZ.add({id:'arabic-scribe',subject:'arabic',start:0,
  title:T3('دروس الخطّاط','The scribe’s lessons','De lessen van de schrijver'),
  levels:[
- {id:'qalam',grid:[2,3],par:4,reveal:'قلم',
+ {id:'qalam',sol:[['move','l',1],['move','q',2]],grid:[2,3],par:4,reveal:'قلم',
   title:T3('القلم يكتب من اليمين','The pen writes from the right','De pen schrijft van rechts'),
   cards:[{id:'m',scene:'mF',at:0},{id:'q',scene:'qI',at:1},{id:'book',scene:'book',at:2},{id:'l',scene:'lM',at:3},{id:'qf',scene:'qF',at:4},{id:'li',scene:'lI',at:5}],
   goal:{powered:['l','m']},
@@ -230,7 +231,7 @@ NurPZ.add({id:'arabic-scribe',subject:'arabic',start:0,
    p:T3('تُكتب العربية من اليمين إلى اليسار، وتتّصل أكثر الحروف بما بعدها، فيتغيّر شكل الحرف بحسب موقعه: في أوّل الكلمة أو وسطها أو آخرها أو منفردًا. «قلم» من قـ و ـلـ و ـم. وقد أقسم الله بالقلم: «نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ» (القلم: 1).',
     'Arabic is written from right to left, and most letters join the letter that follows, so a letter’s shape changes with its place: at the start, in the middle, at the end, or on its own. Qalam, the pen, is قـ + ـلـ + ـم. Allah swears by the pen: “Nūn. By the pen and what they inscribe” (Qur’an 68:1).',
     'Arabisch wordt van rechts naar links geschreven, en de meeste letters verbinden zich met de volgende letter. Daardoor verandert de vorm met de plaats: aan het begin, in het midden, aan het eind of alleen. Qalam, de pen, is قـ + ـلـ + ـم. Allah zweert bij de pen: “Nūn. Bij de pen en wat zij schrijven” (Koran 68:1).')}},
- {id:'nur',grid:[2,3],par:5,reveal:'نور',onSolve:{lamp:'lampLit'},
+ {id:'nur',sol:[['move','lamp',3]],grid:[2,3],par:5,reveal:'نور',onSolve:{lamp:'lampLit'},
   title:T3('حروف لا تمسك يد جارتها','Letters that never hold the next hand','Letters die de volgende hand nooit vasthouden'),
   cards:[{id:'r',scene:'rS',at:0},{id:'w',scene:'wF',at:1},{id:'lamp',scene:'lamp',at:2},{id:'n',scene:'nI',at:3},{id:'ws',scene:'wS',at:4},{id:'rf',scene:'rF',at:5}],
   goal:{powered:['w'],seq:['n','w','r']},
@@ -241,7 +242,7 @@ NurPZ.add({id:'arabic-scribe',subject:'arabic',start:0,
    p:T3('هذه الحروف الستة تتّصل بما قبلها فقط، ولا تتّصل بما بعدها أبدًا. لذلك في «نور» تتّصل النون بالواو، ثم تأتي الراء منفصلة.',
     'These six letters join only the letter before them, never the one after. That is why in نور (nūr, light) the nūn joins the wāw, and then the rāʾ stands apart.',
     'Deze zes letters verbinden zich alleen met de letter ervoor, nooit met die erna. Daarom is in نور (nūr, licht) de nūn met de wāw verbonden, en staat de rāʾ los.')}},
- {id:'bayt',grid:[2,3],par:8,reveal:'بيت',
+ {id:'bayt',sol:[['move','i',2],['move','f',0],['peel','tray','dots_d1b','i'],['peel','tray','dots_d2b','m'],['peel','tray','dots_d2a','f']],grid:[2,3],par:8,reveal:'بيت',
   title:T3('سِنٌّ واحدة وخمسة حروف','One tooth, five letters','Eén tand, vijf letters'),
   cards:[{id:'tray',scene:'tray',at:0},{id:'m',scene:'tM_0',at:1},{id:'f',scene:'tF_0',at:3},{id:'house',scene:'house',at:4},{id:'i',scene:'tI_0',at:5}],
   goal:{powered:['m','f'],scene:{i:'tI_b',m:'tM_y',f:'tF_t'}},

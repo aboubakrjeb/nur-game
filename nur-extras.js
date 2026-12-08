@@ -216,14 +216,14 @@ const catIcon={bug:'bug',hard:'up',easy:'dn',idea:'idea',content:'txt',other:'do
 const fbEmail=()=>SV.fbEmail||CFG.feedbackEmail||'';
 
 const FB={
- async send(f){const row={category:f.category,rating:f.rating||null,message:f.message||'',nickname:f.nickname||'',context:f.context||{}};
+ async send(f){const row={category:f.category,rating:f.rating||null,message:f.message||'',nickname:f.nickname||'',context:f.context||{}};if(f.images?.length)row.images=f.images;
   if(B.mode==='demo'){const all=ls.get('nur-feedback',[]);all.unshift({id:'L'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created_at:new Date().toISOString(),status:'new',admin_note:'',...row});ls.set('nur-feedback',all.slice(0,2000));return 'local'}
-  const sb=await client();const {error}=await sb.rpc('submit_feedback',{p_category:row.category,p_rating:row.rating,p_message:row.message,p_nick:row.nickname,p_context:row.context});if(error)throw new Error(error.message);return 'online'},
+  const sb=await client();const {error}=await sb.rpc('submit_feedback',{p_category:row.category,p_rating:row.rating,p_message:row.message,p_nick:row.nickname,p_context:row.context,...(row.images?{p_images:row.images}:{})});if(error)throw new Error(error.message);return 'online'},
  async list(){if(B.mode==='demo')return ls.get('nur-feedback',[]);const sb=await client();const {data,error}=await sb.from('feedback').select('*').order('created_at',{ascending:false}).limit(1000);if(error)throw new Error(error.message);return data||[]},
  async update(id,patch){if(B.mode==='demo'){ls.set('nur-feedback',ls.get('nur-feedback',[]).map(x=>String(x.id)===String(id)?{...x,...patch}:x));return}const sb=await client();const {error}=await sb.from('feedback').update(patch).eq('id',id);if(error)throw new Error(error.message)},
  async del(id){if(B.mode==='demo'){ls.set('nur-feedback',ls.get('nur-feedback',[]).filter(x=>String(x.id)!==String(id)));return}const sb=await client();const {error}=await sb.from('feedback').delete().eq('id',id);if(error)throw new Error(error.message)},
  async delAll(){if(B.mode==='demo'){ls.set('nur-feedback',[]);return}const sb=await client();const {error}=await sb.from('feedback').delete().gte('created_at','1970-01-01');if(error)throw new Error(error.message)},
- async importMany(rows){rows=rows.filter(r=>r&&typeof r==='object'&&(r.message||r.rating)).map(r=>({category:CATS.concat('rate').includes(r.category)?r.category:'other',rating:r.rating>=1&&r.rating<=5?Math.round(r.rating):null,message:String(r.message||'').slice(0,4000),nickname:String(r.nickname||'').slice(0,40),context:r.context&&typeof r.context==='object'?r.context:{},status:['new','read','done'].includes(r.status)?r.status:'new',admin_note:String(r.admin_note||''),created_at:r.created_at||new Date().toISOString(),_id:r.id}));
+ async importMany(rows){rows=rows.filter(r=>r&&typeof r==='object'&&(r.message||r.rating)).map(r=>({category:CATS.concat('rate').includes(r.category)?r.category:'other',rating:r.rating>=1&&r.rating<=5?Math.round(r.rating):null,message:String(r.message||'').slice(0,4000),nickname:String(r.nickname||'').slice(0,40),context:r.context&&typeof r.context==='object'?r.context:{},status:['new','read','done'].includes(r.status)?r.status:'new',admin_note:String(r.admin_note||''),created_at:r.created_at||new Date().toISOString(),images:Array.isArray(r.images)?r.images.filter(v=>window.NURIMG?.isRef(v)).slice(0,4):[],_id:r.id}));if(!rows.some(r=>r.images.length))rows.forEach(r=>delete r.images);
   if(B.mode==='demo'){const all=ls.get('nur-feedback',[]),have=new Set(all.map(x=>String(x.id)));const add=rows.filter(r=>!have.has(String(r._id))).map(({_id,...r})=>({id:_id&&!have.has(String(_id))?String(_id):'L'+Math.random().toString(36).slice(2,10),...r}));ls.set('nur-feedback',[...add,...all].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)));return add.length}
   const sb=await client();const {error}=await sb.from('feedback').insert(rows.map(({_id,...r})=>r));if(error)throw new Error(error.message);return rows.length}};
 
@@ -236,22 +236,24 @@ function feedbackForm(pre={}){const p=N.player;let cat=pre.category||'',rate=pre
    <div><div class="small" id="xrL">${esc(t('fbRate'))}</div><div class="xstars" role="group" aria-labelledby="xrL">${[1,2,3,4,5].map(n=>`<button type="button" data-r="${n}" aria-label="${n}/5" aria-pressed="${n<=rate}" class="${n<=rate?'on':''}">★</button>`).join('')}</div></div>
    <label><span>${esc(t('fbMsg'))}</span><textarea id="xmsg" maxlength="2000" placeholder="${esc(t('fbPh'))}">${esc(pre.message||'')}</textarea></label>
    ${p?'':`<label><span>${esc(t('fbName'))}</span><input id="xnm" maxlength="40" autocomplete="nickname"></label>`}
+   ${window.NURIMG?'<div id="xpics"></div>':''}
    <label class="chk"><input type="checkbox" id="xctx" checked><span>${esc(t('fbCtx'))}</span></label>
    <p class="err" id="xerr" aria-live="polite"></p>
    <div class="xrow" style="margin:0"><button class="pri" id="xsend">${ic('chat')}<span>${esc(t('fbSend'))}</span></button></div></form>`;
-  const f=box.querySelector('form');
+  const f=box.querySelector('form');const pics=window.NURIMG&&$('xpics')?NURIMG.picker($('xpics')):null;
   box.querySelector('.xcats').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;box.querySelectorAll('[data-c]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})};
   box.querySelector('.xstars').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const n=+b.dataset.r;rate=rate===n?0:n;box.querySelectorAll('[data-r]').forEach(x=>{const on=+x.dataset.r<=rate;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})};
   f.onsubmit=async e=>{e.preventDefault();const msg=$('xmsg').value.trim(),err=$('xerr');err.textContent='';
    if(!cat){err.textContent=t('fbPickCat');return}if(msg.length<3){err.textContent=t('fbShort');$('xmsg').focus();return}
    const fb={category:cat,rating:rate||null,message:msg,nickname:p?.nickname||$('xnm')?.value.trim()||'',context:$('xctx').checked?context():{lang:N.L}};
-   $('xsend').disabled=true;
-   try{const where=await FB.send(fb);ls.del('nur-fb-draft');thanks(box,fb,where)}
-   catch(x){const m=String(x.message||x);err.textContent=/rate|too many|slow down/i.test(m)?t('fbSlow'):/does not exist|could not find|schema cache/i.test(m)?t('dbFb'):(N.T[N.L].netErr+' ('+m+')');$('xsend').disabled=false}};
+   if(pics?.busy()){err.textContent=NURIMG.t('working');return}
+   $('xsend').disabled=true;let imgs=[];
+   try{if(pics?.count()){imgs=await NURIMG.store(pics.blobs(),pics.progress);fb.images=imgs}const where=await FB.send(fb);ls.del('nur-fb-draft');thanks(box,fb,where,pics?.blobs())}
+   catch(x){if(imgs.length)NURIMG.discard(imgs);delete fb.images;const m=String(x.message||x);err.textContent=/rate|too many|slow down/i.test(m)?t('fbSlow'):/does not exist|could not find|schema cache/i.test(m)?t('dbFb'):(N.T[N.L].netErr+' ('+m+')');$('xsend').disabled=false}};
   setTimeout(()=>(cat?$('xmsg'):box.querySelector('[data-c]'))?.focus(),30)})}
-function thanks(box,fb,where){const mail=fbEmail(),txt=plainText(fb);
- box.innerHTML=`<p>${esc(where==='online'?t('fbThanks'):t('fbLocal'))}</p><div class="xrow">${where!=='online'&&mail?`<a class="nbtn" href="mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent('Nūr feedback: '+(X['c_'+fb.category]?.[1]||fb.category))}&body=${encodeURIComponent(txt)}">${ic('mail')}<span>${esc(t('fbMail'))}</span></a>`:''}${where!=='online'?`<button type="button" data-k="copy">${ic('copy')}<span>${esc(t('fbCopy'))}</span></button>`:''}<button type="button" class="pri" data-k="ok">${ic('check')}<span>${esc(N.T[N.L].close)}</span></button></div>`;
- box.onclick=async e=>{const b=e.target.closest('[data-k]');if(!b)return;if(b.dataset.k==='ok')closeModal();else{try{await navigator.clipboard.writeText(txt);showMsg(t('copied'))}catch(x){showErr(x)}}};
+function thanks(box,fb,where,blobs){const mail=fbEmail(),txt=plainText(fb),pk=where!=='online'&&blobs?.length&&window.NURIMG;
+ box.innerHTML=`<p>${esc(where==='online'?t('fbThanks'):t('fbLocal'))}</p>${pk?`<p class="small">${esc(NURIMG.demoNote(blobs))}</p>`:''}<div class="xrow">${pk&&NURIMG.canShare(blobs)?`<button type="button" data-k="share">${ic('share')}<span>${esc(NURIMG.t('share'))}</span></button>`:''}${where!=='online'&&mail?`<a class="nbtn" href="mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent('Nūr feedback: '+(X['c_'+fb.category]?.[1]||fb.category))}&body=${encodeURIComponent(txt)}">${ic('mail')}<span>${esc(t('fbMail'))}</span></a>`:''}${where!=='online'?`<button type="button" data-k="copy">${ic('copy')}<span>${esc(t('fbCopy'))}</span></button>`:''}<button type="button" class="pri" data-k="ok">${ic('check')}<span>${esc(N.T[N.L].close)}</span></button></div>`;
+ box.onclick=async e=>{const b=e.target.closest('[data-k]');if(!b)return;if(b.dataset.k==='ok')closeModal();else if(b.dataset.k==='share')NURIMG.share(blobs,txt);else{try{await navigator.clipboard.writeText(txt);showMsg(t('copied'))}catch(x){showErr(x)}}};
  box.querySelector('[data-k=ok]').focus();N.SFX.play('reveal')}
 
 /* floating button, tester bar, announcement and maintenance screen */
@@ -295,7 +297,7 @@ function refreshTabs(){atabs?.querySelectorAll('[data-xt]').forEach(e=>e.textCon
 function syncViews(){const fbOn=!!atabs?.querySelector('[data-v=fb].on');if(fbView.hidden===fbOn){fbView.hidden=!fbOn;if(fbOn)loadFb()}const sOn=!$('setF')?.hidden;if(setView.hidden===sOn){setView.hidden=!sOn;if(sOn)drawSettings()}}
 if(atabs)new MutationObserver(syncViews).observe(atabs,{attributes:true,subtree:true,attributeFilter:['class']});watch($('setF'),syncViews);
 watch($('admBody'),()=>{if(!$('admBody').hidden)loadFb(true)});
-async function loadFb(quiet){try{fbs=await FB.list();refreshTabs();if(!fbView.hidden)drawFb()}catch(e){fbs=[];refreshTabs();if(!quiet&&!fbView.hidden){drawFb();const m=String(e.message||e);fbView.querySelector('.xfl').innerHTML=`<p class="errbox">${esc(/does not exist|schema cache|could not find/i.test(m)?t('dbFb'):m)}</p>`}}}
+async function loadFb(quiet){try{fbs=await FB.list();try{await window.NURIMG?.prep(fbs)}catch(e){console.warn('Nūr extras: pictures',e)}refreshTabs();if(!fbView.hidden)drawFb()}catch(e){fbs=[];refreshTabs();if(!quiet&&!fbView.hidden){drawFb();const m=String(e.message||e);fbView.querySelector('.xfl').innerHTML=`<p class="errbox">${esc(/does not exist|schema cache|could not find/i.test(m)?t('dbFb'):m)}</p>`}}}
 setInterval(()=>{if(isAdminPage()&&!document.hidden&&!$('admBody')?.hidden&&!fbView.contains(document.activeElement))loadFb(true)},30000);
 const agoX=d=>{const m=Math.max(0,Math.round((Date.now()-new Date(d))/60000));return m<60?`${m} min`:m<1440?`${Math.round(m/60)} h`:new Date(d).toLocaleDateString(N.L)};
 const stars=n=>n?'★'.repeat(n)+'☆'.repeat(5-n):'';
@@ -310,9 +312,9 @@ function drawFb(){const T=N.T[N.L],all=fbs,rated=all.filter(x=>x.rating),avg=rat
  $('xfSt').innerHTML=[['','fAll'],['new','fNew'],['read','fRead'],['done','fDone']].map(([v,l])=>`<button type="button" data-st="${v}" class="${ff.st===v?'on':''}" aria-pressed="${ff.st===v}">${esc(t(l))} (${v?all.filter(x=>x.status===v).length:all.length})</button>`).join('');
  $('xfCat').innerHTML=['',...CATS,'rate'].map(c=>`<button type="button" data-fc="${c}" class="${ff.cat===c?'on':''}" aria-pressed="${ff.cat===c}">${c?ic(catIcon[c]):''}<span>${esc(c?t('c_'+c):t('fAll'))}</span></button>`).join('');
  const list=fbView.querySelector('.xfl');
- list.innerHTML=rows.length?rows.map(x=>{const c=x.context||{},chips=[c.subject&&`${t('cSubj')}: ${T['s_'+c.subject]||c.subject}`,c.level&&`${t('cLvl')} ${c.level}${c.levelType?` (${c.levelType})`:''}`,c.feel&&c.feel,c.screen&&c.screen!=='playing'&&c.screen,c.lang&&`${t('cLang')}: ${c.lang.toUpperCase()}`,c.device&&`${t('cDev')}: ${c.device}`,c.size&&`${t('cScreen')}: ${c.size}`,c.difficulty&&c.difficulty!=='normal'&&c.difficulty,c.version&&c.version].filter(Boolean);
+ list.innerHTML=rows.length?rows.map(x=>{const c=x.context||{},chips=[window.NURIMG?.label(x.images),c.subject&&`${t('cSubj')}: ${T['s_'+c.subject]||c.subject}`,c.level&&`${t('cLvl')} ${c.level}${c.levelType?` (${c.levelType})`:''}`,c.feel&&c.feel,c.screen&&c.screen!=='playing'&&c.screen,c.lang&&`${t('cLang')}: ${c.lang.toUpperCase()}`,c.device&&`${t('cDev')}: ${c.device}`,c.size&&`${t('cScreen')}: ${c.size}`,c.difficulty&&c.difficulty!=='normal'&&c.difficulty,c.version&&c.version].filter(Boolean);
   return `<article class="xfb ${x.status==='new'?'new':''}" data-id="${esc(x.id)}"><div class="xfh"><span class="badge c-${esc(x.category)}">${esc(t('c_'+x.category))}</span>${x.rating?`<span class="xst" aria-label="${x.rating}/5">${stars(x.rating)}</span>`:''}<b>${esc(x.nickname||t('anon'))}</b><span class="small">${esc(agoX(x.created_at))}</span>${x.status!=='new'?`<span class="badge ${x.status==='done'?'ok':'wait'}">${esc(t(x.status==='done'?'fDone':'fRead'))}</span>`:''}</div>
-   ${x.message?`<p class="xfm">${esc(x.message)}</p>`:''}<div class="xch">${chips.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
+   ${x.message?`<p class="xfm">${esc(x.message)}</p>`:''}${window.NURIMG?NURIMG.thumbs(x.images):''}<div class="xch">${chips.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
    <input class="xnote" value="${esc(x.admin_note||'')}" placeholder="${esc(t('notePh'))}" aria-label="${esc(t('note'))}" maxlength="1000">
    <div class="acts">${x.status==='new'?`<button data-a="read">${ic('eye')}<span>${esc(t('mRead'))}</span></button>`:''}${x.status!=='done'?`<button data-a="done">${ic('check')}<span>${esc(t('mDone'))}</span></button>`:`<button data-a="new">${ic('undo')}<span>${esc(t('mOpen'))}</span></button>`}<button data-a="copy">${ic('copy')}<span>${esc(t('fbCopy'))}</span></button><button data-a="del">${ic('trash')}<span>${esc(T.del)}</span></button></div></article>`}).join(''):`<p class="small">${esc(t('fbNone'))}</p>`}
 const dl=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
@@ -321,14 +323,14 @@ const csvCell=v=>{const s=String(v??'');return /[",\n;]/.test(s)?`"${s.replace(/
 async function fbClick(e){const b=e.target.closest('button');if(!b)return;
  if(b.dataset.st!==undefined){ff.st=b.dataset.st;drawFb();return}if(b.dataset.fc!==undefined){ff.cat=b.dataset.fc;drawFb();return}
  const k=b.dataset.k;if(k==='ref'){loadFb();return}
- if(k==='csv'){const cols=['created_at','status','category','rating','nickname','message','subject','level','levelType','feel','screen','lang','device','size','version','admin_note'];
-  dl(`nur-feedback-${stamp()}.csv`,'﻿'+cols.join(',')+'\n'+fbs.map(x=>{const c=x.context||{};return cols.map(h=>csvCell(h in c&&!(h in x)?c[h]:x[h])).join(',')}).join('\n'),'text/csv;charset=utf-8');return}
+ if(k==='csv'){const im=window.NURIMG?await NURIMG.csvLinks(fbs).catch(()=>x=>(x.images||[]).join(' ')):()=>'';const cols=['created_at','status','category','rating','nickname','message','subject','level','levelType','feel','screen','lang','device','size','version','admin_note','images'];
+  dl(`nur-feedback-${stamp()}.csv`,'﻿'+cols.join(',')+'\n'+fbs.map(x=>{const c=x.context||{};return cols.map(h=>csvCell(h==='images'?im(x):h in c&&!(h in x)?c[h]:x[h])).join(',')}).join('\n'),'text/csv;charset=utf-8');return}
  if(k==='json'){dl(`nur-feedback-${stamp()}.json`,JSON.stringify({app:'nur',kind:'feedback',exported:new Date().toISOString(),feedback:fbs},null,1),'application/json');return}
  if(k==='imp'){$('xfFile').click();return}
  const card=b.closest('.xfb'),a=b.dataset.a;if(!card||!a)return;const id=card.dataset.id,x=fbs.find(f=>String(f.id)===id);if(!x)return;
  if(a==='copy'){try{await navigator.clipboard.writeText(plainText(x));showMsg(t('copied'))}catch(err){showErr(err)}return}
  if(a==='del'&&!b.dataset.sure){b.dataset.sure=1;b.classList.add('warn');b.querySelector('span').textContent=N.T[N.L].sure;return}
- try{if(a==='del')await FB.del(x.id);else await FB.update(x.id,{status:a});}catch(err){showErr(err)}loadFb()}
+ try{if(a==='del'){await FB.del(x.id);window.NURIMG?.discard(x.images)}else await FB.update(x.id,{status:a});}catch(err){showErr(err)}loadFb()}
 async function fbChange(e){if(e.target.id==='xfFile'){const f=e.target.files?.[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());const rows=Array.isArray(d)?d:Array.isArray(d.feedback)?d.feedback:null;if(!rows)throw new Error(t('badFile'));const n=await FB.importMany(rows);showMsg(t('imported',{n}));loadFb()}catch(err){showErr(err.message===t('badFile')?err:t('badFile'))}return}
  const i=e.target.closest('.xnote');if(!i)return;const id=i.closest('.xfb').dataset.id;try{await FB.update(id,{admin_note:i.value.trim()});const x=fbs.find(f=>String(f.id)===id);if(x)x.admin_note=i.value.trim();showMsg(N.T[N.L].saved)}catch(err){showErr(err)}}
 
@@ -376,7 +378,7 @@ setView.addEventListener('click',async e=>{const b=e.target.closest('button');if
  if(k==='exp'){dl(`nur-settings-${stamp()}.json`,JSON.stringify({app:'nur',kind:'settings',settings:SV},null,1),'application/json');return}
  if(k==='imp'){$('xsFile').click();return}
  if(k==='def'){draft={...DEF,subjects:[...DEF.subjects],langs:[...DEF.langs]};drawSettings();$('xsMsg').textContent=t('sSave')+' ↓';return}
- if(k==='delfb'){try{await FB.delAll();fbs=[];refreshTabs();showMsg(t('done'))}catch(err){showErr(err)}drawSettings();return}
+ if(k==='delfb'){try{const imgs=fbs.flatMap(f=>f.images||[]);await FB.delAll();window.NURIMG?.discard(imgs);fbs=[];refreshTabs();showMsg(t('done'))}catch(err){showErr(err)}drawSettings();return}
  if(k==='demo'){for(const key of ['nur-demo-players','nur-demo-settings','nur-demo-acc','nur-demo-me','nur-feedback','nur-app-settings','nur-app-cache'])ls.del(key);try{sessionStorage.removeItem('nur-demo-me')}catch(x){}location.reload();return}
  if(k==='save'){if(!draft.subjects.length){msg.textContent=t('sOneSubj');return}if(!draft.langs.length){msg.textContent=t('sOneLang');return}
   b.disabled=true;try{await saveSettings(draft);draft=null;drawSettings();$('xsMsg').textContent=N.T[N.L].saved;setTimeout(()=>{if($('xsMsg'))$('xsMsg').textContent=''},3000)}catch(err){const m=String(err.message||err);msg.textContent=/does not exist|could not find|schema cache/i.test(m)?t('sDbOld'):m}finally{b.disabled=false}}});

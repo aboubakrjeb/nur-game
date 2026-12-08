@@ -225,6 +225,75 @@ body>header h1{font-size:30px}
 .icb{width:40px;min-height:40px;padding:0;border-radius:50%;justify-content:center}
 #acF{max-width:560px}
 @media(max-width:700px){.hun{display:none}.hu button span{display:none}.hu button{width:40px;padding:0;justify-content:center}}
+
+/* =====================================================================
+   v9 · Nūr design system
+   One set of tokens and components for every surface of the game and the admin panel.
+   No framework: plain CSS custom properties, so the same tokens can move to a native app later.
+   ===================================================================== */
+:root{
+ --bg:#0b1430;--bg-deep:#070d22;--surface-1:#101c44;--surface-2:#16285e;--surface-glass:#0b1430e0;
+ --ink:#f1e6c9;--ink-soft:#d9d2bd;--mut:#aab3d0;--gold:#e2ac46;--gold-hi:#ffd98a;--gold-ink:#1a1206;--teal:#147a72;--teal-hi:#7fe0c9;--danger:#ff9b7a;
+ --line:#c08f3a55;--line-strong:#c08f3a99;
+ --r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;
+ --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;
+ --shadow-1:0 6px 18px #0007;--shadow-2:0 24px 60px #000a;
+ --focus:0 0 0 3px #fff1c4;--ease:cubic-bezier(.2,.7,.2,1);
+ --font-ui:'Reem Kufi',system-ui,sans-serif;--font-ar:Amiri,serif}
+/* buttons: one shape, three weights */
+button,.nbtn{font:600 15px/1 var(--font-ui);min-height:44px;padding:0 var(--sp-5);border-radius:var(--r-pill);border:1px solid var(--line-strong);background:#ffffff08;color:var(--gold);
+ cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease),transform .12s var(--ease),box-shadow .2s var(--ease);-webkit-tap-highlight-color:transparent}
+button:hover,.nbtn:hover{filter:none;background:#e2ac4618;border-color:var(--gold)}
+button:active{transform:translateY(1px)}
+button.pri{background:linear-gradient(180deg,var(--gold-hi),var(--gold));border-color:transparent;color:var(--gold-ink);box-shadow:0 6px 18px #e2ac4633,inset 0 1px 0 #fff6}
+button.pri:hover{background:linear-gradient(180deg,#ffe3a0,#e9b552)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+button:focus-visible,.nbtn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--focus)}
+.icb,.sndb,.mx{padding:0;width:44px;min-height:44px;height:44px;border-radius:50%;justify-content:center}
+/* panels: cards, side panel, dialogs and tiles share one surface */
+.card,.side,.tile,.mbox,#join .jcard{background:linear-gradient(180deg,var(--surface-1),var(--bg));border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
+.side{padding:var(--sp-4) var(--sp-5)}
+.mbox{box-shadow:var(--shadow-2);border-color:var(--line-strong)}
+.side h3,.card h3,.mhead h3{font:600 18px/1.3 var(--font-ui);color:var(--gold);letter-spacing:.01em}
+/* full-screen overlays (levels, results, gates) */
+.ov{background:radial-gradient(120% 80% at 50% 30%,#16285ef5,#070d22fc);gap:var(--sp-3)}
+.ov h2{font-weight:600;letter-spacing:.01em}
+.ov>ul{background:#ffffff06;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4)}
+/* the level list */
+.lv{gap:var(--sp-2)}
+.lv button{border-radius:var(--r-md);background:#ffffff06;color:var(--ink);border-color:var(--line);min-height:52px;padding:var(--sp-2) var(--sp-4)}
+.lv button span{color:var(--ink)}.lv button small{color:var(--mut)}
+.lv button:not(:disabled):hover{border-color:var(--gold);background:#e2ac4614}
+/* the result card */
+.lesson{background:linear-gradient(180deg,#0e1a40ee,#0b1430f5);border:1px solid var(--line-strong);border-radius:var(--r-lg);padding:var(--sp-4) var(--sp-5);max-width:36em;text-align:start;box-shadow:var(--shadow-1)}
+.lesson .lh{justify-content:flex-start;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.lesson .la{font:700 clamp(21px,3.6vw,28px)/1.75 var(--font-ar);color:#fff1c4;text-align:center;margin:var(--sp-2) 0!important}
+.lesson .ltr{margin:0 0 var(--sp-3);color:var(--ink-soft);font-style:italic;text-align:center}
+.lesson .lt2{line-height:1.65}
+.lesson .small{margin-top:var(--sp-3);padding-top:var(--sp-2);border-top:1px solid var(--line)}
+:root[dir=rtl] .lesson .lt2{font:19px/1.8 var(--font-ar)}
+/* forms */
+input,select,textarea{font:16px var(--font-ui);min-height:44px;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-sm);border:1px solid var(--line-strong);background:var(--bg-deep);color:var(--ink);transition:border-color .2s}
+input:hover,select:hover,textarea:hover{border-color:var(--gold)}
+.frm label{gap:var(--sp-1)}
+/* chips, segmented controls, subject buttons, menu options */
+.seg{border-color:var(--line);background:#ffffff05}
+.seg button{border-color:transparent;background:transparent;color:var(--ink-soft)}
+.sub{border-radius:var(--r-pill);border-color:var(--line);color:var(--ink-soft)}
+.sub.on,.seg button.on,.seg button[aria-pressed=true]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.mopt{border-radius:var(--r-md);border-color:var(--line);background:#ffffff05}
+.mopt.on{background:#e2ac461f;border-color:var(--gold)}
+.badge{border-radius:var(--r-pill);font-size:12px;padding:3px 10px}
+/* lists */
+#lb li,.recent li{padding:6px var(--sp-2);border-radius:var(--r-sm)}
+#lb li.me{background:#e2ac4614}
+/* the play area */
+.hud{gap:var(--sp-3)}
+.ctl{gap:var(--sp-2)}
+#hinttxt{background:#ffffff06;border:1px solid transparent;border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3)}
+#hinttxt:not(:empty){border-color:var(--line)}
+.toast{border-radius:var(--r-md);box-shadow:var(--shadow-2)}
+@media(prefers-reduced-motion:reduce){button,.nbtn{transition:none}}
 </style></head><body>
 <svg id="bgp" aria-hidden="true"><rect width="100%" height="100%" fill="url(#girih)"/></svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
@@ -308,7 +377,7 @@ body>header h1{font-size:30px}
 </section>
 <footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v9 · 2026-12-07</span></footer>
 <script src="config.js"></script>
-<script src="pz-engine.js"></script><script src="pz-chapters.js"></script>
+<script src="pz-engine.js"></script><script src="pz-chapters.js"></script><script src="pz-extra.js"></script><script src="pz-quran.js"></script><script src="pz-hadith.js"></script>
 <script>
 {
 const G='#e2ac46',IV='#f1e6c9',TE='#b8542e',TL='#147a72',LA='#1d3f86',NV='#0c1633';
@@ -510,9 +579,9 @@ function turn(i,c){busy=true;SFX.play('rot');const done=()=>{c.rot=((c.rot||0)+1
 function check(){if(st.done)return;const ch=CH[st.ch];if(!ch.check(st))return;st.done=true;SFX.play('flow');markDone(st.ch,(performance.now()-st.t0)/1000,0,3);render();
  setTimeout(()=>{wonText();SFX.play('win');$('won').hidden=false;$('next').focus()},reduce?300:2000)}
 function wonText(){if(pzOn())return NurPZ.wonText();$('lesson').innerHTML=lessonHtml(cur);if(!storyLvl(cur)){const k=cur-6,w=genReveal(cur);$('wonL').textContent=w;$('wonT').textContent=curSubj()==='arabic'?(k<0?tr3(`انكشف حرف ${CH[cur].lname.ar}`,`${CH[cur].lname.en} is revealed`,`${CH[cur].lname.en} is onthuld`):tr3(`انكشف حرف ${GN.ar[k]}`,`${GN.en[k]} is revealed`,`${GN.en[k]} is onthuld`)):tr3(`انكشفت كلمة «${w}»`,`The word ${w} is revealed`,`Het woord ${w} is onthuld`);$('wonP').textContent=`${T[L].moves}: ${gs.moves} · ${T[L].time}: ${mmss(gs.secs)} · ${'★'.repeat(gs.stars)}${'☆'.repeat(3-gs.stars)}`;return}const ch=CH[st.ch],w=chReveal(st.ch);$('wonL').textContent=w;$('wonT').textContent=curSubj()==='arabic'?tr3(`انكشف حرف ${ch.lname.ar}`,`${ch.lname.en} is revealed`,`${ch.lname.en} is onthuld`):tr3(`انكشفت كلمة «${w}»`,`The word ${w} is revealed`,`Het woord ${w} is onthuld`);$('wonP').textContent=T[L][st.ch%3<2?'more':'all']}
-function finText(){if(cur>=19){$('finW').textContent=T[L].doneWord;$('finV').textContent=GL;$('finT').textContent=T[L].allDone;$('again').textContent=T[L].again;return}const p=Math.floor(st.ch/3);$('finW').textContent=p?'قلم':'نور';$('finV').textContent=p?'نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ':'ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ';$('finT').textContent=T[L]['v'+p];$('again').textContent=T[L][p?'cont3':'cont2']}
-function levels(){$('lv').innerHTML=[...Array(20)].map((_,i)=>`<button data-c="${i}" ${gateReason(i)?'disabled':''}><span>${i+1} · ${storyLvl(i)?CH[i].name[L]:genLabel(i)}</span><small>${found[i]?'✓ ':''}${T[L].diff[TIER(i)]}</small></button>`).join('')}
-function setChap(){const nm=storyLvl(cur)?CH[cur].name[L]:genLabel(cur);$('chap').textContent=tr3(`المستوى ${cur+1} من 20 · ${nm} · ${T.ar.diff[TIER(cur)]}`,`Level ${cur+1} of 20 · ${nm} · ${T.en.diff[TIER(cur)]}`,`Niveau ${cur+1} van 20 · ${nm} · ${T.nl.diff[TIER(cur)]}`)}
+function finText(){if(window.NurPZ?.count(curSubj())){const n=NLV(),lv=NurPZ.level(curSubj(),n-1)?.lv;$('finW').textContent=T[L].doneWord;$('finV').textContent=lv?.learn?.key||'';$('finT').textContent=T[L].subDone.replace('{n}',n).replace('{s}',T[L]['s_'+curSubj()]);$('again').textContent=T[L].again;return}if(cur>=19){$('finW').textContent=T[L].doneWord;$('finV').textContent=GL;$('finT').textContent=T[L].allDone;$('again').textContent=T[L].again;return}const p=Math.floor(st.ch/3);$('finW').textContent=p?'قلم':'نور';$('finV').textContent=p?'نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ':'ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ';$('finT').textContent=T[L]['v'+p];$('again').textContent=T[L][p?'cont3':'cont2']}
+function levels(){$('lv').innerHTML=[...Array(NLV())].map((_,i)=>`<button data-c="${i}" ${gateReason(i)?'disabled':''}><span>${i+1} · ${storyLvl(i)?CH[i].name[L]:genLabel(i)}</span><small>${found[i]?'✓ ':''}${T[L].diff[LVD(i)]}</small></button>`).join('')}
+function setChap(){const nm=storyLvl(cur)?CH[cur].name[L]:genLabel(cur),n=NLV();$('chap').textContent=tr3(`المستوى ${cur+1} من ${n} · ${nm} · ${T.ar.diff[LVD(cur)]}`,`Level ${cur+1} of ${n} · ${nm} · ${T.en.diff[LVD(cur)]}`,`Niveau ${cur+1} van ${n} · ${nm} · ${T.nl.diff[LVD(cur)]}`)}
 
 /* ---------- pointer: tap to zoom, drag to move, drag inside a frame to lift ---------- */
 let drag=null;
@@ -546,8 +615,8 @@ $('begin').onclick=()=>{const n=Math.max(0,allowedMax());if(n!==cur||(pzLvl(n)&&
 $('lv').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;startLevel(+b.dataset.c)};
 $('gateB').onclick=()=>{$('gate').hidden=true;levels();$('intro').hidden=false};
 $('chapters').onclick=()=>{levels();$('intro').hidden=false};
-$('next').onclick=()=>{$('won').hidden=true;if((storyLvl(cur)&&cur%3===2)||cur===19){finText();$('fin').hidden=false}else startLevel(cur+1)};
-$('again').onclick=()=>{$('fin').hidden=true;startLevel(cur>=19?0:cur<3?3:6)};
+$('next').onclick=()=>{$('won').hidden=true;if((storyLvl(cur)&&cur%3===2)||cur>=NLV()-1){finText();$('fin').hidden=false}else startLevel(cur+1)};
+$('again').onclick=()=>{$('fin').hidden=true;startLevel(cur>=NLV()-1?0:cur<3?3:6)};
 const hintText=()=>{const on=(pzOn()?NurPZ.el():gs?gb:board).classList.contains('hint');$('hinttxt').textContent=on?(pzOn()?NurPZ.hint():storyLvl(cur)?CH[cur].hint[L]:T[L].genHint):''};
 $('hint').onclick=()=>{(pzOn()?NurPZ.el():gs?gb:board).classList.toggle('hint');hintText()};
 $('reset').onclick=()=>{if(pzOn()){NurPZ.start(curSubj(),cur);hintText()}else if(!busy){if(gs)gLoad(cur);else load(cur)}};
@@ -711,6 +780,8 @@ function lessonHtml(i){const s=SUBJ.includes(player?.subject)?player.subject:'is
  else{const x=ISL[i%ISL.length];a=L==='ar'?x[0]:'';tx=L==='ar'?'':(L==='nl'?x[2]:x[1])}
  return `<div class="lh">${ic(SUBIC[s])}<span>${esc(t['s_'+s])}</span></div>${a?`<p class="la" lang="ar" dir="rtl">${esc(a)}</p>`:''}${tx?`<p class="lt2">${esc(tx)}</p>`:''}${ref?`<p class="small">${esc(ref)}</p>`:''}`}
 const TIER=i=>i<4?0:i<8?1:i<13?2:i<17?3:4;
+/* how many levels the current subject has: every subject now plays authored panel puzzles only */
+const NLV=()=>window.NurPZ?.count(curSubj())||20,LVD=i=>NLV()<20?Math.min(2,Math.floor(i*3/NLV())):TIER(i);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mmss=s=>{s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 
@@ -780,10 +851,10 @@ const ls={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??
 
 /* ---------- player state and level gating ---------- */
 let player=null,rules={max_level:20,unverified_max:20},cur=0,gs=null;
-let isAdm=false;const allowedMax=()=>Math.min(best,rules.max_level-1,player&&!player.verified&&!isAdm?rules.unverified_max-1:19);
+let isAdm=false;const allowedMax=()=>Math.min(best,rules.max_level-1,player&&!player.verified&&!isAdm?rules.unverified_max-1:19,NLV()-1);
 const gateReason=i=>(rules.in_order!==false&&i>best)?'gateO':i>rules.max_level-1?'gateC':(player&&!player.verified&&!isAdm&&i>rules.unverified_max-1)?'gateV':null;
 function showGate(i){SFX.play('nope');pollMe();$('gateT').textContent=`${T[L].lvlShort} ${i+1} · ${T[L].locked}`;const gr=gateReason(i);$('gateP').textContent=T[L][gr]+(gr==='gateV'?' '+T[L].gateV2:'');$('gate').hidden=false}
-function startLevel(i){i=Math.max(0,Math.min(19,i));if(gateReason(i)){showGate(i);return}
+function startLevel(i){i=Math.max(0,Math.min(NLV()-1,i));if(gateReason(i)){showGate(i);return}
  cur=i;for(const id of ['won','fin','intro','gate'])$(id).hidden=true;
  window.NurPZ?.stop();if(pzLvl(i)){board.hidden=true;$('gboard').hidden=true;gs=null;NurPZ.start(curSubj(),i);setChap();$('hinttxt').textContent=''}else if(storyLvl(i)){$('gboard').hidden=true;board.hidden=false;gs=null;load(i)}else{board.hidden=true;$('gboard').hidden=false;gLoad(i)}}
 async function markDone(i,secs,moves,stars){found[i]=1;if(i+1>best)best=i+1;
@@ -793,7 +864,7 @@ function drawHU(){const t=T[L],h=$('hu');if(!h)return;if(player){h.innerHTML=`<b
 async function refreshSide(){drawHU();$('board').dataset.s=curSubj();$('gboard').dataset.s=curSubj();if(!player){$('side').hidden=true;return}$('side').hidden=false;
  $('avme').innerHTML=avatarSvg(player.avatar,56);$('avme').setAttribute('aria-label',T[L].changeAv);$('avme').title=T[L].changeAv;
  $('meNick').textContent=player.nickname;$('meBadge').textContent=player.verified?T[L].verified:T[L].pending;$('meBadge').className='badge '+(player.verified?'ok':'wait');
- $('meLvl').textContent=`${T[L].lvlShort} ${player.best}/20 · ★ ${player.stars}`;drawSubs($('subs2'),player.subject||'islamic');
+ $('meLvl').textContent=`${T[L].lvlShort} ${Math.min(player.best||0,NLV())}/${NLV()} · ★ ${player.stars}`;drawSubs($('subs2'),player.subject||'islamic');
  try{const rows=await B.leaderboard();$('lb').innerHTML=rows.map(r=>`<li class="${r.id===player.id?'me':''}">${avatarSvg(r.avatar,26)}<span class="lbn">${esc(r.nickname)}${r.id===player.id?` (${T[L].you})`:''}</span><span class="small">${T[L].lvlShort} ${esc(r.best)} · ★ ${esc(r.stars)}</span></li>`).join('')}catch(e){}}
 
 /* ---------- generated ink-channel levels 7 to 20 ---------- */
@@ -994,10 +1065,16 @@ const setHH=()=>{const h=document.querySelector('body>header');if(h)document.doc
 fillIcons();
 setLang(L);
 document.addEventListener('click',e=>{if(e.target.closest('.langb'))openLang()});
+for(const [k,a,e,n] of [
+ ['ip','في كل لوحة مشهد، وفي كل مستوى آية أو حديث أو درس تعيشه بيدك: رتّب اللوحات واقترب منها حتى يكتمل المشهد، فتفهم الدرس ممّا فعلت.','Every level is a verse, a hadith or a lesson that you act out with your own hands. Move the panels and look closer until the picture is complete, and you will understand the lesson from what you did.','Elk niveau is een vers, een hadith of een les die je met je eigen handen uitspeelt. Verschuif de panelen en kijk beter tot het beeld compleet is, en je begrijpt de les uit wat je deed.'],
+ ['l5','حين يكتمل المشهد، تغيب اللوحات التي لا مكان لها فيه، ويبقى المعنى.','When the picture is complete, the panels that have no place in it fade away, and the meaning stays.','Als het beeld compleet is, verdwijnen de panelen die er geen plaats in hebben, en de betekenis blijft.'],
+ ['subDone','أكملتَ كل مستويات {s} ({n}). نكتب مستويات جديدة الآن، وتستطيع أن تجرّب موضوعًا آخر من لوحتك.','You have finished every level of {s} ({n}). New levels are being written; meanwhile you can try another subject from your panel.','Je hebt alle niveaus van {s} gespeeld ({n}). Er worden nieuwe niveaus geschreven; probeer intussen een ander onderwerp via je paneel.']])
+ {T.ar[k]=a;T.en[k]=e;T.nl[k]=n}
 window.NUR={B,T,IC,ic,esc,avatarSvg,openModal,closeModal,showErr,showMsg,setMode,setLang,drawHU,refreshSide,levels,SFX,sndIcon,SUBJ,SUBIC,storyLvl,get L(){return L},get player(){return player},get cur(){return cur},get best(){return best},get isAdm(){return isAdm},get gs(){return gs}};
 window.NUR_PZHOST={SFX,markDone,get L(){return L}};
 load(0);route();initPlayer();
 }
 </script>
+<script src="nur-fbimg.js"></script>
 <script src="nur-extras.js"></script>
 </body></html>
