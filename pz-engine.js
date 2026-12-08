@@ -261,6 +261,7 @@ const NurPZ={
  stop(){if(pb){pb.hidden=true;pb.classList.remove('solving');pb.querySelector('.pzres')?.remove()}resT.forEach(clearTimeout);resT=[];G=null;drag=null;busy=false},
  render(){if(G){evaluate();render()}},
  wonText,
+ moves(){return G?G.moves:0},
  hint(){if(!G)return '';const s=setg();if(s.hints==='off')return tx({ar:'التلميحات مُعطّلة في هذه اللعبة.',en:'Hints are turned off for this game.',nl:'Hints staan uit voor dit spel.'});
   return tx(G.lv.hint)},
  /* tests: play one step of a written solution without pointer input.

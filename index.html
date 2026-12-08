@@ -457,7 +457,7 @@ main.noside #side{display:none!important}
 </main>
 <section id="admin" hidden>
  <nav class="anav" data-ta="admT">
-  <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><b data-t="admT"></b><span id="admMode" class="badge ok"></span><span class="ver small">v13 · 2026-12-08</span></div>
+  <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><b data-t="admT"></b><span id="admMode" class="badge ok"></span><span class="ver small">v14 · 2026-12-08</span></div>
   <div class="tabs" id="atabs" hidden><button data-v="ov"><i data-ic="chart"></i><span data-t="navOv"></span></button><button data-v="pl"><i data-ic="users"></i><span data-t="plT"></span></button><button data-v="st"><i data-ic="gear"></i><span data-t="setT"></span></button><button data-v="ac"><i data-ic="user"></i><span data-t="myAcc"></span></button></div>
   <div class="aright"><button type="button" class="langb"><i data-ic="globe"></i><span class="ln"></span></button>
    <a href="#" class="nbtn"><i data-ic="back"></i><span data-t="toGame"></span></a><button id="admOut" hidden><i data-ic="out"></i><span data-t="logout"></span></button></div>
@@ -475,9 +475,9 @@ main.noside #side{display:none!important}
   </div>
  </div>
 </section>
-<footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v13 · 2026-12-08</span></footer>
-<script src="config.js?v=13"></script>
-<script src="pz-engine.js?v=13"></script><script src="pz-chapters.js?v=13"></script><script src="pz-extra.js?v=13"></script><script src="pz-quran.js?v=13"></script><script src="pz-hadith.js?v=13"></script><script src="pz-kit2.js?v=13"></script><script src="pz-islamic2.js?v=13"></script><script src="pz-quran2.js?v=13"></script><script src="pz-arabic2.js?v=13"></script><script src="pz-hadith2.js?v=13"></script><script src="pz-yusuf.js?v=13"></script><script src="stories.js?v=13"></script>
+<footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v14 · 2026-12-08</span></footer>
+<script src="config.js?v=14"></script>
+<script src="pz-engine.js?v=14"></script><script src="pz-chapters.js?v=14"></script><script src="pz-extra.js?v=14"></script><script src="pz-quran.js?v=14"></script><script src="pz-hadith.js?v=14"></script><script src="pz-kit2.js?v=14"></script><script src="pz-islamic2.js?v=14"></script><script src="pz-quran2.js?v=14"></script><script src="pz-arabic2.js?v=14"></script><script src="pz-hadith2.js?v=14"></script><script src="pz-yusuf.js?v=14"></script><script src="stories.js?v=14"></script>
 <script>
 {
 const G='#e2ac46',IV='#f1e6c9',TE='#b8542e',TL='#147a72',LA='#1d3f86',NV='#0c1633';
@@ -692,6 +692,11 @@ const qc=()=>MODE==='quick'?cur:qCur;
 const spKey=()=>'nur-story-'+(player?.id||'anon');
 const spAll=()=>{try{return JSON.parse(localStorage.getItem(spKey()))||{}}catch(e){return {}}};
 const spDone=(sid,i)=>!!((spAll()[sid]||{})[i]);
+/* has this player ever played? any finished level or chapter, or a move in the puzzle on screen */
+const everPlayed=()=>{try{if((player?.best||0)>0||best>0)return true;if(Object.values(qGet()).some(o=>o&&Object.keys(o).length))return true;if(Object.values(spAll()).some(o=>o&&Object.keys(o).length))return true;return pzOn()&&NurPZ.moves()>0}catch(e){return false}};
+const playNow=()=>tr3('العب الآن','Play now','Nu spelen');
+/* Restart only once there is something to restart */
+setInterval(()=>{const r=$('reset');if(!r)return;let m=0;try{m=pzOn()?NurPZ.moves():1}catch(e){}r.hidden=!(everPlayed()&&m>0)},500);
 const spSet=(sid,i,st)=>{const a=spAll();(a[sid]=a[sid]||{})[i]=Math.max(st||1,(a[sid]||{})[i]||0);try{localStorage.setItem(spKey(),JSON.stringify(a))}catch(e){}};
 const spN=sid=>window.NurPZ?.count('story-'+sid)||0;
 const spCount=sid=>Object.keys(spAll()[sid]||{}).length;
@@ -715,7 +720,7 @@ function drawStories(){const t=T[L],box=$('sPane'),C=window.NUR_STORIES;if(!C){b
   <div class="sthead"><b>${esc(tx3(x.title))}</b><span>${esc(tx3(x.line))} · ${esc(tr3(`أكملتَ ${spCount(SID)} من ${n}`,`${spCount(SID)} of ${n} done`,`${spCount(SID)} van ${n} klaar`))}</span></div>
   <div class="stgrid" id="stGrid" role="group" aria-label="${esc(tr3('الفصول','Chapters','Hoofdstukken'))}">${[...Array(n)].map((_,k)=>{const s2=lk(k)?'lock':dn(k)?'done':'open';return `<button type="button" class="lvd ${s2}${k===i?' sel':''}${now(k)?' now':''}" data-c="${k}" data-d="${NurPZ.diff('story-'+SID,k)}" aria-label="${esc(tr3('الفصل','Chapter','Hoofdstuk')+' '+(k+1)+' · '+nm(k))}" title="${esc(nm(k))}"${k===i?' aria-pressed="true"':''}><i>${k+1}</i></button>`}).join('')}</div>
   <div class="stcard"><span class="k">${esc(tr3(`الفصل ${i+1} من ${n}`,`Chapter ${i+1} of ${n}`,`Hoofdstuk ${i+1} van ${n}`))}</span><span class="dpip" data-d="${dd}">${esc(t.diff[dd])}</span><b>${esc(nm(i))}</b><span class="s">${st==='lock'?'🔒 '+esc(tr3('أكمل الفصل الذي قبله أولًا','Finish the chapter before it first','Maak eerst het hoofdstuk ervoor af')):st==='done'?esc(lvTx('done')):now(i)?esc(lvTx('now')):'&nbsp;'}</span></div>
-  <button class="pri" id="stBegin"${st==='lock'?' disabled':''}>${esc(st==='done'?lvTx('again'):now(i)?t.begin:`${lvTx('play')} · ${tr3('الفصل','Chapter','Hoofdstuk')} ${i+1}`)}</button>`}
+  <button class="pri" id="stBegin"${st==='lock'?' disabled':''}>${esc(!everPlayed()?playNow():st==='done'?lvTx('again'):now(i)?t.begin:`${lvTx('play')} · ${tr3('الفصل','Chapter','Hoofdstuk')} ${i+1}`)}</button>`}
 $('modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;VIEW=b.dataset.v;try{localStorage.setItem('nur-view',VIEW)}catch(x){}SFX.play('tap');drawMode()};
 $('sPane').onclick=e=>{const c=e.target.closest('.stc');if(c){if(c.classList.contains('soon')){SFX.play('nope');showMsg(tr3('هذه القصة قيد الكتابة.','This story is still being written.','Dit verhaal wordt nog geschreven.'));return}SID=c.dataset.id;stSel=-1;SFX.play('reveal');drawStories();return}
  if(e.target.closest('#stBack')){SID=null;drawStories();return}
@@ -752,7 +757,7 @@ function lvCard(dir){const cur=qc(),i=lvSel,sub=lvSub||curSubj(),n=nIn(sub)||NLV
  const gn=gNum(sub,i),gt=gTot();el.innerHTML=`<span class="k">${esc(tr3(`المستوى ${gn} من ${gt}`,`Level ${gn} of ${gt}`,`Niveau ${gn} van ${gt}`))} · ${esc(t['s_'+sub])} ${i+1}/${n}</span><span class="dpip" data-d="${LVD(i,sub)}">${esc(t.diff[LVD(i,sub)])}</span><b>${esc(nm)}</b><span class="s ${s}">${s==='lock'?'🔒 '+esc(t.locked+' · '+t[gr]):s==='done'?esc(lvTx('done')):now?esc(lvTx('now')):'&nbsp;'}</span>`;
  if(dir){el.style.setProperty('--dir',dir);el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide')}
  const q=lvSeq(),k=q.findIndex(([a,b])=>a===sub&&b===i),[a,b2]=document.querySelectorAll('#lvnav .lvarr');a.disabled=k<=0;b2.disabled=k>=q.length-1;a.setAttribute('aria-label',lvTx('prev'));b2.setAttribute('aria-label',lvTx('next'));
- const bg=$('begin');bg.disabled=!!gr;bg.textContent=s==='done'?lvTx('again'):now&&!gr?t.begin:`${lvTx('play')} · ${t.lvlShort} ${gn}`}
+ const bg=$('begin');bg.disabled=!!gr;bg.textContent=!everPlayed()?playNow():s==='done'?lvTx('again'):now&&!gr?t.begin:`${lvTx('play')} · ${t.lvlShort} ${gn}`}
 function lvPick(i,focus,sub=lvSub||curSubj()){const n=nIn(sub);if(!n)return;i=Math.max(0,Math.min(n-1,i));if(i===lvSel&&sub===lvSub)return;
  const q=lvSeq(),k0=q.findIndex(([a,b])=>a===lvSub&&b===lvSel),k1=q.findIndex(([a,b])=>a===sub&&b===i);
  const dir=(k1>k0?1:-1)*(document.documentElement.dir==='rtl'?-1:1);lvSel=i;lvSub=sub;
@@ -1277,10 +1282,10 @@ $('spAudio').onclick=()=>{try{spAudio.currentTime=0;spAudio.play().catch(()=>{})
 const closeSplash=()=>{$('splash').hidden=true;try{spAudio.pause()}catch(e){}try{sessionStorage.setItem('nur-splash','1')}catch(e){}};
 $('spGo').onclick=closeSplash;$('spSkip').onclick=closeSplash;
 try{if(sessionStorage.getItem('nur-splash')||location.hash==='#admin')$('splash').hidden=true}catch(e){}
-console.log('Nūr v13 · 2026-12-08');
+console.log('Nūr v14 · 2026-12-08');
 /* a phone can keep an old copy of this page for a while; if the site has a newer version, reload once to get it */
 (async()=>{try{const r=await fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/Nūr v(\d+) · /);
- if(m&&+m[1]>13&&sessionStorage.getItem('nur-upd')!==m[1]){sessionStorage.setItem('nur-upd',m[1]);location.reload()}}catch(e){}})();
+ if(m&&+m[1]>14&&sessionStorage.getItem('nur-upd')!==m[1]){sessionStorage.setItem('nur-upd',m[1]);location.reload()}}catch(e){}})();
 /* show or hide the player panel (player card, subjects, leaderboard) */
 const sideOn=()=>{try{return localStorage.getItem('nur-side')!=='off'}catch(e){return true}};
 function drawSideT(){const on=sideOn(),b=$('sideT');document.querySelector('main').classList.toggle('noside',!on);if(!b)return;b.innerHTML=ic('users')+`<span>${esc(on?tr3('إخفاء اللوحة','Hide panel','Paneel verbergen'):tr3('إظهار اللوحة','Show panel','Paneel tonen'))}</span>`;b.setAttribute('aria-expanded',on);b.hidden=!player}
@@ -1304,6 +1309,6 @@ window.NUR_PZHOST={SFX,markDone,get L(){return L}};
 load(0);route();initPlayer();
 }
 </script>
-<script src="nur-fbimg.js?v=13"></script>
-<script src="nur-extras.js?v=13"></script>
+<script src="nur-fbimg.js?v=14"></script>
+<script src="nur-extras.js?v=14"></script>
 </body></html>
