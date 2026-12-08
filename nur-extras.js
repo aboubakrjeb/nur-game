@@ -45,6 +45,7 @@ const X={
  fbBtn:['ملاحظات','Feedback','Feedback'],fbSlow:['أرسلت ملاحظات كثيرة. حاول بعد قليل.','You sent a lot of feedback. Try again in a little while.','Je hebt veel feedback gestuurd. Probeer het zo meteen opnieuw.'],
  qrT:['كيف كان هذا اللغز؟','How was this puzzle?','Hoe was deze puzzel?'],qrE:['سهل جدًا','Too easy','Te makkelijk'],qrOk:['مناسب','Just right','Precies goed'],qrH:['صعب جدًا','Too hard','Te moeilijk'],
  qrMore:['أخبرنا أكثر','Tell us more','Vertel meer'],qrThx:['شكرًا!','Thanks!','Bedankt!'],
+ demoBadge:['نسخة تجريبية','Demo','Demo'],
  testerMsg:['هذه نسخة تجريبية من نور. رأيك يساعدنا على تحسينها.','This is a test version of Nūr. Your feedback helps make it better.','Dit is een testversie van Nūr. Jouw feedback maakt het beter.'],
  maintT:['اللعبة قيد التحديث','The game is being updated','Het spel wordt bijgewerkt'],maintP:['عُد بعد قليل، إن شاء الله.','Please come back a little later.','Kom later nog eens terug.'],
  hintIn:['التلميح بعد','Hint in','Hint over'],
@@ -110,6 +111,8 @@ textarea:focus-visible{outline:3px solid #fff1c4;outline-offset:1px}
 .xfab{position:fixed;z-index:90;bottom:max(16px,env(safe-area-inset-bottom));inset-inline-end:16px;min-height:44px;padding:0 16px;border-radius:22px;background:#0b1430f2;box-shadow:0 8px 24px #0008}
 .xfab .ic{color:var(--gold)}
 @media(max-width:700px){.xfab{padding:0;width:48px;min-height:48px;border-radius:50%}.xfab span{display:none}}
+.xbadge{min-height:28px;height:28px;padding:0 12px;font-size:13px;border-radius:999px;background:#147a7240;border-color:#3fb3a6aa;color:#bdf2e6;align-self:center;margin-inline-end:auto}
+:root[data-theme=light] .xbadge{background:#0f6a6218;border-color:#0f6a6266;color:#0f5a52}
 .xban{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px;background:#147a7240;border-bottom:1px solid #3fb3a666;font-size:15px;text-align:center}
 .xban button{min-height:34px;padding:0 12px;font-size:14px}.xban .xx{width:34px;padding:0;border-radius:50%}
 @media(max-width:700px){.xban{flex-wrap:nowrap;justify-content:space-between;text-align:start;font-size:14px;padding:6px 10px;line-height:1.35}.xban>.ic{display:none}.xban [data-b=fb]{width:34px;padding:0;flex:none}.xban [data-b=fb] span{display:none}.xban .xx{flex:none}}
@@ -260,7 +263,11 @@ function thanks(box,fb,where,blobs){const mail=fbEmail(),txt=plainText(fb),pk=wh
 function drawFab(){let b=$('xfab');const show=SV.fbButton&&!isAdminPage()&&SV.maintenance!==true;
  if(!b){b=document.createElement('button');b.type='button';b.id='xfab';b.className='xfab';b.onclick=()=>feedbackForm();document.body.appendChild(b)}
  b.innerHTML=`${ic('chat')}<span>${esc(t('fbBtn'))}</span>`;b.setAttribute('aria-label',t('fbMenu'));b.hidden=!show}
-function drawBanner(){let el=$('xban');const msg=SV.announce||(SV.testerBar?t('testerMsg'):''),key='nur-ban-x:'+msg;
+/* the test version is a small badge in the header (tap it to send feedback); the full-width bar is kept for the admin's announcement only */
+function drawBadge(){let b=$('xbadge');const show=SV.testerBar&&!isAdminPage();
+ if(!b){b=document.createElement('button');b.type='button';b.id='xbadge';b.className='xbadge';b.onclick=()=>feedbackForm();const h=document.querySelector('body>header h1');if(h)h.after(b);else return}
+ b.textContent=t('demoBadge');b.title=t('testerMsg');b.setAttribute('aria-label',t('testerMsg')+' '+t('fbMenu'));b.hidden=!show}
+function drawBanner(){drawBadge();let el=$('xban');const msg=SV.announce||'',key='nur-ban-x:'+msg;
  const show=!!msg&&!isAdminPage()&&!ls.get(key,false);
  if(!el){el=document.createElement('div');el.id='xban';el.className='xban';el.setAttribute('role','status');document.querySelector('body>header')?.after(el)}
  el.hidden=!show;if(!show)return;el.innerHTML=`${ic('info')}<span>${esc(msg)}</span>${SV.fbButton?`<button type="button" data-b="fb">${ic('chat')}<span>${esc(t('fbMenu'))}</span></button>`:''}<button type="button" class="xx" data-b="x" aria-label="${esc(N.T[N.L].close)}">×</button>`;

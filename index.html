@@ -207,6 +207,8 @@ body>header{position:sticky;top:0;z-index:70;align-items:center;padding-block:10
 body>header h1{font-size:30px}
 @media(max-width:700px),(max-height:560px){body>header{position:relative;padding-block:8px}body>header h1{font-size:24px}}
 @media(min-width:1000px) and (min-height:561px){
+ #pboard{top:0;transform:none}
+ main.noside{grid-template-columns:auto auto;justify-content:center}
  main{display:grid;grid-template-columns:auto minmax(320px,1fr);grid-auto-rows:min-content;gap:14px 36px;align-items:start;padding:10px max(3vw,24px) 40px}
  .wrap{--s:min(calc(100vh - 110px),60vw,900px);grid-row:1/span 4}
  .hud,#hinttxt,.side{width:100%;--s:100%;max-width:none}
@@ -258,7 +260,7 @@ button:focus-visible,.nbtn:focus-visible,input:focus-visible,select:focus-visibl
 .ov{background:radial-gradient(120% 80% at 50% 30%,#16285ef5,#070d22fc);gap:var(--sp-3)}
 .ov h2{font-weight:600;letter-spacing:.01em}
 .ov>ul{background:#ffffff06;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4)}
-/* level navigation: one card for the chosen level, then a progress bar of dots (one per level) */
+/* level navigation: one card for the chosen level, then the grid of all levels */
 .lvnav{width:min(100%,460px);display:grid;gap:var(--sp-3);touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .lvcard{display:flex;align-items:center;gap:var(--sp-2);background:#ffffff06;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-2)}
 .lvarr{flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:26px;line-height:1;color:var(--gold);background:transparent;border-color:transparent}
@@ -327,6 +329,31 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
 .gdiff{display:grid;gap:6px;justify-items:center}.gdiff .seg{width:max-content;max-width:100%}.gdiff p{margin:0;max-width:30em;text-align:center}
 :root[data-theme=light] .lvd[data-d="0"]{--dc:#0f6a62}:root[data-theme=light] .lvd[data-d="2"]{--dc:#b4441f}
 
+/* the two ways to play: Quick (the 20 short levels) and Story (long chained puzzles) */
+.modeseg{width:max-content;max-width:100%}.modeseg button{min-height:42px;padding:0 20px;font-size:16px}
+.modep{margin:0;max-width:32em;text-align:center}:root[dir=rtl] .ov p.modep{font:15px/1.6 var(--font-ui)}
+.qpane,.spane{width:min(100%,560px);display:grid;gap:var(--sp-3);justify-items:center}.qpane>.lvnav{width:min(100%,460px)}
+.spane h3{display:flex;align-items:center;gap:8px;margin:var(--sp-3) 0 0;justify-self:start;font:600 17px/1.3 var(--font-ui);color:var(--gold)}
+.spane h3 .ic{width:18px;height:18px}
+.stl{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--sp-2)}
+.stc{display:grid;gap:2px;justify-items:start;text-align:start;height:auto;min-height:84px;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);border:1px solid var(--line);background:#ffffff06;color:var(--ink);line-height:1.35;font-weight:400}
+.stc b{font-size:16px;color:var(--ink)}.stc .ln{font-size:13px;color:var(--mut)}.stc .mt{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut);margin-top:4px}
+.stc .mt{flex-wrap:wrap}.stc .bd{white-space:nowrap;font-size:12px;padding:1px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--mut)}
+.stc.play{border-color:var(--gold);background:linear-gradient(160deg,#e2ac4626,#e2ac4608)}.stc.play .bd{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.stc.soon{opacity:.72}
+.sthead{width:100%;display:grid;gap:4px;text-align:center}.sthead b{font-size:22px;color:var(--gold)}.sthead span{color:var(--mut);font-size:14px}
+.stback{justify-self:start;min-height:36px;padding:0 14px;font-size:14px}
+.stgrid{display:grid;grid-template-columns:repeat(5,48px);justify-content:center;gap:var(--sp-1) var(--sp-3);background:#ffffff06;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3)}
+.stcard{width:min(100%,460px);background:#ffffff06;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-3);display:grid;gap:4px;text-align:center}
+.stcard .k{font-size:13px;color:var(--mut)}.stcard b{font-size:18px}.stcard .s{font-size:13px;color:var(--gold)}
+.beat h2{max-width:20em}.beat p{font-size:18px;line-height:1.75;max-width:34em}.beat .bk{color:var(--mut);font-size:14px;letter-spacing:.04em}
+:root[dir=rtl] .beat p{font:20px/1.9 var(--font-ar)}
+:root[data-theme=light] .stc,:root[data-theme=light] .stgrid,:root[data-theme=light] .stcard{background:#ffffffa0}
+:root[data-theme=light] .stc.play{background:linear-gradient(160deg,#9a6a1222,#fffaf0)}
+
+/* the player panel can be folded away; the choice is remembered */
+main.noside #side{display:none!important}
+
 /* ---------- light theme: parchment and ink instead of night; the puzzle panels keep their own colours ---------- */
 :root[data-theme=light]{color-scheme:light;
  --bg:#f5eedd;--bg-deep:#ebe0c6;--surface-1:#fffaf0;--surface-2:#efe4cb;--surface-glass:#f5eedde8;
@@ -382,7 +409,10 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
   <div class="ov" id="intro">
    <h2 data-t="t2"></h2>
    <p data-t="ip"></p>
+   <div class="seg modeseg" id="modeSeg" role="tablist"><button type="button" role="tab" data-v="quick"></button><button type="button" role="tab" data-v="story"></button></div>
+   <p class="small modep" id="modeP"></p>
    <details class="howto"><summary data-t="howT"></summary><ul><li data-t="l1"></li><li data-t="l2"></li><li data-t="l3"></li><li data-t="l4"></li><li data-t="l5"></li></ul></details>
+   <div class="qpane" id="qPane">
    <div class="lvnav" id="lvnav">
     <div class="lvcard"><button type="button" class="lvarr" data-step="-1"><span aria-hidden="true">‹</span></button><div class="lvinfo" id="lvinfo" aria-live="polite"></div><button type="button" class="lvarr" data-step="1"><span aria-hidden="true">›</span></button></div>
     <div class="subs lvsubs" id="lvSubs" role="group"></div>
@@ -390,8 +420,11 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
     <p class="lvtip small" id="lvtip"></p>
    </div>
    <button class="pri" id="begin" data-t="begin"></button>
+   </div>
+   <div class="spane" id="sPane" hidden></div>
    <div class="gdiff"><span class="small" id="gdT"></span><div class="seg" id="gdiff" role="group"><button type="button" data-d="easy"></button><button type="button" data-d="normal"></button><button type="button" data-d="hard"></button></div><p class="small" id="gdP"></p></div>
   </div>
+  <div class="ov beat" id="beat" hidden><div class="bk" id="beatK"></div><h2 id="beatT"></h2><p id="beatP"></p><button class="pri" id="beatGo"></button><button type="button" id="beatBack"></button></div>
   <div class="ov" id="join" hidden><div class="jcard card"><h2 data-t="joinT"></h2>
    <div class="seg" id="seg"><button type="button" data-m="guest"><i data-ic="user"></i><span data-t="mGuest"></span></button><button type="button" data-m="register"><i data-ic="mail"></i><span data-t="mReg"></span></button><button type="button" data-m="login"><i data-ic="out"></i><span data-t="mLogin"></span></button></div>
    <p id="joinP"></p>
@@ -414,7 +447,7 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
    <button class="pri" id="again"></button>
   </div>
  </div>
- <div class="hud"><div class="letters" id="letters"></div><div class="ctl"><button id="chapters"><i data-ic="grid"></i><span data-t="chapters"></span></button><button id="hint"><i data-ic="bulb"></i><span data-t="hint"></span></button><button id="reset"><i data-ic="refresh"></i><span data-t="reset"></span></button></div></div>
+ <div class="hud"><div class="letters" id="letters"></div><div class="ctl"><button id="chapters"><i data-ic="grid"></i><span data-t="chapters"></span></button><button id="hint"><i data-ic="bulb"></i><span data-t="hint"></span></button><button id="reset"><i data-ic="refresh"></i><span data-t="reset"></span></button><button id="sideT" type="button" aria-controls="side"></button></div></div>
  <p id="hinttxt" aria-live="polite"></p>
  <section class="side" id="side" hidden>
   <div class="me"><button class="avme" id="avme" type="button"></button><div class="mi"><div><b id="meNick"></b> <span id="meBadge" class="badge"></span></div><div id="meLvl" class="small"></div></div><button id="outP" type="button"><i data-ic="out"></i><span data-t="logoutP"></span></button></div>
@@ -424,7 +457,7 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
 </main>
 <section id="admin" hidden>
  <nav class="anav" data-ta="admT">
-  <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><b data-t="admT"></b><span id="admMode" class="badge ok"></span><span class="ver small">v11 · 2026-12-08</span></div>
+  <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><b data-t="admT"></b><span id="admMode" class="badge ok"></span><span class="ver small">v12 · 2026-12-08</span></div>
   <div class="tabs" id="atabs" hidden><button data-v="ov"><i data-ic="chart"></i><span data-t="navOv"></span></button><button data-v="pl"><i data-ic="users"></i><span data-t="plT"></span></button><button data-v="st"><i data-ic="gear"></i><span data-t="setT"></span></button><button data-v="ac"><i data-ic="user"></i><span data-t="myAcc"></span></button></div>
   <div class="aright"><button type="button" class="langb"><i data-ic="globe"></i><span class="ln"></span></button>
    <a href="#" class="nbtn"><i data-ic="back"></i><span data-t="toGame"></span></a><button id="admOut" hidden><i data-ic="out"></i><span data-t="logout"></span></button></div>
@@ -442,9 +475,9 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
   </div>
  </div>
 </section>
-<footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v11 · 2026-12-08</span></footer>
-<script src="config.js"></script>
-<script src="pz-engine.js"></script><script src="pz-chapters.js"></script><script src="pz-extra.js"></script><script src="pz-quran.js"></script><script src="pz-hadith.js"></script>
+<footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v12 · 2026-12-08</span></footer>
+<script src="config.js?v=12"></script>
+<script src="pz-engine.js?v=12"></script><script src="pz-chapters.js?v=12"></script><script src="pz-extra.js?v=12"></script><script src="pz-quran.js?v=12"></script><script src="pz-hadith.js?v=12"></script><script src="pz-yusuf.js?v=12"></script><script src="stories.js?v=12"></script>
 <script>
 {
 const G='#e2ac46',IV='#f1e6c9',TE='#b8542e',TL='#147a72',LA='#1d3f86',NV='#0c1633';
@@ -646,9 +679,50 @@ function turn(i,c){busy=true;SFX.play('rot');const done=()=>{c.rot=((c.rot||0)+1
 function check(){if(st.done)return;const ch=CH[st.ch];if(!ch.check(st))return;st.done=true;SFX.play('flow');markDone(st.ch,(performance.now()-st.t0)/1000,0,3);render();
  setTimeout(()=>{wonText();SFX.play('win');$('won').hidden=false;$('next').focus()},reduce?300:2000)}
 function wonText(){if(pzOn())return NurPZ.wonText();$('lesson').innerHTML=lessonHtml(cur);if(!storyLvl(cur)){const k=cur-6,w=genReveal(cur);$('wonL').textContent=w;$('wonT').textContent=curSubj()==='arabic'?(k<0?tr3(`انكشف حرف ${CH[cur].lname.ar}`,`${CH[cur].lname.en} is revealed`,`${CH[cur].lname.en} is onthuld`):tr3(`انكشف حرف ${GN.ar[k]}`,`${GN.en[k]} is revealed`,`${GN.en[k]} is onthuld`)):tr3(`انكشفت كلمة «${w}»`,`The word ${w} is revealed`,`Het woord ${w} is onthuld`);$('wonP').textContent=`${T[L].moves}: ${gs.moves} · ${T[L].time}: ${mmss(gs.secs)} · ${'★'.repeat(gs.stars)}${'☆'.repeat(3-gs.stars)}`;return}const ch=CH[st.ch],w=chReveal(st.ch);$('wonL').textContent=w;$('wonT').textContent=curSubj()==='arabic'?tr3(`انكشف حرف ${ch.lname.ar}`,`${ch.lname.en} is revealed`,`${ch.lname.en} is onthuld`):tr3(`انكشفت كلمة «${w}»`,`The word ${w} is revealed`,`Het woord ${w} is onthuld`);$('wonP').textContent=T[L][st.ch%3<2?'more':'all']}
-function finText(){if(window.NurPZ?.count(curSubj())){const n=NLV(),lv=NurPZ.level(curSubj(),n-1)?.lv;$('finW').textContent=T[L].doneWord;$('finV').textContent=lv?.learn?.key||'';$('finT').textContent=T[L].subDone.replace('{n}',n).replace('{s}',T[L]['s_'+curSubj()]);$('again').textContent=T[L].again;return}if(cur>=19){$('finW').textContent=T[L].doneWord;$('finV').textContent=GL;$('finT').textContent=T[L].allDone;$('again').textContent=T[L].again;return}const p=Math.floor(st.ch/3);$('finW').textContent=p?'قلم':'نور';$('finV').textContent=p?'نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ':'ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ';$('finT').textContent=T[L]['v'+p];$('again').textContent=T[L][p?'cont3':'cont2']}
+function finText(){if(MODE==='story'){const x=stInfo(PSID);$('finW').textContent=tr3('تمّت القصة','The story is complete','Het verhaal is af');$('finV').textContent='لَقَدۡ كَانَ فِي قَصَصِهِمۡ عِبۡرَةٞ لِّأُوْلِي ٱلۡأَلۡبَٰبِ';$('finT').textContent=tr3(`أكملتَ «${tx3(x?.title)}». «لقد كان في قصصهم عبرة لأولي الألباب» (يوسف 12:111). اختر قصة أخرى من قائمة القصص.`,`You have finished “${tx3(x?.title)}”. “In their stories there is truly a lesson for people of understanding” (Qur’an 12:111). Choose another story from the list.`,`Je hebt “${tx3(x?.title)}” uitgespeeld. “In hun verhalen is werkelijk een les voor mensen met verstand” (Koran 12:111). Kies een ander verhaal uit de lijst.`);$('again').textContent=tr3('إلى القصص','To the stories','Naar de verhalen');return}if(window.NurPZ?.count(curSubj())){const n=NLV(),lv=NurPZ.level(curSubj(),n-1)?.lv;$('finW').textContent=T[L].doneWord;$('finV').textContent=lv?.learn?.key||'';$('finT').textContent=T[L].subDone.replace('{n}',n).replace('{s}',T[L]['s_'+curSubj()]);$('again').textContent=T[L].again;return}if(cur>=19){$('finW').textContent=T[L].doneWord;$('finV').textContent=GL;$('finT').textContent=T[L].allDone;$('again').textContent=T[L].again;return}const p=Math.floor(st.ch/3);$('finW').textContent=p?'قلم':'نور';$('finV').textContent=p?'نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ':'ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ';$('finT').textContent=T[L]['v'+p];$('again').textContent=T[L][p?'cont3':'cont2']}
 /* level dots: lvSel is the level shown in the card; tap a dot to choose it, tap it again (or Begin) to play */
 let lvSel=-1,lvSub=null;
+/* ---------- Story mode ----------
+   MODE is what is being played (quick levels or a story), VIEW is the tab shown on the levels screen.
+   Story progress is kept in this browser for now (per player), separate from the 20 quick levels. */
+let MODE='quick',VIEW='quick',SID=null,PSID=null,stSel=0,qCur=0;
+try{const v=localStorage.getItem('nur-view');if(v==='story')VIEW='story'}catch(e){}
+const pzSubj=()=>MODE==='story'&&PSID?'story-'+PSID:curSubj();
+const qc=()=>MODE==='quick'?cur:qCur;
+const spKey=()=>'nur-story-'+(player?.id||'anon');
+const spAll=()=>{try{return JSON.parse(localStorage.getItem(spKey()))||{}}catch(e){return {}}};
+const spDone=(sid,i)=>!!((spAll()[sid]||{})[i]);
+const spSet=(sid,i,st)=>{const a=spAll();(a[sid]=a[sid]||{})[i]=Math.max(st||1,(a[sid]||{})[i]||0);try{localStorage.setItem(spKey(),JSON.stringify(a))}catch(e){}};
+const spN=sid=>window.NurPZ?.count('story-'+sid)||0;
+const spCount=sid=>Object.keys(spAll()[sid]||{}).length;
+const spGate=(sid,i)=>i>0&&!spDone(sid,i-1);
+const spNext=sid=>{const n=spN(sid);for(let i=0;i<n;i++)if(!spDone(sid,i))return i;return 0};
+const stInfo=id=>(window.NUR_STORIES?.items||[]).find(x=>x.id===id);
+const tx3=o=>o?(o[L]??o.en??''):'';
+function drawMode(){const t=T[L];document.querySelectorAll('#modeSeg button').forEach(b=>{const on=b.dataset.v===VIEW;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
+  b.innerHTML=b.dataset.v==='quick'?`${ic('grid')}<span>${esc(tr3('اختبار سريع','Quick quiz','Snelle quiz'))}</span>`:`${ic('book')}<span>${esc(tr3('قصة','Story','Verhaal'))}</span>`});
+ $('modeP').textContent=VIEW==='quick'?tr3('عشرون لغزًا قصيرًا، لكل منها آية أو حديث أو درس، دقائق قليلة لكل لغز.','Twenty short puzzles, each one a verse, a hadith or a lesson, a few minutes each.','Twintig korte puzzels, elk een vers, een hadith of een les, een paar minuten per puzzel.')
+  :tr3('قصص طويلة من ألغاز متّصلة، يُروى قبل كل فصل جزء من القصة. القصة الواحدة تأخذ نحو ساعة.','Long stories told through chained puzzles, with a part of the story before each chapter. One story takes about an hour.','Lange verhalen in aaneengeschakelde puzzels, met een stuk van het verhaal vóór elk hoofdstuk. Eén verhaal duurt ongeveer een uur.');
+ $('qPane').hidden=VIEW!=='quick';$('sPane').hidden=VIEW!=='story';$('intro').querySelector('.howto').hidden=VIEW!=='quick';if(VIEW==='story')drawStories()}
+function drawStories(){const t=T[L],box=$('sPane'),C=window.NUR_STORIES;if(!C){box.innerHTML='';return}
+ if(!SID||!stInfo(SID)||stInfo(SID).status!=='play'){SID=null;
+  box.innerHTML=C.cats.map(c=>`<h3>${ic(c.ic)}<span>${esc(tx3(c.name))}</span></h3><div class="stl">${C.items.filter(x=>x.cat===c.id).map(x=>{const pl=x.status==='play'&&spN(x.id)>0,n=pl?spN(x.id):x.chapters,d=pl?spCount(x.id):0;
+   return `<button type="button" class="stc ${pl?'play':'soon'}" data-id="${x.id}"${pl?'':' aria-disabled="true"'}><b>${esc(tx3(x.title))}</b><span class="ln">${esc(tx3(x.line))}</span><span class="mt"><span class="bd">${esc(pl?(d?tr3(`${d} من ${n}`,`${d} of ${n}`,`${d} van ${n}`):tr3('العب','Play','Spelen')):tr3('قريبًا','Coming soon','Binnenkort'))}</span><span>${esc(tr3(`${n} فصول · نحو ${x.mins} دقيقة`,`${n} chapters · about ${x.mins} min`,`${n} hoofdstukken · ongeveer ${x.mins} min`))}</span></span></button>`}).join('')}</div>`).join('');return}
+ const x=stInfo(SID),n=spN(SID);if(stSel<0||stSel>=n)stSel=spNext(SID);
+ const ch=i=>NurPZ.level('story-'+SID,i)?.lv,nm=i=>tx3(ch(i)?.title),lk=i=>spGate(SID,i),dn=i=>spDone(SID,i),now=i=>MODE==='story'&&PSID===SID&&cur===i;
+ const i=stSel,st=lk(i)?'lock':dn(i)?'done':'open',dd=NurPZ.diff('story-'+SID,i);
+ box.innerHTML=`<button type="button" class="stback" id="stBack">${esc(tr3('‹ كل القصص','‹ All stories','‹ Alle verhalen'))}</button>
+  <div class="sthead"><b>${esc(tx3(x.title))}</b><span>${esc(tx3(x.line))} · ${esc(tr3(`أكملتَ ${spCount(SID)} من ${n}`,`${spCount(SID)} of ${n} done`,`${spCount(SID)} van ${n} klaar`))}</span></div>
+  <div class="stgrid" id="stGrid" role="group" aria-label="${esc(tr3('الفصول','Chapters','Hoofdstukken'))}">${[...Array(n)].map((_,k)=>{const s2=lk(k)?'lock':dn(k)?'done':'open';return `<button type="button" class="lvd ${s2}${k===i?' sel':''}${now(k)?' now':''}" data-c="${k}" data-d="${NurPZ.diff('story-'+SID,k)}" aria-label="${esc(tr3('الفصل','Chapter','Hoofdstuk')+' '+(k+1)+' · '+nm(k))}" title="${esc(nm(k))}"${k===i?' aria-pressed="true"':''}><i>${k+1}</i></button>`}).join('')}</div>
+  <div class="stcard"><span class="k">${esc(tr3(`الفصل ${i+1} من ${n}`,`Chapter ${i+1} of ${n}`,`Hoofdstuk ${i+1} van ${n}`))}</span><span class="dpip" data-d="${dd}">${esc(t.diff[dd])}</span><b>${esc(nm(i))}</b><span class="s">${st==='lock'?'🔒 '+esc(tr3('أكمل الفصل الذي قبله أولًا','Finish the chapter before it first','Maak eerst het hoofdstuk ervoor af')):st==='done'?esc(lvTx('done')):now(i)?esc(lvTx('now')):'&nbsp;'}</span></div>
+  <button class="pri" id="stBegin"${st==='lock'?' disabled':''}>${esc(st==='done'?lvTx('again'):now(i)?t.begin:`${lvTx('play')} · ${tr3('الفصل','Chapter','Hoofdstuk')} ${i+1}`)}</button>`}
+$('modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;VIEW=b.dataset.v;try{localStorage.setItem('nur-view',VIEW)}catch(x){}SFX.play('tap');drawMode()};
+$('sPane').onclick=e=>{const c=e.target.closest('.stc');if(c){if(c.classList.contains('soon')){SFX.play('nope');showMsg(tr3('هذه القصة قيد الكتابة.','This story is still being written.','Dit verhaal wordt nog geschreven.'));return}SID=c.dataset.id;stSel=-1;SFX.play('reveal');drawStories();return}
+ if(e.target.closest('#stBack')){SID=null;drawStories();return}
+ const d=e.target.closest('#stGrid .lvd');if(d){const k=+d.dataset.c;if(k===stSel)return stPlay(k);stSel=k;SFX.play('tap');drawStories();return}
+ if(e.target.closest('#stBegin'))stPlay(stSel)};
+function stPlay(i){if(spGate(SID,i)){SFX.play('nope');return}if(MODE==='quick')qCur=cur;MODE='story';PSID=SID;startLevel(i)}
+
 /* finished levels per subject, kept in this browser so every row of the grid can show its own progress */
 const qKey=()=>'nur-qdone-'+(player?.id||'anon');
 const qGet=()=>{try{return JSON.parse(localStorage.getItem(qKey()))||{}}catch(e){return {}}};
@@ -661,9 +735,9 @@ const qSubs=()=>{const a=allSubs(),p=qPick(),f=p?a.filter(k=>p.includes(k)):a;re
 const nIn=sub=>window.NurPZ?.count(sub)||0;
 /* every level gets one number across all subjects (1 to 20), row by row */
 const gNum=(sub,i)=>{let n=0;for(const k of allSubs()){if(k===sub)return n+i+1;n+=nIn(k)}return i+1};const gTot=()=>allSubs().reduce((a,k)=>a+nIn(k),0);
-const lvName=(sub,i)=>sub===curSubj()?(storyLvl(i)?CH[i].name[L]:genLabel(i)):(NurPZ.name(sub,i)||'');
+const lvName=(sub,i)=>window.NurPZ?.level(sub,i)?NurPZ.name(sub,i):sub===curSubj()?(storyLvl(i)?CH[i].name[L]:genLabel(i)):'';
 const lvState=(i,sub=curSubj())=>gateReason(i)?'lock':qDone(sub,i)?'done':'open';
-function levels(){const t=T[L],cs=curSubj();if(!lvSub||!qSubs().includes(lvSub))lvSub=cs;const n=nIn(lvSub)||NLV();
+function levels(){drawMode();const t=T[L],cs=curSubj(),cur=qc();if(!lvSub||!qSubs().includes(lvSub))lvSub=cs;const n=nIn(lvSub)||NLV();
  if(lvSel<0||lvSel>=n){lvSub=cs;lvSel=(gateReason(cur)||found[cur])?Math.max(0,allowedMax()):cur}
  const g=$('lv');g.setAttribute('aria-label',tr3('المستويات','Levels','Niveaus'));
  const ps=qSubs();$('lvSubs').innerHTML=allSubs().map(k=>{const on=ps.includes(k);return `<button type="button" class="sub chk${on?' on':''}" data-sub="${k}" aria-pressed="${on}">${ic(on?'check':SUBIC[k])}<span>${esc(t['s_'+k])}</span></button>`}).join('');
@@ -674,7 +748,7 @@ function levels(){const t=T[L],cs=curSubj();if(!lvSub||!qSubs().includes(lvSub))
 const lvTx=k=>({done:tr3('مكتمل ✓','Completed ✓','Voltooid ✓'),now:tr3('تلعبه الآن','Playing now','Nu bezig'),prev:tr3('المستوى السابق','Previous level','Vorig niveau'),next:tr3('المستوى التالي','Next level','Volgend niveau'),play:tr3('العب','Play','Spelen'),again:tr3('العب مرة أخرى','Play again','Opnieuw spelen')})[k];
 /* the order the arrows walk through: every level of every subject shown, row by row */
 const lvSeq=()=>qSubs().flatMap(sub=>[...Array(nIn(sub))].map((_,i)=>[sub,i]));
-function lvCard(dir){const i=lvSel,sub=lvSub||curSubj(),n=nIn(sub)||NLV(),t=T[L],s=lvState(i,sub),gr=gateReason(i),nm=lvName(sub,i),el=$('lvinfo'),now=sub===curSubj()&&i===cur;
+function lvCard(dir){const cur=qc(),i=lvSel,sub=lvSub||curSubj(),n=nIn(sub)||NLV(),t=T[L],s=lvState(i,sub),gr=gateReason(i),nm=lvName(sub,i),el=$('lvinfo'),now=sub===curSubj()&&i===cur;
  const gn=gNum(sub,i),gt=gTot();el.innerHTML=`<span class="k">${esc(tr3(`المستوى ${gn} من ${gt}`,`Level ${gn} of ${gt}`,`Niveau ${gn} van ${gt}`))} · ${esc(t['s_'+sub])} ${i+1}/${n}</span><span class="dpip" data-d="${LVD(i,sub)}">${esc(t.diff[LVD(i,sub)])}</span><b>${esc(nm)}</b><span class="s ${s}">${s==='lock'?'🔒 '+esc(t.locked+' · '+t[gr]):s==='done'?esc(lvTx('done')):now?esc(lvTx('now')):'&nbsp;'}</span>`;
  if(dir){el.style.setProperty('--dir',dir);el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide')}
  const q=lvSeq(),k=q.findIndex(([a,b])=>a===sub&&b===i),[a,b2]=document.querySelectorAll('#lvnav .lvarr');a.disabled=k<=0;b2.disabled=k>=q.length-1;a.setAttribute('aria-label',lvTx('prev'));b2.setAttribute('aria-label',lvTx('next'));
@@ -689,10 +763,10 @@ const lvStep=d=>{const q=lvSeq(),k=q.findIndex(([a,b])=>a===lvSub&&b===lvSel),n=
 async function useSubj(sub){if(sub===curSubj())return;SFX.play('reveal');if(player){player.subject=sub;refreshSide()}else freeSubj=sub;
 
  if(player)try{player=await B.setProfile({subject:sub})||player;refreshSide()}catch(x){showErr(x)}}
-function lvPlay(i,sub=lvSub||curSubj()){if(gateReason(i)){SFX.play('nope');return}
+function lvPlay(i,sub=lvSub||curSubj()){if(MODE!=='quick'){MODE='quick';cur=qCur}if(gateReason(i)){SFX.play('nope');return}
  if(sub!==curSubj()){useSubj(sub).then(()=>{lvSub=sub;startLevel(i)});return}
  const done=pzOn()?NurPZ.done():gs?gs.done:st?.done;if(i!==cur||(pzLvl(i)&&!pzOn())||done)startLevel(i);else $('intro').hidden=true}
-function setChap(){const nm=storyLvl(cur)?CH[cur].name[L]:genLabel(cur),n=gTot(),g=gNum(curSubj(),cur);$('chap').textContent=tr3(`المستوى ${g} من ${n} · ${nm} · ${T.ar.diff[LVD(cur)]}`,`Level ${g} of ${n} · ${nm} · ${T.en.diff[LVD(cur)]}`,`Niveau ${g} van ${n} · ${nm} · ${T.nl.diff[LVD(cur)]}`)}
+function setChap(){if(MODE==='story'){const x=stInfo(PSID),n=NLV();$('chap').textContent=`${tx3(x?.title)} · ${tr3(`الفصل ${cur+1} من ${n}`,`Chapter ${cur+1} of ${n}`,`Hoofdstuk ${cur+1} van ${n}`)} · ${NurPZ.name(pzSubj(),cur)}`;return}const nm=storyLvl(cur)?CH[cur].name[L]:genLabel(cur),n=gTot(),g=gNum(curSubj(),cur);$('chap').textContent=tr3(`المستوى ${g} من ${n} · ${nm} · ${T.ar.diff[LVD(cur)]}`,`Level ${g} of ${n} · ${nm} · ${T.en.diff[LVD(cur)]}`,`Niveau ${g} van ${n} · ${nm} · ${T.nl.diff[LVD(cur)]}`)}
 
 /* ---------- pointer: tap to zoom, drag to move, drag inside a frame to lift ---------- */
 let drag=null;
@@ -733,6 +807,13 @@ function gdDraw(){const cur=gdGet()||window.NUR_SETTINGS?.difficulty||'normal';w
   hard:tr3('لا لمعان ولا علامات على الحواف، والتلميح بعد 90 ثانية.','No glints, no edge marks, and the hint opens after 90 seconds.','Geen glinstering, geen randtekens, en de hint opent na 90 seconden.')}[cur]}
 $('gdiff').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('nur-diff',b.dataset.d)}catch(x){}SFX.play('ui');gdDraw();window.NurPZ?.render()};
 addEventListener('nur-settings',()=>{gdDraw()});
+/* the narration before each story chapter */
+function showBeat(i){const lv=NurPZ.level(pzSubj(),i)?.lv,x=stInfo(PSID);for(const id of ['won','fin','intro','gate'])$(id).hidden=true;
+ $('beatK').textContent=`${tx3(x?.title)} · ${tr3(`الفصل ${i+1} من ${NLV()}`,`Chapter ${i+1} of ${NLV()}`,`Hoofdstuk ${i+1} van ${NLV()}`)}`;
+ $('beatT').textContent=tx3(lv?.title);$('beatP').textContent=tx3(lv?.beat);$('beatGo').textContent=tr3('ابدأ الفصل','Begin the chapter','Begin het hoofdstuk');$('beatBack').textContent=tr3('كل الفصول','All chapters','Alle hoofdstukken');
+ $('beat').dataset.i=i;$('beat').hidden=false;SFX.play('reveal');$('beatGo').focus()}
+$('beatGo').onclick=()=>{$('beat').hidden=true;startLevel(+$('beat').dataset.i,true)};
+$('beatBack').onclick=()=>{$('beat').hidden=true;VIEW='story';SID=PSID;stSel=+$('beat').dataset.i;levels();$('intro').hidden=false};
 $('begin').onclick=()=>lvPlay(lvSel<0?Math.max(0,allowedMax()):lvSel);
 $('lv').onclick=e=>{const b=e.target.closest('.lvd');if(!b)return;const i=+b.dataset.c,sub=b.dataset.s;if(i===lvSel&&sub===lvSub)lvPlay(i,sub);else lvPick(i,false,sub)};
 $('lv').onkeydown=e=>{const rtl=document.documentElement.dir==='rtl',k=e.key,q=lvSeq(),at=q.findIndex(([a,b])=>a===lvSub&&b===lvSel);let d=null;
@@ -747,13 +828,13 @@ document.querySelectorAll('#lvnav .lvarr').forEach(b=>b.onclick=()=>lvStep(+b.da
  nav.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
   if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.3)return;const fwd=document.documentElement.dir==='rtl'?dx>0:dx<0;lvStep(fwd?1:-1)});
  nav.addEventListener('pointercancel',()=>sx=null)}
-$('gateB').onclick=()=>{$('gate').hidden=true;lvSel=-1;levels();$('intro').hidden=false};
-$('chapters').onclick=()=>{lvSel=-1;levels();$('intro').hidden=false};
-$('next').onclick=()=>{$('won').hidden=true;if((storyLvl(cur)&&cur%3===2)||cur>=NLV()-1){finText();$('fin').hidden=false}else startLevel(cur+1)};
-$('again').onclick=()=>{$('fin').hidden=true;startLevel(cur>=NLV()-1?0:cur<3?3:6)};
+$('gateB').onclick=()=>{$('gate').hidden=true;lvSel=-1;VIEW=MODE;levels();$('intro').hidden=false};
+$('chapters').onclick=()=>{lvSel=-1;VIEW=MODE;if(MODE==='story'){SID=PSID;stSel=-1}levels();$('intro').hidden=false};
+$('next').onclick=()=>{$('won').hidden=true;if(MODE==='story'){if(cur>=NLV()-1){finText();$('fin').hidden=false}else startLevel(cur+1);return}if((storyLvl(cur)&&cur%3===2)||cur>=NLV()-1){finText();$('fin').hidden=false}else startLevel(cur+1)};
+$('again').onclick=()=>{$('fin').hidden=true;if(MODE==='story'){VIEW='story';SID=PSID;stSel=-1;levels();$('intro').hidden=false;return}startLevel(cur>=NLV()-1?0:cur<3?3:6)};
 const hintText=()=>{const on=(pzOn()?NurPZ.el():gs?gb:board).classList.contains('hint');$('hinttxt').textContent=on?(pzOn()?NurPZ.hint():storyLvl(cur)?CH[cur].hint[L]:T[L].genHint):''};
 $('hint').onclick=()=>{(pzOn()?NurPZ.el():gs?gb:board).classList.toggle('hint');hintText()};
-$('reset').onclick=()=>{if(pzOn()){NurPZ.start(curSubj(),cur);hintText()}else if(!busy){if(gs)gLoad(cur);else load(cur)}};
+$('reset').onclick=()=>{if(pzOn()){NurPZ.start(pzSubj(),cur);hintText()}else if(!busy){if(gs)gLoad(cur);else load(cur)}};
 $('dome').innerHTML=`<circle cx="150" cy="80" r="90" fill="url(#halo)"/><path d="M60,150V128C60,80 120,58 150,40C180,58 240,80 240,128V150Z" fill="${G}"/><path d="M60,150V128C60,80 120,58 150,40" fill="none" stroke="#fff1c4" stroke-width="2"/><rect x="148" y="16" width="4" height="26" fill="${G}"/>${cres(150,12,8,-20,'#fff1c4')}${[90,120,150,180,210].map(x=>`<polygon points="${star8(x,118,7)}" fill="#7a4a10"/>`).join('')}`;
 /* ---------- more text ---------- */
 Object.assign(T.en,{diff:['Easy','Medium','Hard','Expert','Master'],chapters:'Levels',reset:'Restart level',cont3:'Continue to level 7',
@@ -762,7 +843,7 @@ Object.assign(T.en,{diff:['Easy','Medium','Hard','Expert','Master'],chapters:'Le
  moves:'Moves',time:'Time',revealed:'is revealed',allDone:'All twenty levels are complete.',doneWord:'Well done',
  joinT:'Join the game',joinP:'Enter the game code your teacher gave you, and choose a nickname.',code:'Game code',nick:'Nickname',joinB:'Join',demoCode:'Demo mode: the code is NUR123',
  badCode:'That game code is not right.',badNick:'Choose a nickname of 2 to 20 letters.',netErr:'Could not connect. Try again.',
- blkT:'Your account is paused',blkP:'Ask your teacher to unblock you.',gateV:'Ask your teacher to verify your account to unlock this level.',gateC:'Your teacher has not opened this level yet.',gateO:'Finish the levels before it first.',locked:'Locked',
+ blkT:'Your account is paused',blkP:'Ask your teacher to unblock you.',gateS:'Finish the chapter before this one first.',gateV:'Ask your teacher to verify your account to unlock this level.',gateC:'Your teacher has not opened this level yet.',gateO:'Finish the levels before it first.',locked:'Locked',
  lbT:'Leaderboard',lvlShort:'Level',verified:'Verified',pending:'Waiting for verification',you:'you',
  admin:'Teacher and admin panel',admT:'Admin panel',toGame:'Back to the game',logout:'Sign out',email:'Email',pw:'Password',login:'Sign in',notAdmin:'This account is not an admin.',
  setT:'Game settings',gcode:'Game code',maxL:'Levels open to players (1 to 20)',unvM:'Levels allowed before verification',save:'Save',saved:'Saved',
@@ -775,7 +856,7 @@ Object.assign(T.ar,{diff:['سهل','متوسط','صعب','خبير','أستاذ'
  moves:'الحركات',time:'الوقت',revealed:'',allDone:'أكملتَ المستويات العشرين كلّها.',doneWord:'أحسنت',
  joinT:'انضمّ إلى اللعبة',joinP:'أدخل رمز اللعبة الذي أعطاك إيّاه معلّمك، واختر اسمًا مستعارًا.',code:'رمز اللعبة',nick:'الاسم المستعار',joinB:'انضمّ',demoCode:'وضع العرض: الرمز هو NUR123',
  badCode:'رمز اللعبة غير صحيح.',badNick:'اختر اسمًا مستعارًا من 2 إلى 20 حرفًا.',netErr:'تعذّر الاتصال. حاول مرة أخرى.',
- blkT:'حسابك موقوف',blkP:'اطلب من معلّمك أن يرفع الإيقاف.',gateV:'اطلب من معلّمك توثيق حسابك لفتح هذا المستوى.',gateC:'لم يفتح معلّمك هذا المستوى بعد.',gateO:'أكمل المستويات التي قبله أولًا.',locked:'مُقفل',
+ blkT:'حسابك موقوف',blkP:'اطلب من معلّمك أن يرفع الإيقاف.',gateS:'أكمل الفصل الذي قبله أولًا.',gateV:'اطلب من معلّمك توثيق حسابك لفتح هذا المستوى.',gateC:'لم يفتح معلّمك هذا المستوى بعد.',gateO:'أكمل المستويات التي قبله أولًا.',locked:'مُقفل',
  lbT:'لوحة المتصدّرين',lvlShort:'المستوى',verified:'موثّق',pending:'بانتظار التوثيق',you:'أنت',
  admin:'لوحة المعلّم والمشرف',admT:'لوحة الإشراف',toGame:'العودة إلى اللعبة',logout:'تسجيل الخروج',email:'البريد الإلكتروني',pw:'كلمة المرور',login:'دخول',notAdmin:'هذا الحساب ليس مشرفًا.',
  setT:'إعدادات اللعبة',gcode:'رمز اللعبة',maxL:'المستويات المفتوحة للاعبين (1 إلى 20)',unvM:'المستويات المسموحة قبل التوثيق',save:'حفظ',saved:'تمّ الحفظ',
@@ -792,7 +873,7 @@ T.nl={title:'Nūr: panelen van licht',sub:'Een puzzel van panelen, licht en lett
  genName:'Letter',genHint:'Begin bij de inktpot en het papier en werk naar het midden. Tegels met een gouden rand liggen al goed. Tik op een doek om te zien wat eronder zit.',
  moves:'Zetten',time:'Tijd',revealed:'is onthuld',allDone:'Alle twintig niveaus zijn voltooid.',doneWord:'Goed gedaan',
  joinT:'Doe mee',joinP:'',code:'Spelcode',nick:'Bijnaam',joinB:'Meedoen',demoCode:'Demomodus: de code is NUR123',badCode:'Die spelcode klopt niet.',badNick:'Kies een bijnaam van 2 tot 20 tekens.',netErr:'Geen verbinding. Probeer het opnieuw.',
- blkT:'Je account is gepauzeerd',blkP:'Vraag je leraar om je te deblokkeren.',gateV:'Vraag je leraar om je account te verifiëren om dit niveau te openen.',gateC:'Je leraar heeft dit niveau nog niet geopend.',gateO:'Maak eerst de niveaus ervoor af.',locked:'Op slot',
+ blkT:'Je account is gepauzeerd',blkP:'Vraag je leraar om je te deblokkeren.',gateS:'Maak eerst het hoofdstuk hiervoor af.',gateV:'Vraag je leraar om je account te verifiëren om dit niveau te openen.',gateC:'Je leraar heeft dit niveau nog niet geopend.',gateO:'Maak eerst de niveaus ervoor af.',locked:'Op slot',
  lbT:'Ranglijst',lvlShort:'Niveau',verified:'Geverifieerd',pending:'Wacht op verificatie',you:'jij',
  admin:'Paneel voor leraren en beheerders',admT:'Beheerpaneel',toGame:'Terug naar het spel',logout:'Uitloggen',email:'E-mail',pw:'Wachtwoord',login:'Inloggen',notAdmin:'Dit account is geen beheerder.',
  setT:'Spelinstellingen',gcode:'Spelcode',maxL:'Niveaus open voor spelers (1 tot 20)',unvM:'Niveaus toegestaan vóór verificatie',save:'Opslaan',saved:'Opgeslagen',
@@ -915,7 +996,7 @@ function lessonHtml(i){const s=SUBJ.includes(player?.subject)?player.subject:'is
  return `<div class="lh">${ic(SUBIC[s])}<span>${esc(t['s_'+s])}</span></div>${a?`<p class="la" lang="ar" dir="rtl">${esc(a)}</p>`:''}${tx?`<p class="lt2">${esc(tx)}</p>`:''}${ref?`<p class="small">${esc(ref)}</p>`:''}`}
 const TIER=i=>i<4?0:i<8?1:i<13?2:i<17?3:4;
 /* how many levels the current subject has: every subject now plays authored panel puzzles only */
-const NLV=()=>window.NurPZ?.count(curSubj())||20,LVD=(i,sub=curSubj())=>window.NurPZ?.level(sub,i)?NurPZ.diff(sub,i):NLV()<20?Math.min(2,Math.floor(i*3/NLV())):TIER(i);
+const NLV=()=>window.NurPZ?.count(pzSubj())||20,LVD=(i,sub=curSubj())=>window.NurPZ?.level(sub,i)?NurPZ.diff(sub,i):NLV()<20?Math.min(2,Math.floor(i*3/NLV())):TIER(i);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mmss=s=>{s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 
@@ -986,19 +1067,20 @@ const ls={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??
 /* ---------- player state and level gating ---------- */
 let player=null,rules={max_level:20,unverified_max:20},cur=0,gs=null;
 let isAdm=false;const allowedMax=()=>Math.min(best,rules.max_level-1,player&&!player.verified&&!isAdm?rules.unverified_max-1:19,NLV()-1);
-const gateReason=i=>(rules.in_order!==false&&i>best)?'gateO':i>rules.max_level-1?'gateC':(player&&!player.verified&&!isAdm&&i>rules.unverified_max-1)?'gateV':null;
+const gateReason=i=>MODE==='story'?(spGate(PSID,i)?'gateS':null):(rules.in_order!==false&&i>best)?'gateO':i>rules.max_level-1?'gateC':(player&&!player.verified&&!isAdm&&i>rules.unverified_max-1)?'gateV':null;
 function showGate(i){SFX.play('nope');pollMe();$('gateT').textContent=`${T[L].lvlShort} ${i+1} · ${T[L].locked}`;const gr=gateReason(i);$('gateP').textContent=T[L][gr]+(gr==='gateV'?' '+T[L].gateV2:'');$('gate').hidden=false}
-function startLevel(i){i=Math.max(0,Math.min(NLV()-1,i));if(gateReason(i)){showGate(i);return}lvSel=-1;
+function startLevel(i,go){i=Math.max(0,Math.min(NLV()-1,i));if(gateReason(i)){showGate(i);return}lvSel=-1;
+ if(MODE==='story'&&!go){showBeat(i);return}$('beat').hidden=true;
  cur=i;for(const id of ['won','fin','intro','gate'])$(id).hidden=true;
- window.NurPZ?.stop();if(pzLvl(i)){board.hidden=true;$('gboard').hidden=true;gs=null;NurPZ.start(curSubj(),i);setChap();$('hinttxt').textContent=''}else if(storyLvl(i)){$('gboard').hidden=true;board.hidden=false;gs=null;load(i)}else{board.hidden=true;$('gboard').hidden=false;gLoad(i)}}
-async function markDone(i,secs,moves,stars){found[i]=1;qSet(curSubj(),i);if(i+1>best)best=i+1;
+ window.NurPZ?.stop();if(pzLvl(i)){board.hidden=true;$('gboard').hidden=true;gs=null;NurPZ.start(pzSubj(),i);setChap();$('hinttxt').textContent=''}else if(storyLvl(i)){$('gboard').hidden=true;board.hidden=false;gs=null;load(i)}else{board.hidden=true;$('gboard').hidden=false;gLoad(i)}}
+async function markDone(i,secs,moves,stars){if(MODE==='story'){spSet(PSID,i,stars);if(VIEW==='story')drawStories();return}found[i]=1;qSet(curSubj(),i);if(i+1>best)best=i+1;
  if(player){try{player=await B.record(i+1,secs,moves,stars);best=player.best||0}catch(e){showErr(e)}refreshSide()}levels()}
 function drawHU(){const t=T[L],h=$('hu');if(!h)return;if(player){h.innerHTML=`<button type="button" id="huAcc" class="huacc" aria-haspopup="dialog" title="${esc(t.myAcc)}" aria-label="${esc(t.myAcc+': '+(player.nickname||''))}"><span class="huav">${avatarSvg(player.avatar,30)}</span><b class="hun">${esc(player.nickname||'')}</b>${ic('down')}</button>`;$('huAcc').onclick=()=>window.NURX?window.NURX.accountMenu():$('outP').click()}
  else{h.innerHTML=`<button type="button" data-hm="login">${ic('out')}<span>${esc(t.mLogin)}</span></button><button type="button" class="pri" data-hm="register">${ic('user')}<span>${esc(t.mReg)}</span></button>`;h.querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>{setMode(b.dataset.hm);$('join').hidden=false})}}
-async function refreshSide(){drawHU();$('board').dataset.s=curSubj();$('gboard').dataset.s=curSubj();if(!player){$('side').hidden=true;return}$('side').hidden=false;
+async function refreshSide(){drawHU();drawSideT();$('board').dataset.s=curSubj();$('gboard').dataset.s=curSubj();if(!player){$('side').hidden=true;return}$('side').hidden=false;
  $('avme').innerHTML=avatarSvg(player.avatar,56);$('avme').setAttribute('aria-label',T[L].changeAv);$('avme').title=T[L].changeAv;
  $('meNick').textContent=player.nickname;$('meBadge').textContent=player.verified?T[L].verified:T[L].pending;$('meBadge').className='badge '+(player.verified?'ok':'wait');
- $('meLvl').textContent=`${T[L].lvlShort} ${Math.min(player.best||0,NLV())}/${NLV()} · ★ ${player.stars}`;drawSubs($('subs2'),player.subject||'islamic');
+ $('meLvl').textContent=`${T[L].lvlShort} ${Math.min(player.best||0,gTot())}/${gTot()} · ★ ${player.stars}`;drawSubs($('subs2'),player.subject||'islamic');
  try{const rows=await B.leaderboard();$('lb').innerHTML=rows.map(r=>`<li class="${r.id===player.id?'me':''}">${avatarSvg(r.avatar,26)}<span class="lbn">${esc(r.nickname)}${r.id===player.id?` (${T[L].you})`:''}</span><span class="small">${T[L].lvlShort} ${esc(r.best)} · ★ ${esc(r.stars)}</span></li>`).join('')}catch(e){}}
 
 /* ---------- generated ink-channel levels 7 to 20 ---------- */
@@ -1031,7 +1113,7 @@ let freeSubj='islamic';const curSubj=()=>SUBJ.includes(player?.subject)?player.s
 const CW={quran:['نور','ودود','رحمة','قرآن','لطيف','مغفرة'],hadith:['نية','وضوء','رفق','قلب','لين','معروف'],islamic:['نبي','وضوء','رمضان','قبلة','ليلة القدر','مسجد']};
 const WORDS=s=>s==='arabic'?[...CH.map(c=>c.letter),...GL]:[...CW[s],...GW[s]];
 const storyLvl=i=>i<6&&curSubj()==='quran'&&!pzLvl(i);
-const pzLvl=i=>!!window.NurPZ?.level(curSubj(),i),pzOn=()=>!!window.NurPZ?.active;
+const pzLvl=i=>!!window.NurPZ?.level(pzSubj(),i),pzOn=()=>!!window.NurPZ?.active;
 const genReveal=i=>WORDS(curSubj())[i],chReveal=genReveal;
 const genLabel=i=>pzLvl(i)?NurPZ.name(curSubj(),i):(curSubj()==='arabic'?T[L].genName:T[L].wordName)+' '+(found[i]?genReveal(i):'?');
 const TH={arabic:{pat:'z2',tint:'#0c1633',src:'well',snk:'paper'},quran:{pat:'zq',tint:'#04231a',src:'lamp',snk:'rahl'},hadith:{pat:'zh',tint:'#2a120a',src:'well',snk:'scroll'},islamic:{pat:'zi',tint:'#081733',src:'moon',snk:'dome'}};
@@ -1090,7 +1172,7 @@ function showMsg(m){const el=$('toast');el.textContent=m;el.classList.add('good'
 async function initPlayer(){try{player=await B.init();if(player){rules=await B.rules();afterPlayer()}else{setMode('guest');$('join').hidden=false}}catch(e){player=null;setMode('guest');$('join').hidden=false}}
 $('avme').onclick=()=>{openModal(T[L].changeAv,null,null,null,box=>{drawAvs(box,player.avatar);box.onclick=async e=>{const b=e.target.closest('.avb');if(!b)return;closeModal();try{player=await B.setProfile({avatar:b.dataset.av})||player}catch(x){}refreshSide()}})};
 
-$('subs2').onclick=async e=>{const b=e.target.closest('.sub');if(!b)return;SFX.play('reveal');player.subject=b.dataset.sub;lvSub=null;lvSel=-1;refreshSide();levels();if(!gateReason(cur))startLevel(cur);try{player=await B.setProfile({subject:b.dataset.sub})||player}catch(x){showErr(x)}};
+$('subs2').onclick=async e=>{const b=e.target.closest('.sub');if(!b)return;if(MODE!=='quick'){MODE='quick';cur=qCur}SFX.play('reveal');player.subject=b.dataset.sub;lvSub=null;lvSel=-1;refreshSide();levels();if(!gateReason(cur))startLevel(cur);try{player=await B.setProfile({subject:b.dataset.sub})||player}catch(x){showErr(x)}};
 $('outP').onclick=async()=>{try{await B.logout()}catch(e){}player=null;$('side').hidden=true;best=0;found=[];levels();drawHU();setMode('guest');$('join').hidden=false};
 setInterval(()=>{if(player&&!document.hidden&&location.hash!=='#admin')B.init().then(p=>{if(p){player=p;if(p.blocked)$('blocked').hidden=false;else{$('blocked').hidden=true;B.rules().then(r=>{rules=r;levels()})}refreshSide()}}).catch(()=>{})},20000);
 
@@ -1195,7 +1277,15 @@ $('spAudio').onclick=()=>{try{spAudio.currentTime=0;spAudio.play().catch(()=>{})
 const closeSplash=()=>{$('splash').hidden=true;try{spAudio.pause()}catch(e){}try{sessionStorage.setItem('nur-splash','1')}catch(e){}};
 $('spGo').onclick=closeSplash;$('spSkip').onclick=closeSplash;
 try{if(sessionStorage.getItem('nur-splash')||location.hash==='#admin')$('splash').hidden=true}catch(e){}
-console.log('Nūr v11 · 2026-12-08');
+console.log('Nūr v12 · 2026-12-08');
+/* a phone can keep an old copy of this page for a while; if the site has a newer version, reload once to get it */
+(async()=>{try{const r=await fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/Nūr v(\d+) · /);
+ if(m&&+m[1]>12&&sessionStorage.getItem('nur-upd')!==m[1]){sessionStorage.setItem('nur-upd',m[1]);location.reload()}}catch(e){}})();
+/* show or hide the player panel (player card, subjects, leaderboard) */
+const sideOn=()=>{try{return localStorage.getItem('nur-side')!=='off'}catch(e){return true}};
+function drawSideT(){const on=sideOn(),b=$('sideT');document.querySelector('main').classList.toggle('noside',!on);if(!b)return;b.innerHTML=ic('users')+`<span>${esc(on?tr3('إخفاء اللوحة','Hide panel','Paneel verbergen'):tr3('إظهار اللوحة','Show panel','Paneel tonen'))}</span>`;b.setAttribute('aria-expanded',on);b.hidden=!player}
+$('sideT').onclick=()=>{try{localStorage.setItem('nur-side',sideOn()?'off':'on')}catch(e){}SFX.play('ui');drawSideT();if(window.NurPZ?.active)NurPZ.render()};
+drawSideT();
 $('thm').onclick=()=>{setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');SFX.play('ui')};
 $('snd').onclick=()=>{SFX.set(!SFX.on);sndIcon();SFX.play('ui')};
 const setHH=()=>{const h=document.querySelector('body>header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};addEventListener('resize',setHH);new ResizeObserver(setHH).observe(document.querySelector('body>header'));
@@ -1214,6 +1304,6 @@ window.NUR_PZHOST={SFX,markDone,get L(){return L}};
 load(0);route();initPlayer();
 }
 </script>
-<script src="nur-fbimg.js"></script>
-<script src="nur-extras.js"></script>
+<script src="nur-fbimg.js?v=12"></script>
+<script src="nur-extras.js?v=12"></script>
 </body></html>
