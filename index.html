@@ -270,17 +270,17 @@ button:focus-visible,.nbtn:focus-visible,input:focus-visible,select:focus-visibl
 @keyframes lvin{from{opacity:0;transform:translateX(calc(var(--dir,1)*14px))}to{opacity:1;transform:none}}
 /* the levels as a grid of dots: one row per subject, one dot per level */
 .lvgrid{display:grid;gap:var(--sp-1);background:#ffffff06;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3)}
-.lvrow{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--cols,5),44px);align-items:center;gap:0 2px;border-radius:var(--r-sm)}
+.lvrow{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--cols,5),48px);align-items:center;gap:0 2px;border-radius:var(--r-sm)}
 .lvrow.cur{background:#e2ac460f}
 .lvrl{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft);text-align:start;padding-inline-start:4px;line-height:1.25}
 .lvrow.cur .lvrl{color:var(--gold)}
 .lvrl .ic{flex:none;width:18px;height:18px}
-.lvd{width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer}
-.lvd i{display:block;width:16px;height:16px;border-radius:50%;background:var(--bg-deep);border:2px solid var(--gold);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
-.lvd.done i{background:var(--gold)}
-.lvd.lock{cursor:not-allowed}.lvd.lock i{border-color:#ffffff40}
+.lvd{width:48px;height:48px;min-height:48px;padding:0;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer}
+.lvd i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 14px/1 var(--font-ui);font-style:normal;color:var(--gold);background:var(--bg-deep);border:2px solid var(--gold);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.lvd.done i{background:var(--gold);color:var(--gold-ink)}
+.lvd.lock{cursor:not-allowed}.lvd.lock i{border-color:#ffffff30;color:#ffffff55}
 .lvd.now i{box-shadow:0 0 0 4px #e2ac4633,0 0 12px #e2ac4688}
-.lvd.sel i{transform:scale(1.4)}
+.lvd.sel i{transform:scale(1.15);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold)}
 .lvgh{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--cols,5),44px);gap:0 2px;font-size:12px;color:var(--mut);text-align:center}
 .howto{width:min(100%,460px);text-align:start;background:#ffffff06;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3)}
 .howto summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:32px;display:flex;align-items:center}
@@ -325,7 +325,7 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
 
 /* difficulty: per level (pips under each dot, a label on the card) and for the whole game (the switch under the grid) */
 .lvd{position:relative}
-.lvd::after{content:'';position:absolute;bottom:5px;left:50%;height:3px;width:var(--dw,4px);transform:translateX(-50%);border-radius:2px;background:radial-gradient(circle,var(--dc,#aab3d0) 1.4px,transparent 1.6px) 0 0/6px 3px repeat-x;opacity:.8}
+.lvd::after{content:'';position:absolute;bottom:0;left:50%;height:3px;width:var(--dw,4px);transform:translateX(-50%);border-radius:2px;background:radial-gradient(circle,var(--dc,#aab3d0) 1.4px,transparent 1.6px) 0 0/6px 3px repeat-x;opacity:.8}
 .lvd[data-d="0"]{--dw:4px;--dc:#7fe0c9}.lvd[data-d="1"]{--dw:10px;--dc:var(--gold)}.lvd[data-d="2"]{--dw:16px;--dc:#ff9b7a}
 .dpip{font-size:12px;justify-self:center;padding:1px 10px;border-radius:999px;border:1px solid currentColor}
 .dpip[data-d="0"]{color:var(--teal-hi)}.dpip[data-d="1"]{color:var(--gold)}.dpip[data-d="2"]{color:var(--danger)}
@@ -354,7 +354,7 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
 :root[data-theme=light] .lvd,:root[data-theme=light] .lvarr{background:transparent}
 :root[data-theme=light] .lvd i{background:#fffaf0}
 :root[data-theme=light] .lvd.done i{background:var(--gold)}
-:root[data-theme=light] .lvd.lock i{border-color:#2b1e1033}
+:root[data-theme=light] .lvd.lock i{border-color:#2b1e1033;color:#2b1e1055}
 :root[data-theme=light] .lvd.now i{box-shadow:0 0 0 4px #9a6a1226,0 0 10px #9a6a1255}
 :root[data-theme=light] .lvgrid,:root[data-theme=light] .lvcard,:root[data-theme=light] .howto,:root[data-theme=light] .ov>ul{background:#ffffffa0}
 :root[data-theme=light] .lvrow.cur{background:#9a6a1212}
@@ -660,25 +660,27 @@ const qSet=(sub,i)=>{const q=qGet();(q[sub]=q[sub]||{})[i]=1;try{localStorage.se
 const qDone=(sub,i)=>!!(qGet()[sub]||{})[i];
 const qSubs=()=>{const on=window.NUR_SETTINGS?.subjects;return SUBJ.filter(k=>!Array.isArray(on)||on.includes(k)||k===curSubj())};
 const nIn=sub=>window.NurPZ?.count(sub)||0;
+/* every level gets one number across all subjects (1 to 20), row by row */
+const gNum=(sub,i)=>{let n=0;for(const k of qSubs()){if(k===sub)return n+i+1;n+=nIn(k)}return i+1};const gTot=()=>qSubs().reduce((a,k)=>a+nIn(k),0);
 const lvName=(sub,i)=>sub===curSubj()?(storyLvl(i)?CH[i].name[L]:genLabel(i)):(NurPZ.name(sub,i)||'');
 const lvState=(i,sub=curSubj())=>gateReason(i)?'lock':qDone(sub,i)?'done':'open';
 function levels(){const t=T[L],cs=curSubj();if(!lvSub||!qSubs().includes(lvSub))lvSub=cs;const n=nIn(lvSub)||NLV();
  if(lvSel<0||lvSel>=n){lvSub=cs;lvSel=(gateReason(cur)||found[cur])?Math.max(0,allowedMax()):cur}
  const cols=Math.max(...qSubs().map(nIn),1),g=$('lv');g.style.setProperty('--cols',cols);
  g.setAttribute('aria-label',tr3('المستويات','Levels','Niveaus'));
- g.innerHTML=`<div class="lvgh" aria-hidden="true"><span></span>${[...Array(cols)].map((_,i)=>`<span>${i+1}</span>`).join('')}</div>`+qSubs().map(sub=>`<div class="lvrow${sub===cs?' cur':''}" role="row" data-sub="${sub}"><span class="lvrl" role="rowheader">${ic(SUBIC[sub])}<span>${esc(t['s_'+sub])}</span></span>`+
+ g.innerHTML=qSubs().map(sub=>`<div class="lvrow${sub===cs?' cur':''}" role="row" data-sub="${sub}"><span class="lvrl" role="rowheader">${ic(SUBIC[sub])}<span>${esc(t['s_'+sub])}</span></span>`+
   [...Array(nIn(sub))].map((_,i)=>{const s=lvState(i,sub),on=sub===lvSub&&i===lvSel,now=sub===cs&&i===cur,
-   lab=`${t['s_'+sub]} · ${t.lvlShort} ${i+1} · ${lvName(sub,i)} · ${s==='lock'?t.locked:s==='done'?lvTx('done'):t.diff[LVD(i,sub)]}`;
-   return `<button type="button" role="gridcell" class="lvd ${s}${now?' now':''}${on?' sel':''}" data-s="${sub}" data-c="${i}" data-d="${LVD(i,sub)}" tabindex="${on?0:-1}" aria-label="${esc(lab)}"${s==='lock'?' aria-disabled="true"':''}${now?' aria-current="step"':''}${on?' aria-pressed="true"':''}><i></i></button>`}).join('')+'</div>').join('');
- lvCard();gdDraw();$('lvtip').textContent=tr3('اضغط على نقطة لاختيار مستوى، واضغطها مرة أخرى لتلعبه. النقطة الممتلئة مستوى أكملته.','Tap a dot to choose a level, tap it again to play. A filled dot is a level you have finished.','Tik op een stip om een niveau te kiezen en nog eens om te spelen. Een gevulde stip is een niveau dat je hebt afgerond.')}
+   lab=`${t.lvlShort} ${gNum(sub,i)} · ${t['s_'+sub]} ${i+1} · ${lvName(sub,i)} · ${s==='lock'?t.locked:s==='done'?lvTx('done'):t.diff[LVD(i,sub)]}`;
+   return `<button type="button" role="gridcell" class="lvd ${s}${now?' now':''}${on?' sel':''}" data-s="${sub}" data-c="${i}" data-d="${LVD(i,sub)}" tabindex="${on?0:-1}" aria-label="${esc(lab)}"${s==='lock'?' aria-disabled="true"':''}${now?' aria-current="step"':''}${on?' aria-pressed="true"':''}><i>${gNum(sub,i)}</i></button>`}).join('')+'</div>').join('');
+ lvCard();gdDraw();$('lvtip').textContent=tr3('المستويات العشرون كلها، كل صفّ لموضوع. اضغط على نقطة لاختيار مستوى، واضغطها مرة أخرى لتلعبه. النقطة الممتلئة مستوى أكملته، والحلقة مستوى لم تلعبه بعد.','All 20 levels, one row per subject. Tap a dot to choose a level, tap it again to play. Filled dots are finished, rings are still to play.','Alle 20 niveaus, één rij per onderwerp. Tik op een stip om een niveau te kiezen en nog eens om te spelen. Gevulde stippen zijn af, ringen moet je nog spelen.')}
 const lvTx=k=>({done:tr3('مكتمل ✓','Completed ✓','Voltooid ✓'),now:tr3('تلعبه الآن','Playing now','Nu bezig'),prev:tr3('المستوى السابق','Previous level','Vorig niveau'),next:tr3('المستوى التالي','Next level','Volgend niveau'),play:tr3('العب','Play','Spelen'),again:tr3('العب مرة أخرى','Play again','Opnieuw spelen')})[k];
 /* the order the arrows walk through: every level of every subject shown, row by row */
 const lvSeq=()=>qSubs().flatMap(sub=>[...Array(nIn(sub))].map((_,i)=>[sub,i]));
 function lvCard(dir){const i=lvSel,sub=lvSub||curSubj(),n=nIn(sub)||NLV(),t=T[L],s=lvState(i,sub),gr=gateReason(i),nm=lvName(sub,i),el=$('lvinfo'),now=sub===curSubj()&&i===cur;
- el.innerHTML=`<span class="k">${esc(t['s_'+sub])} · ${esc(tr3(`المستوى ${i+1} من ${n}`,`Level ${i+1} of ${n}`,`Niveau ${i+1} van ${n}`))}</span><span class="dpip" data-d="${LVD(i,sub)}">${esc(t.diff[LVD(i,sub)])}</span><b>${esc(nm)}</b><span class="s ${s}">${s==='lock'?'🔒 '+esc(t.locked+' · '+t[gr]):s==='done'?esc(lvTx('done')):now?esc(lvTx('now')):'&nbsp;'}</span>`;
+ const gn=gNum(sub,i),gt=gTot();el.innerHTML=`<span class="k">${esc(tr3(`المستوى ${gn} من ${gt}`,`Level ${gn} of ${gt}`,`Niveau ${gn} van ${gt}`))} · ${esc(t['s_'+sub])} ${i+1}/${n}</span><span class="dpip" data-d="${LVD(i,sub)}">${esc(t.diff[LVD(i,sub)])}</span><b>${esc(nm)}</b><span class="s ${s}">${s==='lock'?'🔒 '+esc(t.locked+' · '+t[gr]):s==='done'?esc(lvTx('done')):now?esc(lvTx('now')):'&nbsp;'}</span>`;
  if(dir){el.style.setProperty('--dir',dir);el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide')}
  const q=lvSeq(),k=q.findIndex(([a,b])=>a===sub&&b===i),[a,b2]=document.querySelectorAll('#lvnav .lvarr');a.disabled=k<=0;b2.disabled=k>=q.length-1;a.setAttribute('aria-label',lvTx('prev'));b2.setAttribute('aria-label',lvTx('next'));
- const bg=$('begin');bg.disabled=!!gr;bg.textContent=s==='done'?lvTx('again'):now&&!gr?t.begin:`${lvTx('play')} · ${t.lvlShort} ${i+1}`}
+ const bg=$('begin');bg.disabled=!!gr;bg.textContent=s==='done'?lvTx('again'):now&&!gr?t.begin:`${lvTx('play')} · ${t.lvlShort} ${gn}`}
 function lvPick(i,focus,sub=lvSub||curSubj()){const n=nIn(sub);if(!n)return;i=Math.max(0,Math.min(n-1,i));if(i===lvSel&&sub===lvSub)return;
  const q=lvSeq(),k0=q.findIndex(([a,b])=>a===lvSub&&b===lvSel),k1=q.findIndex(([a,b])=>a===sub&&b===i);
  const dir=(k1>k0?1:-1)*(document.documentElement.dir==='rtl'?-1:1);lvSel=i;lvSub=sub;
@@ -692,7 +694,7 @@ async function useSubj(sub){if(sub===curSubj())return;SFX.play('reveal');if(play
 function lvPlay(i,sub=lvSub||curSubj()){if(gateReason(i)){SFX.play('nope');return}
  if(sub!==curSubj()){useSubj(sub).then(()=>{lvSub=sub;startLevel(i)});return}
  const done=pzOn()?NurPZ.done():gs?gs.done:st?.done;if(i!==cur||(pzLvl(i)&&!pzOn())||done)startLevel(i);else $('intro').hidden=true}
-function setChap(){const nm=storyLvl(cur)?CH[cur].name[L]:genLabel(cur),n=NLV();$('chap').textContent=tr3(`المستوى ${cur+1} من ${n} · ${nm} · ${T.ar.diff[LVD(cur)]}`,`Level ${cur+1} of ${n} · ${nm} · ${T.en.diff[LVD(cur)]}`,`Niveau ${cur+1} van ${n} · ${nm} · ${T.nl.diff[LVD(cur)]}`)}
+function setChap(){const nm=storyLvl(cur)?CH[cur].name[L]:genLabel(cur),n=gTot(),g=gNum(curSubj(),cur);$('chap').textContent=tr3(`المستوى ${g} من ${n} · ${nm} · ${T.ar.diff[LVD(cur)]}`,`Level ${g} of ${n} · ${nm} · ${T.en.diff[LVD(cur)]}`,`Niveau ${g} van ${n} · ${nm} · ${T.nl.diff[LVD(cur)]}`)}
 
 /* ---------- pointer: tap to zoom, drag to move, drag inside a frame to lift ---------- */
 let drag=null;

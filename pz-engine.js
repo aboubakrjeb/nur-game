@@ -242,6 +242,7 @@ function levelOf(subj,i){for(const ch of CHS){if(ch.subject!==subj)continue;cons
 function count(subj){let n=0;for(const ch of CHS)if(ch.subject===subj)n=Math.max(n,(ch.start||0)+ch.levels.length);return n}
 const NurPZ={
  scenes(o){Object.assign(S,o)},
+ kinds(o){Object.assign(KC,o)},
  add(ch){CHS.push(ch)},
  list(){return CHS.map(c=>({id:c.id,subject:c.subject,start:c.start||0,title:c.title,levels:c.levels.map(l=>({id:l.id,title:l.title,reveal:l.reveal,learn:l.learn}))}))},
  level(subj,i){return levelOf(subj,i)},
