@@ -6,6 +6,7 @@ Until you fill in `config.js`, the game runs in **demo mode**. In demo mode, eve
 
 ## Files
 - `index.html`: the game, the player panel and the admin panel
+- `nur-extras.js`: the account menu (log out, switch player), tester feedback and the admin settings panel. Upload it together with `index.html`.
 - `config.js`: your Supabase keys go here
 - `schema.sql`: the database tables, the security rules and the server checks. It's safe to run again after every update.
 - `icon.svg`, `icon-180.png`, `icon-192.png`, `icon-512.png` and `manifest.webmanifest`: the game icon
@@ -35,6 +36,14 @@ Share the link with your players. Give them the game code shown in your admin pa
 - **Live view:** the player list refreshes every 10 seconds.
 
 The server checks every finished level. A player can't skip ahead, play past the cap or a missing verification, or save progress while blocked.
+
+## Log out, feedback and settings (update 5)
+- **Account menu:** players tap their avatar at the top to change their avatar, send feedback, open the admin panel (admins only), switch player or log out. Guests get a warning before logging out, because a guest's progress can't be opened again.
+- **Feedback:** players and testers can send feedback from the Feedback button, the account menu or the bar at the top. They pick a type (something is broken, too hard, too easy, idea, mistake in the text, something else), can add a 1 to 5 star rating, and write a message. The game adds what they were doing: subject, level, screen, language, device and version. After each solved level, players can also rate the puzzle with one tap.
+- **Feedback inbox:** in the admin panel, open **Feedback**. Filter by new, read or done and by type, search, add a private note, mark items read or done, copy or delete them, and export everything as CSV (opens in Excel) or JSON.
+- **Settings:** in the admin panel, open **Settings**. Choose which subjects and languages players see, the default subject and language, difficulty, hints (always, after a wait, or off), the leaderboard, sound, the welcome page, guest play and new accounts, the Feedback button, level ratings, a feedback email, a "test version" bar and an announcement. Under **Advanced**: maintenance mode, export and import settings, reset to default, delete all feedback.
+- **With accounts on (Supabase):** run `schema.sql` again once to add the feedback table and the settings. Feedback then arrives in your inbox from every tester automatically.
+- **In demo mode:** feedback stays in each tester's own browser. Put your email in `feedbackEmail` in `config.js`, so testers get a **Send by email** button after they send feedback.
 
 ## Good to know
 - Player accounts are tied to the browser and device the player joined on. If a player clears their browser data, they need to join again with a new nickname.

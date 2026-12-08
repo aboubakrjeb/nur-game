@@ -288,7 +288,7 @@ body>header h1{font-size:30px}
 </main>
 <section id="admin" hidden>
  <nav class="anav" data-ta="admT">
-  <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><b data-t="admT"></b><span id="admMode" class="badge ok"></span><span class="ver small">v8 · 2026-12-06</span></div>
+  <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><b data-t="admT"></b><span id="admMode" class="badge ok"></span><span class="ver small">v9 · 2026-12-07</span></div>
   <div class="tabs" id="atabs" hidden><button data-v="ov"><i data-ic="chart"></i><span data-t="navOv"></span></button><button data-v="pl"><i data-ic="users"></i><span data-t="plT"></span></button><button data-v="st"><i data-ic="gear"></i><span data-t="setT"></span></button><button data-v="ac"><i data-ic="user"></i><span data-t="myAcc"></span></button></div>
   <div class="aright"><button type="button" class="langb"><i data-ic="globe"></i><span class="ln"></span></button>
    <a href="#" class="nbtn"><i data-ic="back"></i><span data-t="toGame"></span></a><button id="admOut" hidden><i data-ic="out"></i><span data-t="logout"></span></button></div>
@@ -306,8 +306,9 @@ body>header h1{font-size:30px}
   </div>
  </div>
 </section>
-<footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v8 · 2026-12-06</span></footer>
+<footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v9 · 2026-12-07</span></footer>
 <script src="config.js"></script>
+<script src="pz-engine.js"></script><script src="pz-chapters.js"></script>
 <script>
 {
 const G='#e2ac46',IV='#f1e6c9',TE='#b8542e',TL='#147a72',LA='#1d3f86',NV='#0c1633';
@@ -474,12 +475,12 @@ const T={
   l1:'انقر على شيء لتقترب منه، وزرّ ⤺ يُعيدك خطوة إلى الوراء.',l2:'اسحب لوحةً لتنقلها إلى مكان آخر.',l3:'اسحب ما تراه من خلال إطارٍ لترفعه منه وحده.',l4:'اللوحات تحاور جاراتها: ما يخرج من حافة لوحةٍ قد يدخل في التي تليها.',
   begin:'ابدأ',next:'تابع',tr:'سورة النور، الآية 35',again:'العب من جديد',hint:'تلميح',reset:'أعد الفصل',
   l5:'في بعض الفصول، النقر على البلاطة يُديرها.',chapters:'الفصول',diff:['سهل','متوسط','صعب'],cont2:'تابع إلى الجزء الثاني',v0:'سورة النور، الآية 35',v1:'سورة القلم، الآية 1',empty:'مكان فارغ',back:'ارجع خطوة',board:'لوحة اللغز',more:'حرفٌ آخر ينتظرك في اللوحات التالية.',all:'وجدتَ الأحرف الثلاثة كلّها.',other:'English',otherLang:'en'}};
-let L='ar',best=0;try{best=Math.min(19,+localStorage.getItem('nur-best')||0)}catch(e){}
+let L='ar',best=0;
 try{L=localStorage.getItem('nur-lang')||'ar'}catch(e){}if(!['ar','en','nl'].includes(L))L='ar';
 function setLang(l){L=l;const t=T[l],r=document.documentElement;r.lang=l;r.dir=l==='ar'?'rtl':'ltr';document.title=t.title;
  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t[e.dataset.t];$('q').placeholder=t.search;$('fsubT').textContent=fsub?t['s_'+fsub]:t.allSubj;
  $('h1').innerHTML=l==='ar'?'نور':'Nūr<span>نور</span>';document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t[e.dataset.tp]);document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',t[e.dataset.ta]));document.querySelectorAll('.langb .ln').forEach(e=>e.textContent=LANGS[l]);document.querySelectorAll('.langb').forEach(b=>b.setAttribute('aria-label',t.langL));if(typeof SFX!=='undefined')sndIcon();if(typeof drawHU==='function')try{drawHU()}catch(e){}board.setAttribute('aria-label',t.board);
- levels();if(st){setChap();hintText();if(cur<6)render();else gRender();if(!$('won').hidden)wonText();if(!$('fin').hidden)finText();refreshSide();if(location.hash==='#admin'){route()}}else $('chap').textContent=t.sub;
+ levels();if(st){setChap();hintText();if(pzOn())NurPZ.render();else if(gs)gRender();else render();if(!$('won').hidden)wonText();if(!$('fin').hidden)finText();refreshSide();if(location.hash==='#admin'){route()}}else $('chap').textContent=t.sub;
  if(!$('join').hidden)setMode(jm);try{localStorage.setItem('nur-lang',l)}catch(e){}}
 const board=document.getElementById('board');
 const $=id=>document.getElementById(id);
@@ -508,10 +509,10 @@ function zoom(i,c,to,ox,oy,dir){SFX.play(dir>0?'zoom':'zoomOut');
 function turn(i,c){busy=true;SFX.play('rot');const done=()=>{c.rot=((c.rot||0)+1)%4;render();busy=false;check()};if(reduce)return done();const a=slotEl[i].querySelector('.art');a.style.transition='transform .28s ease';a.style.transform='rotate(90deg)';setTimeout(done,290)}
 function check(){if(st.done)return;const ch=CH[st.ch];if(!ch.check(st))return;st.done=true;SFX.play('flow');markDone(st.ch,(performance.now()-st.t0)/1000,0,3);render();
  setTimeout(()=>{wonText();SFX.play('win');$('won').hidden=false;$('next').focus()},reduce?300:2000)}
-function wonText(){$('lesson').innerHTML=lessonHtml(cur);if(cur>=6){const k=cur-6,w=genReveal(cur);$('wonL').textContent=w;$('wonT').textContent=curSubj()==='arabic'?tr3(`انكشف حرف ${GN.ar[k]}`,`${GN.en[k]} is revealed`,`${GN.en[k]} is onthuld`):tr3(`انكشفت كلمة «${w}»`,`The word ${w} is revealed`,`Het woord ${w} is onthuld`);$('wonP').textContent=`${T[L].moves}: ${gs.moves} · ${T[L].time}: ${mmss(gs.secs)} · ${'★'.repeat(gs.stars)}${'☆'.repeat(3-gs.stars)}`;return}const ch=CH[st.ch],w=chReveal(st.ch);$('wonL').textContent=w;$('wonT').textContent=curSubj()==='arabic'?tr3(`انكشف حرف ${ch.lname.ar}`,`${ch.lname.en} is revealed`,`${ch.lname.en} is onthuld`):tr3(`انكشفت كلمة «${w}»`,`The word ${w} is revealed`,`Het woord ${w} is onthuld`);$('wonP').textContent=T[L][st.ch%3<2?'more':'all']}
+function wonText(){if(pzOn())return NurPZ.wonText();$('lesson').innerHTML=lessonHtml(cur);if(!storyLvl(cur)){const k=cur-6,w=genReveal(cur);$('wonL').textContent=w;$('wonT').textContent=curSubj()==='arabic'?(k<0?tr3(`انكشف حرف ${CH[cur].lname.ar}`,`${CH[cur].lname.en} is revealed`,`${CH[cur].lname.en} is onthuld`):tr3(`انكشف حرف ${GN.ar[k]}`,`${GN.en[k]} is revealed`,`${GN.en[k]} is onthuld`)):tr3(`انكشفت كلمة «${w}»`,`The word ${w} is revealed`,`Het woord ${w} is onthuld`);$('wonP').textContent=`${T[L].moves}: ${gs.moves} · ${T[L].time}: ${mmss(gs.secs)} · ${'★'.repeat(gs.stars)}${'☆'.repeat(3-gs.stars)}`;return}const ch=CH[st.ch],w=chReveal(st.ch);$('wonL').textContent=w;$('wonT').textContent=curSubj()==='arabic'?tr3(`انكشف حرف ${ch.lname.ar}`,`${ch.lname.en} is revealed`,`${ch.lname.en} is onthuld`):tr3(`انكشفت كلمة «${w}»`,`The word ${w} is revealed`,`Het woord ${w} is onthuld`);$('wonP').textContent=T[L][st.ch%3<2?'more':'all']}
 function finText(){if(cur>=19){$('finW').textContent=T[L].doneWord;$('finV').textContent=GL;$('finT').textContent=T[L].allDone;$('again').textContent=T[L].again;return}const p=Math.floor(st.ch/3);$('finW').textContent=p?'قلم':'نور';$('finV').textContent=p?'نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ':'ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ';$('finT').textContent=T[L]['v'+p];$('again').textContent=T[L][p?'cont3':'cont2']}
-function levels(){$('lv').innerHTML=[...Array(20)].map((_,i)=>`<button data-c="${i}" ${gateReason(i)?'disabled':''}><span>${i+1} · ${i<6?CH[i].name[L]:genLabel(i)}</span><small>${found[i]?'✓ ':''}${T[L].diff[TIER(i)]}</small></button>`).join('')}
-function setChap(){const nm=cur<6?CH[cur].name[L]:genLabel(cur);$('chap').textContent=tr3(`المستوى ${cur+1} من 20 · ${nm} · ${T.ar.diff[TIER(cur)]}`,`Level ${cur+1} of 20 · ${nm} · ${T.en.diff[TIER(cur)]}`,`Niveau ${cur+1} van 20 · ${nm} · ${T.nl.diff[TIER(cur)]}`)}
+function levels(){$('lv').innerHTML=[...Array(20)].map((_,i)=>`<button data-c="${i}" ${gateReason(i)?'disabled':''}><span>${i+1} · ${storyLvl(i)?CH[i].name[L]:genLabel(i)}</span><small>${found[i]?'✓ ':''}${T[L].diff[TIER(i)]}</small></button>`).join('')}
+function setChap(){const nm=storyLvl(cur)?CH[cur].name[L]:genLabel(cur);$('chap').textContent=tr3(`المستوى ${cur+1} من 20 · ${nm} · ${T.ar.diff[TIER(cur)]}`,`Level ${cur+1} of 20 · ${nm} · ${T.en.diff[TIER(cur)]}`,`Niveau ${cur+1} van 20 · ${nm} · ${T.nl.diff[TIER(cur)]}`)}
 
 /* ---------- pointer: tap to zoom, drag to move, drag inside a frame to lift ---------- */
 let drag=null;
@@ -541,15 +542,15 @@ addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;
 addEventListener('pointercancel',()=>{if(drag){drag.g?.remove();if(drag.peel)drag.c.peeled=0;drag=null;render()}});
 board.addEventListener('click',e=>{const b=e.target.closest('.out');if(!b||busy||st.done)return;const i=+b.dataset.i,c=st.cards[st.slots[i]];zoom(i,c,SC[c.scene].up,150,150,-1)});
 
-$('begin').onclick=()=>{const n=Math.max(0,allowedMax());if(n!==cur||(cur<6?st.done:gs?.done))startLevel(n);else $('intro').hidden=true};
+$('begin').onclick=()=>{const n=Math.max(0,allowedMax());if(n!==cur||(pzLvl(n)&&!pzOn())||(pzOn()?NurPZ.done():gs?gs.done:st.done))startLevel(n);else $('intro').hidden=true};
 $('lv').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;startLevel(+b.dataset.c)};
 $('gateB').onclick=()=>{$('gate').hidden=true;levels();$('intro').hidden=false};
 $('chapters').onclick=()=>{levels();$('intro').hidden=false};
-$('next').onclick=()=>{$('won').hidden=true;if((cur<6&&cur%3===2)||cur===19){finText();$('fin').hidden=false}else startLevel(cur+1)};
+$('next').onclick=()=>{$('won').hidden=true;if((storyLvl(cur)&&cur%3===2)||cur===19){finText();$('fin').hidden=false}else startLevel(cur+1)};
 $('again').onclick=()=>{$('fin').hidden=true;startLevel(cur>=19?0:cur<3?3:6)};
-const hintText=()=>{const on=(cur<6?board:gb).classList.contains('hint');$('hinttxt').textContent=on?(cur<6?CH[cur].hint[L]:T[L].genHint):''};
-$('hint').onclick=()=>{(cur<6?board:gb).classList.toggle('hint');hintText()};
-$('reset').onclick=()=>{if(!busy){if(cur<6)load(cur);else gLoad(cur)}};
+const hintText=()=>{const on=(pzOn()?NurPZ.el():gs?gb:board).classList.contains('hint');$('hinttxt').textContent=on?(pzOn()?NurPZ.hint():storyLvl(cur)?CH[cur].hint[L]:T[L].genHint):''};
+$('hint').onclick=()=>{(pzOn()?NurPZ.el():gs?gb:board).classList.toggle('hint');hintText()};
+$('reset').onclick=()=>{if(pzOn()){NurPZ.start(curSubj(),cur);hintText()}else if(!busy){if(gs)gLoad(cur);else load(cur)}};
 $('dome').innerHTML=`<circle cx="150" cy="80" r="90" fill="url(#halo)"/><path d="M60,150V128C60,80 120,58 150,40C180,58 240,80 240,128V150Z" fill="${G}"/><path d="M60,150V128C60,80 120,58 150,40" fill="none" stroke="#fff1c4" stroke-width="2"/><rect x="148" y="16" width="4" height="26" fill="${G}"/>${cres(150,12,8,-20,'#fff1c4')}${[90,120,150,180,210].map(x=>`<polygon points="${star8(x,118,7)}" fill="#7a4a10"/>`).join('')}`;
 /* ---------- more text ---------- */
 Object.assign(T.en,{diff:['Easy','Medium','Hard','Expert','Master'],chapters:'Levels',reset:'Restart level',cont3:'Continue to level 7',
@@ -702,7 +703,7 @@ function showErr(x){const m=String(x?.message||x||''),t=T[L];const el=$('toast')
 for(const [k,a,e,n] of [['anonOff','الدخول كضيف غير مفعّل في Supabase. فعّل «Allow anonymous sign-ins».','Guest sign-in is turned off in Supabase. Turn on “Allow anonymous sign-ins”.','Inloggen als gast staat uit in Supabase. Zet “Allow anonymous sign-ins” aan.'],
  ['dbOld','قاعدة البيانات غير محدّثة: شغّل ملف schema.sql من جديد في Supabase.','The database is out of date: run schema.sql again in Supabase.','De database is verouderd: voer schema.sql opnieuw uit in Supabase.'],
  ['wordName','كلمة','Word','Woord'],['sndOff','أوقف الصوت','Turn sound off','Geluid uit'],['sndOn','شغّل الصوت','Turn sound on','Geluid aan']]){T.ar[k]=a;T.en[k]=e;T.nl[k]=n}
-const levelLetter=i=>i<6?CH[i].letter:GL[i-6];
+const levelLetter=i=>WORDS('arabic')[i];
 function lessonHtml(i){const s=SUBJ.includes(player?.subject)?player.subject:'islamic',t=T[L];let a='',tx='',ref='';
  if(s==='quran'){const q=QUR[i%QUR.length];a=q[0];tx=L==='ar'?'':(L==='nl'?q[3]:q[2]);ref=`${t.quranR} ${q[1]}`}
  else if(s==='hadith'){const h=HAD[i%HAD.length];a=h[0];tx=L==='ar'?'':(L==='nl'?h[4]:h[3]);ref=L==='ar'?h[2]:h[1]}
@@ -716,7 +717,8 @@ const mmss=s=>{s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.
 /* ---------- backend: Supabase when configured, otherwise a demo kept in this browser ---------- */
 const CFG=window.NUR_CONFIG||{};
 const B=(()=>{
- const ls={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+ const ss={get:(k,d)=>{try{const v=JSON.parse(sessionStorage.getItem(k));return v??d}catch(e){return d}},set:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
+const ls={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
  const recordLogic=(p,s,level,secs,moves,stars)=>{
   if(p.blocked)throw new Error('blocked');const cap=Math.min(s.max_level,p.verified?20:s.unverified_max);
   if(level<1||level>cap||(s.in_order!==false&&level>p.best+1))throw new Error('level_locked');
@@ -728,14 +730,14 @@ const B=(()=>{
    p.push({id:'s9',nickname:'',avatar:'b1',subject:'islamic',email:'',is_anonymous:true,joined:false,best:0,verified:false,blocked:false,stars:0,play_seconds:0,stats:{},created_at:new Date(Date.now()-72e5).toISOString(),last_active:new Date(Date.now()-72e5).toISOString()});ls.set('nur-demo-players',p);return p};
   const all=()=>ls.get('nur-demo-players',null)||seed(),save=p=>ls.set('nur-demo-players',p);
   const settings=()=>({in_order:true,...ls.get('nur-demo-settings',{game_code:'NUR123',max_level:20,unverified_max:6})});
-  const me=()=>{const id=ls.get('nur-demo-me',null);return id&&all().find(p=>p.id===id&&p.joined)||null};
+  const me=()=>{const id=ss.get('nur-demo-me',null);return id&&all().find(p=>p.id===id&&p.joined)||null};
   const okCode=c=>{if(c.trim().toUpperCase()!==settings().game_code.toUpperCase())throw new Error('bad_code')};
-  const make=(nick,av,sub,email)=>{const now=new Date().toISOString(),p={id:'me'+Date.now(),nickname:nick.trim(),avatar:av,subject:sub,email:email||'',is_anonymous:!email,joined:true,best:0,verified:false,blocked:false,stars:0,play_seconds:0,stats:{},created_at:now,last_active:now};save([...all(),p]);ls.set('nur-demo-me',p.id);return p};
+  const make=(nick,av,sub,email)=>{const now=new Date().toISOString(),p={id:'me'+Date.now(),nickname:nick.trim(),avatar:av,subject:sub,email:email||'',is_anonymous:!email,joined:true,best:0,verified:false,blocked:false,stars:0,play_seconds:0,stats:{},created_at:now,last_active:now};save([...all(),p]);ss.set('nur-demo-me',p.id);return p};
   return {mode:'demo',
    async init(){return me()},
    async guest(code,nick,av,sub){okCode(code);okNick(nick.trim());return make(nick,av,sub,'')},
    async register(email,pw,code,nick,av,sub){okCode(code);okNick(nick.trim());const acc=ls.get('nur-demo-acc',[]);if(acc.some(a=>a.email===email.toLowerCase()))throw new Error('taken');const p=make(nick,av,sub,email);ls.set('nur-demo-acc',[...acc,{email:email.toLowerCase(),pw,id:p.id}]);return p},
-   async login(email,pw){const a=ls.get('nur-demo-acc',[]).find(a=>a.email===email.toLowerCase()&&a.pw===pw);if(!a)throw new Error('bad_login');ls.set('nur-demo-me',a.id);return me()},
+   async login(email,pw){const a=ls.get('nur-demo-acc',[]).find(a=>a.email===email.toLowerCase()&&a.pw===pw);if(!a)throw new Error('bad_login');ss.set('nur-demo-me',a.id);return me()},
    async join(code,nick,av,sub){okCode(code);okNick(nick.trim());return make(nick,av,sub,'')},
    async setProfile(patch){const p=me();if(!p)return null;const n={...p,...patch};save(all().map(x=>x.id===n.id?n:x));return n},
    async rules(){const s=settings();return {max_level:s.max_level,unverified_max:s.unverified_max,in_order:s.in_order}},
@@ -743,13 +745,13 @@ const B=(()=>{
    async leaderboard(){return all().filter(p=>p.joined&&!p.blocked).sort((a,b)=>b.best-a.best||b.stars-a.stars).slice(0,10)},
    async isAdmin(){return true},async adminLogin(){return true},
    async settings(){return settings()},async saveSettings(s){ls.set('nur-demo-settings',s)},
-   async players(){return all()},async updatePlayer(id,patch){save(all().map(p=>p.id===id?{...p,...patch}:p))},async deletePlayer(id){save(all().filter(p=>p.id!==id))},async logout(){ls.del('nur-demo-me')},async myAccount(){return ls.get('nur-demo-acc',{email:'admin@example.com',name:'Admin'})},async updateAccount(a){const c=ls.get('nur-demo-acc',{email:'admin@example.com',name:'Admin'});ls.set('nur-demo-acc',{email:a.email||c.email,name:a.name??c.name});return {}}}}
+   async players(){return all()},async updatePlayer(id,patch){save(all().map(p=>p.id===id?{...p,...patch}:p))},async deletePlayer(id){save(all().filter(p=>p.id!==id))},async logout(){ss.del('nur-demo-me')},async myAccount(){return ls.get('nur-demo-acc',{email:'admin@example.com',name:'Admin'})},async updateAccount(a){const c=ls.get('nur-demo-acc',{email:'admin@example.com',name:'Admin'});ls.set('nur-demo-acc',{email:a.email||c.email,name:a.name??c.name});return {}}}}
  let sb=null;
  const ready=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';
-  s.onload=()=>{try{sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);res()}catch(e){rej(e)}};s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)});
+  s.onload=()=>{try{sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{storage:window.sessionStorage,storageKey:location.hash==='#admin'?'nur-admin-auth':'nur-player-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});res()}catch(e){rej(e)}};s.onerror=()=>rej(new Error('net'));document.head.appendChild(s)});
  const ok=({data,error})=>{if(error)throw new Error(error.message||'error');return data};
  const uid=async()=>{await ready;const {data}=await sb.auth.getSession();return data.session?.user?.id||null};
- const api={mode:'online',
+ const api={mode:'online',async client(){await ready;return sb},
   async init(){const id=await uid();if(!id)return null;return ok(await sb.from('players').select('*').eq('id',id).maybeSingle())},
   async checkCode(code){await ready;if(!ok(await sb.rpc('check_code',{p_code:code})))throw new Error('bad_code')},
   async join(code,nick,av,sub){await ready;okNick(nick.trim());const p=ok(await sb.rpc('join_game',{p_code:code,p_nick:nick,p_avatar:av,p_subject:sub}));try{await sb.auth.updateUser({data:{display_name:nick.trim(),nickname:nick.trim()}})}catch(e){}return p},
@@ -783,10 +785,10 @@ const gateReason=i=>(rules.in_order!==false&&i>best)?'gateO':i>rules.max_level-1
 function showGate(i){SFX.play('nope');pollMe();$('gateT').textContent=`${T[L].lvlShort} ${i+1} · ${T[L].locked}`;const gr=gateReason(i);$('gateP').textContent=T[L][gr]+(gr==='gateV'?' '+T[L].gateV2:'');$('gate').hidden=false}
 function startLevel(i){i=Math.max(0,Math.min(19,i));if(gateReason(i)){showGate(i);return}
  cur=i;for(const id of ['won','fin','intro','gate'])$(id).hidden=true;
- if(i<6){$('gboard').hidden=true;board.hidden=false;gs=null;load(i)}else{board.hidden=true;$('gboard').hidden=false;gLoad(i)}}
-async function markDone(i,secs,moves,stars){found[i]=1;if(i+1>best){best=i+1;try{localStorage.setItem('nur-best',best)}catch(e){}}
- if(player){try{player=await B.record(i+1,secs,moves,stars);best=Math.max(best,player.best)}catch(e){showErr(e)}refreshSide()}levels()}
-function drawHU(){const t=T[L],h=$('hu');if(!h)return;if(player){h.innerHTML=`<span class="huav">${avatarSvg(player.avatar,30)}</span><b class="hun">${esc(player.nickname||'')}</b><button type="button" id="huOut" class="icb" title="${esc(t.logoutP)}" aria-label="${esc(t.logoutP)}">${ic('out')}</button>`;$('huOut').onclick=()=>$('outP').click()}
+ window.NurPZ?.stop();if(pzLvl(i)){board.hidden=true;$('gboard').hidden=true;gs=null;NurPZ.start(curSubj(),i);setChap();$('hinttxt').textContent=''}else if(storyLvl(i)){$('gboard').hidden=true;board.hidden=false;gs=null;load(i)}else{board.hidden=true;$('gboard').hidden=false;gLoad(i)}}
+async function markDone(i,secs,moves,stars){found[i]=1;if(i+1>best)best=i+1;
+ if(player){try{player=await B.record(i+1,secs,moves,stars);best=player.best||0}catch(e){showErr(e)}refreshSide()}levels()}
+function drawHU(){const t=T[L],h=$('hu');if(!h)return;if(player){h.innerHTML=`<button type="button" id="huAcc" class="huacc" aria-haspopup="dialog" title="${esc(t.myAcc)}" aria-label="${esc(t.myAcc+': '+(player.nickname||''))}"><span class="huav">${avatarSvg(player.avatar,30)}</span><b class="hun">${esc(player.nickname||'')}</b>${ic('down')}</button>`;$('huAcc').onclick=()=>window.NURX?window.NURX.accountMenu():$('outP').click()}
  else{h.innerHTML=`<button type="button" data-hm="login">${ic('out')}<span>${esc(t.mLogin)}</span></button><button type="button" class="pri" data-hm="register">${ic('user')}<span>${esc(t.mReg)}</span></button>`;h.querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>{setMode(b.dataset.hm);$('join').hidden=false})}}
 async function refreshSide(){drawHU();$('board').dataset.s=curSubj();$('gboard').dataset.s=curSubj();if(!player){$('side').hidden=true;return}$('side').hidden=false;
  $('avme').innerHTML=avatarSvg(player.avatar,56);$('avme').setAttribute('aria-label',T[L].changeAv);$('avme').title=T[L].changeAv;
@@ -816,15 +818,17 @@ function gMake(i){const k=i-6,R=mul((Math.random()*4294967296)>>>0),N=k<4?3:k<9?
  const free=cells.map((t,p)=>t.lock?-1:p).filter(p=>p>=0),sw=k<1?0:Math.round(N*N*Math.min(1,.15+.07*k));
  for(let j=0;j<sw;j++){const a=free[Math.floor(R()*free.length)],b=free[Math.floor(R()*free.length)];if(a!==b){[cells[a],cells[b]]=[cells[b],cells[a]];par+=1}}
  const veils=k<7?0:Math.min(N,k-6);for(let j=0;j<veils;j++){const p=free[Math.floor(R()*free.length)];if(!cells[p].lock)cells[p].veil=1}
- const g={i,N,cells,par:Math.max(1,par),moves:0,t0:performance.now(),done:false};if(gTrace(g))cells[free[0]].rot=(cells[free[0]].rot+1)%4;return g}
+ const g={i,N,cells,par:Math.max(1,par),moves:0,t0:performance.now(),done:false};for(let guard=0;gTrace(g)&&guard<200;guard++){const p=free[Math.floor(R()*free.length)];{cells[p].rot=(cells[p].rot+1)%4;g.par++}}return g}
 const GW={quran:['رحمة','نور','صبر','هدى','شكر','سلام','علم','حق','خير','تقوى','ذكر','جنة','فلاح','يسر'],
  hadith:['نية','رفق','صدقة','نصيحة','أخوة','صدق','حياء','بر','إحسان','أمانة','علم','طهارة','حلم','كرم'],
  islamic:['شهادة','صلاة','زكاة','صوم','حج','إيمان','إحسان','مسجد','قبلة','هجرة','رمضان','عيد','وضوء','أذان']};
-const curSubj=()=>SUBJ.includes(player?.subject)?player.subject:(player?'islamic':'arabic');
+const curSubj=()=>SUBJ.includes(player?.subject)?player.subject:'islamic';
 const CW={quran:['نور','ودود','رحمة','قرآن','لطيف','مغفرة'],hadith:['نية','وضوء','رفق','قلب','لين','معروف'],islamic:['نبي','وضوء','رمضان','قبلة','ليلة القدر','مسجد']};
-const chReveal=i=>{const s=curSubj();return s==='arabic'?CH[i].letter:CW[s][i]};
-const genReveal=i=>{const s=curSubj();return s==='arabic'?GL[i-6]:GW[s][i-6]};
-const genLabel=i=>{const s=curSubj();return s==='arabic'?T[L].genName+' '+GL[i-6]:T[L].wordName+' '+GW[s][i-6]};
+const WORDS=s=>s==='arabic'?[...CH.map(c=>c.letter),...GL]:[...CW[s],...GW[s]];
+const storyLvl=i=>i<6&&curSubj()==='quran'&&!pzLvl(i);
+const pzLvl=i=>!!window.NurPZ?.level(curSubj(),i),pzOn=()=>!!window.NurPZ?.active;
+const genReveal=i=>WORDS(curSubj())[i],chReveal=genReveal;
+const genLabel=i=>pzLvl(i)?NurPZ.name(curSubj(),i):(curSubj()==='arabic'?T[L].genName:T[L].wordName)+' '+(found[i]?genReveal(i):'?');
 const TH={arabic:{pat:'z2',tint:'#0c1633',src:'well',snk:'paper'},quran:{pat:'zq',tint:'#04231a',src:'lamp',snk:'rahl'},hadith:{pat:'zh',tint:'#2a120a',src:'well',snk:'scroll'},islamic:{pat:'zi',tint:'#081733',src:'moon',snk:'dome'}};
 const gEP=['M50,50V0','M50,50H100','M50,50V100','M50,50H0'],gD={src:gEP[1],snk:gEP[3],str:'M50,0V100',crv:'M50,0A50,50 0 0 0 100,50'};
 function gSvg(t,ink,letter,th=TH[curSubj()]){const d=gD[t.t];let inner=`<path d="${d}" stroke="${G}" stroke-width="16" fill="none"/><path d="${d}" stroke="#2a1d14" stroke-width="11" fill="none"/>`+
@@ -873,16 +877,16 @@ $('joinF').onsubmit=async e=>{e.preventDefault();const t=T[L],code=$('jcode').va
   player=p;rules=await B.rules();$('join').hidden=true;afterPlayer()}
  catch(x){const m=String(x.message||'');err(friendlyErr(m,t)||(m.includes('check_mail')?t.checkMail:m.includes('bad_code')?t.badCode:m.includes('bad_nick')?t.badNick:(m.includes('taken')||/already/i.test(m))?t.taken:m.includes('not confirmed')?t.unconf:m.includes('bad_login')?t.badLogin:/password/i.test(m)?t.pwShort:`${t.netErr} (${m})`))}
  finally{$('jgo').disabled=false}};
-function afterPlayer(){if(player.blocked){$('blocked').hidden=false;return}B.isAdmin().then(a=>{if(a&&B.mode==='online'){isAdm=true;levels()}}).catch(()=>{});best=Math.max(best,player.best||0);for(const k of Object.keys(player.stats||{}))found[k-1]=1;levels();refreshSide()}
-async function pollMe(){if(!player||document.hidden)return;try{const p=await B.init();if(!p)return;const was=player.verified;rules=await B.rules();player={...player,...p};
+function afterPlayer(){if(player.blocked){$('blocked').hidden=false;return}B.isAdmin().then(a=>{if(a&&B.mode==='online'){isAdm=true;levels()}}).catch(()=>{});best=player.best||0;found=[];for(const k of Object.keys(player.stats||{}))found[k-1]=1;levels();refreshSide()}
+async function pollMe(){if(!player||document.hidden)return;try{const p=await B.init();if(!p)return;const was=player.verified;rules=await B.rules();player={...player,...p};best=p.best||0;found=[];for(const k of Object.keys(p.stats||{}))found[k-1]=1;
  if(p.blocked){$('blocked').hidden=false;return}if(p.verified&&!was){SFX.play('win');showMsg(T[L].nowVer);if(!$('gate').hidden&&!gateReason(cur))$('gate').hidden=true}levels();refreshSide()}catch(e){}}
 setInterval(pollMe,15000);addEventListener('focus',pollMe);
 function showMsg(m){const el=$('toast');el.textContent=m;el.classList.add('good');el.hidden=false;clearTimeout(showErr.h);showErr.h=setTimeout(()=>{el.hidden=true;el.classList.remove('good')},7000)}
 async function initPlayer(){try{player=await B.init();if(player){rules=await B.rules();afterPlayer()}else{setMode('guest');$('join').hidden=false}}catch(e){player=null;setMode('guest');$('join').hidden=false}}
 $('avme').onclick=()=>{openModal(T[L].changeAv,null,null,null,box=>{drawAvs(box,player.avatar);box.onclick=async e=>{const b=e.target.closest('.avb');if(!b)return;closeModal();try{player=await B.setProfile({avatar:b.dataset.av})||player}catch(x){}refreshSide()}})};
 
-$('subs2').onclick=async e=>{const b=e.target.closest('.sub');if(!b)return;SFX.play('reveal');player.subject=b.dataset.sub;refreshSide();levels();if(cur>=6&&gs){gRender();setChap()}else if(cur<6)load(cur);try{player=await B.setProfile({subject:b.dataset.sub})||player}catch(x){showErr(x)}};
-$('outP').onclick=async()=>{try{await B.logout()}catch(e){}player=null;$('side').hidden=true;best=0;found=[];try{localStorage.removeItem('nur-best')}catch(e){}levels();drawHU();setMode('guest');$('join').hidden=false};
+$('subs2').onclick=async e=>{const b=e.target.closest('.sub');if(!b)return;SFX.play('reveal');player.subject=b.dataset.sub;refreshSide();levels();if(!gateReason(cur))startLevel(cur);try{player=await B.setProfile({subject:b.dataset.sub})||player}catch(x){showErr(x)}};
+$('outP').onclick=async()=>{try{await B.logout()}catch(e){}player=null;$('side').hidden=true;best=0;found=[];levels();drawHU();setMode('guest');$('join').hidden=false};
 setInterval(()=>{if(player&&!document.hidden&&location.hash!=='#admin')B.init().then(p=>{if(p){player=p;if(p.blocked)$('blocked').hidden=false;else{$('blocked').hidden=true;B.rules().then(r=>{rules=r;levels()})}refreshSide()}}).catch(()=>{})},20000);
 
 /* ---------- admin: navbar with three views ---------- */
@@ -890,7 +894,7 @@ let fsub='',adminOn=false,plist=[],openRow=null,aview='ov';
 async function route(){const a=location.hash==='#admin';$('admin').hidden=!a;document.querySelector('main').hidden=a;document.querySelector('header').hidden=a;document.querySelector('footer').hidden=a;if(!a)return;
  $('admMode').textContent=B.mode==='demo'?T[L].modeDemo:T[L].onlineMode;$('admMode').title=B.mode==='demo'?T[L].demoMode:'';$('demoNote').textContent=B.mode==='demo'?T[L].demoMode:'';
  adminOn=await B.isAdmin().catch(()=>false);$('admLogin').hidden=adminOn;$('admBody').hidden=!adminOn;$('atabs').hidden=!adminOn;$('admOut').hidden=!adminOn||B.mode==='demo';if(adminOn){showView(aview);loadAdmin()}}
-addEventListener('hashchange',route);
+const startAdm=location.hash==='#admin';addEventListener('hashchange',()=>{if((location.hash==='#admin')!==startAdm&&B.mode!=='demo'){location.reload();return}route()});
 function showView(v){aview=v;for(const [k,id] of [['ov','vOv'],['pl','vPl'],['st','setF'],['ac','acF']])$(id).hidden=k!==v;if(v==='ac')loadAcc();document.querySelectorAll('#atabs button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-pressed',b.dataset.v===v)})}
 async function loadAcc(){try{const a=await B.myAccount();$('acN').value=a.name||'';$('acE').value=a.email||'';$('acP').value='';$('acP2').value=''}catch(e){showErr(e)}}
 $('acF').onsubmit=async e=>{e.preventDefault();const t=T[L],m=$('acMsg'),pw=$('acP').value;m.textContent='';
@@ -984,13 +988,16 @@ $('spAudio').onclick=()=>{try{spAudio.currentTime=0;spAudio.play().catch(()=>{})
 const closeSplash=()=>{$('splash').hidden=true;try{spAudio.pause()}catch(e){}try{sessionStorage.setItem('nur-splash','1')}catch(e){}};
 $('spGo').onclick=closeSplash;$('spSkip').onclick=closeSplash;
 try{if(sessionStorage.getItem('nur-splash')||location.hash==='#admin')$('splash').hidden=true}catch(e){}
-console.log('Nūr v8 · 2026-12-06');
+console.log('Nūr v9 · 2026-12-07');
 $('snd').onclick=()=>{SFX.set(!SFX.on);sndIcon();SFX.play('ui')};
 const setHH=()=>{const h=document.querySelector('body>header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};addEventListener('resize',setHH);new ResizeObserver(setHH).observe(document.querySelector('body>header'));
 fillIcons();
 setLang(L);
 document.addEventListener('click',e=>{if(e.target.closest('.langb'))openLang()});
+window.NUR={B,T,IC,ic,esc,avatarSvg,openModal,closeModal,showErr,showMsg,setMode,setLang,drawHU,refreshSide,levels,SFX,sndIcon,SUBJ,SUBIC,storyLvl,get L(){return L},get player(){return player},get cur(){return cur},get best(){return best},get isAdm(){return isAdm},get gs(){return gs}};
+window.NUR_PZHOST={SFX,markDone,get L(){return L}};
 load(0);route();initPlayer();
 }
 </script>
+<script src="nur-extras.js"></script>
 </body></html>

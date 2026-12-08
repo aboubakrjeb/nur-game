@@ -192,6 +192,84 @@ create policy "admins change players" on public.players for update to authentica
 drop policy if exists "admins delete players" on public.players;
 create policy "admins delete players" on public.players for delete to authenticated using (public.is_admin());
 
+-- Added in update 5: the admin settings panel and tester feedback.
+-- Settings for the whole app (subjects, hints, languages, feedback options and more), saved by the admin panel.
+alter table public.settings add column if not exists app jsonb not null default '{}'::jsonb;
+
+-- Everyone, even before signing in, reads the app settings so the game can show the right options.
+create or replace function public.get_app_settings() returns jsonb
+language sql stable security definer set search_path = public as $$
+  select coalesce(app, '{}'::jsonb) from settings where id = 1
+$$;
+
+create or replace function public.admin_save_app_settings(p_app jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare r jsonb;
+begin
+  if not public.is_admin() then raise exception 'not_admin'; end if;
+  if p_app is null or jsonb_typeof(p_app) <> 'object' or pg_column_size(p_app) > 20000 then raise exception 'bad_settings'; end if;
+  update settings set app = p_app where id = 1 returning app into r;
+  return r;
+end $$;
+
+-- Feedback from testers and players: a message, a type, an optional rating and what they were doing.
+create table if not exists public.feedback (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  user_id uuid references auth.users on delete set null,
+  nickname text not null default '' check (char_length(nickname) <= 40),
+  category text not null check (category in ('bug','hard','easy','idea','content','other','rate')),
+  rating int check (rating between 1 and 5),
+  message text not null default '' check (char_length(message) <= 4000),
+  context jsonb not null default '{}'::jsonb,
+  status text not null default 'new' check (status in ('new','read','done')),
+  admin_note text not null default '' check (char_length(admin_note) <= 1000)
+);
+create index if not exists feedback_created_idx on public.feedback (created_at desc);
+
+-- Anyone can send feedback, signed in or not. The server checks the type, the length and how often.
+create or replace function public.submit_feedback(p_category text, p_rating int default null, p_message text default '',
+  p_nick text default '', p_context jsonb default '{}'::jsonb) returns bigint
+language plpgsql security definer set search_path = public as $$
+declare fid bigint; uid uuid := auth.uid(); recent int; nick text;
+begin
+  if p_category is null or p_category not in ('bug','hard','easy','idea','content','other','rate') then raise exception 'bad_category'; end if;
+  p_message := left(trim(coalesce(p_message, '')), 4000);
+  if p_category <> 'rate' and char_length(p_message) < 3 then raise exception 'too_short'; end if;
+  if p_rating is not null and p_rating not between 1 and 5 then p_rating := null; end if;
+  if p_context is null or jsonb_typeof(p_context) <> 'object' or pg_column_size(p_context) > 4000 then p_context := '{}'::jsonb; end if;
+  -- At most 30 messages an hour for each player, and 200 an hour in total from visitors who are not signed in.
+  if uid is not null then
+    select count(*) into recent from feedback where user_id = uid and created_at > now() - interval '1 hour';
+    if recent >= 30 then raise exception 'rate_limited'; end if;
+  else
+    select count(*) into recent from feedback where user_id is null and created_at > now() - interval '1 hour';
+    if recent >= 200 then raise exception 'rate_limited'; end if;
+  end if;
+  select nickname into nick from players where id = uid;
+  insert into feedback (user_id, nickname, category, rating, message, context)
+  values (uid, coalesce(nick, left(trim(coalesce(p_nick, '')), 40)), p_category, p_rating, p_message, p_context)
+  returning id into fid;
+  return fid;
+end $$;
+
+revoke all on function public.get_app_settings(), public.admin_save_app_settings(jsonb),
+  public.submit_feedback(text, int, text, text, jsonb) from public;
+grant execute on function public.get_app_settings(), public.submit_feedback(text, int, text, text, jsonb) to anon, authenticated;
+grant execute on function public.admin_save_app_settings(jsonb) to authenticated;
+grant select, insert, update, delete on public.feedback to authenticated;
+
+-- Only admins can read, change, import or delete feedback.
+alter table public.feedback enable row level security;
+drop policy if exists "admins read feedback" on public.feedback;
+create policy "admins read feedback" on public.feedback for select to authenticated using (public.is_admin());
+drop policy if exists "admins add feedback" on public.feedback;
+create policy "admins add feedback" on public.feedback for insert to authenticated with check (public.is_admin());
+drop policy if exists "admins change feedback" on public.feedback;
+create policy "admins change feedback" on public.feedback for update to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "admins delete feedback" on public.feedback;
+create policy "admins delete feedback" on public.feedback for delete to authenticated using (public.is_admin());
+
 -- Last step: make yourself an admin. First create your admin user in
 -- Authentication > Users > Add user (email and password), then run this with your email:
 -- insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';
