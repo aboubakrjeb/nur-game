@@ -477,7 +477,7 @@ main.noside #side{display:none!important}
 </section>
 <footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v12 · 2026-12-08</span></footer>
 <script src="config.js?v=12"></script>
-<script src="pz-engine.js?v=12"></script><script src="pz-chapters.js?v=12"></script><script src="pz-extra.js?v=12"></script><script src="pz-quran.js?v=12"></script><script src="pz-hadith.js?v=12"></script><script src="pz-yusuf.js?v=12"></script><script src="stories.js?v=12"></script>
+<script src="pz-engine.js?v=12"></script><script src="pz-chapters.js?v=12"></script><script src="pz-extra.js?v=12"></script><script src="pz-quran.js?v=12"></script><script src="pz-hadith.js?v=12"></script><script src="pz-kit2.js?v=12"></script><script src="pz-islamic2.js?v=12"></script><script src="pz-quran2.js?v=12"></script><script src="pz-arabic2.js?v=12"></script><script src="pz-hadith2.js?v=12"></script><script src="pz-yusuf.js?v=12"></script><script src="stories.js?v=12"></script>
 <script>
 {
 const G='#e2ac46',IV='#f1e6c9',TE='#b8542e',TL='#147a72',LA='#1d3f86',NV='#0c1633';
@@ -701,7 +701,7 @@ const stInfo=id=>(window.NUR_STORIES?.items||[]).find(x=>x.id===id);
 const tx3=o=>o?(o[L]??o.en??''):'';
 function drawMode(){const t=T[L];document.querySelectorAll('#modeSeg button').forEach(b=>{const on=b.dataset.v===VIEW;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);
   b.innerHTML=b.dataset.v==='quick'?`${ic('grid')}<span>${esc(tr3('اختبار سريع','Quick quiz','Snelle quiz'))}</span>`:`${ic('book')}<span>${esc(tr3('قصة','Story','Verhaal'))}</span>`});
- $('modeP').textContent=VIEW==='quick'?tr3('عشرون لغزًا قصيرًا، لكل منها آية أو حديث أو درس، دقائق قليلة لكل لغز.','Twenty short puzzles, each one a verse, a hadith or a lesson, a few minutes each.','Twintig korte puzzels, elk een vers, een hadith of een les, een paar minuten per puzzel.')
+ $('modeP').textContent=VIEW==='quick'?(n=>tr3(`${n} لغزًا قصيرًا، لكل منها آية أو حديث أو درس، دقائق قليلة لكل لغز.`,`${n} short puzzles, each one a verse, a hadith or a lesson, a few minutes each.`,`${n} korte puzzels, elk een vers, een hadith of een les, een paar minuten per puzzel.`))((()=>{try{return gTot()}catch(e){return 20}})())
   :tr3('قصص طويلة من ألغاز متّصلة، يُروى قبل كل فصل جزء من القصة. القصة الواحدة تأخذ نحو ساعة.','Long stories told through chained puzzles, with a part of the story before each chapter. One story takes about an hour.','Lange verhalen in aaneengeschakelde puzzels, met een stuk van het verhaal vóór elk hoofdstuk. Eén verhaal duurt ongeveer een uur.');
  $('qPane').hidden=VIEW!=='quick';$('sPane').hidden=VIEW!=='story';$('intro').querySelector('.howto').hidden=VIEW!=='quick';if(VIEW==='story')drawStories()}
 function drawStories(){const t=T[L],box=$('sPane'),C=window.NUR_STORIES;if(!C){box.innerHTML='';return}
@@ -733,7 +733,7 @@ const allSubs=()=>{const on=window.NUR_SETTINGS?.subjects;return SUBJ.filter(k=>
 const qPick=()=>{let v=null;try{v=JSON.parse(localStorage.getItem('nur-qsubs'))}catch(e){}return Array.isArray(v)?v:null};
 const qSubs=()=>{const a=allSubs(),p=qPick(),f=p?a.filter(k=>p.includes(k)):a;return f.length?f:a};
 const nIn=sub=>window.NurPZ?.count(sub)||0;
-/* every level gets one number across all subjects (1 to 20), row by row */
+/* every level gets one number across all subjects, row by row; each subject starts on a new row of the grid */
 const gNum=(sub,i)=>{let n=0;for(const k of allSubs()){if(k===sub)return n+i+1;n+=nIn(k)}return i+1};const gTot=()=>allSubs().reduce((a,k)=>a+nIn(k),0);
 const lvName=(sub,i)=>window.NurPZ?.level(sub,i)?NurPZ.name(sub,i):sub===curSubj()?(storyLvl(i)?CH[i].name[L]:genLabel(i)):'';
 const lvState=(i,sub=curSubj())=>gateReason(i)?'lock':qDone(sub,i)?'done':'open';
@@ -743,7 +743,7 @@ function levels(){drawMode();const t=T[L],cs=curSubj(),cur=qc();if(!lvSub||!qSub
  const ps=qSubs();$('lvSubs').innerHTML=allSubs().map(k=>{const on=ps.includes(k);return `<button type="button" class="sub chk${on?' on':''}" data-sub="${k}" aria-pressed="${on}">${ic(on?'check':SUBIC[k])}<span>${esc(t['s_'+k])}</span></button>`}).join('');
  g.innerHTML=ps.flatMap(sub=>[...Array(nIn(sub))].map((_,i)=>{const s=lvState(i,sub),on=sub===lvSub&&i===lvSel,now=sub===cs&&i===cur,
    lab=`${t.lvlShort} ${gNum(sub,i)} · ${t['s_'+sub]} · ${lvName(sub,i)} · ${s==='lock'?t.locked:s==='done'?lvTx('done'):t.diff[LVD(i,sub)]}`;
-   return `<button type="button" class="lvd ${s}${now?' now':''}${on?' sel':''}" data-s="${sub}" data-c="${i}" data-d="${LVD(i,sub)}" tabindex="${on?0:-1}" aria-label="${esc(lab)}" title="${esc(t['s_'+sub]+' · '+lvName(sub,i))}"${s==='lock'?' aria-disabled="true"':''}${now?' aria-current="step"':''}${on?' aria-pressed="true"':''}><i>${gNum(sub,i)}</i></button>`})).join('');
+   return `<button type="button" class="lvd ${s}${now?' now':''}${on?' sel':''}" data-s="${sub}" data-c="${i}" data-d="${LVD(i,sub)}"${i===0?' style="grid-column-start:1"':''} tabindex="${on?0:-1}" aria-label="${esc(lab)}" title="${esc(t['s_'+sub]+' · '+lvName(sub,i))}"${s==='lock'?' aria-disabled="true"':''}${now?' aria-current="step"':''}${on?' aria-pressed="true"':''}><i>${gNum(sub,i)}</i></button>`})).join('');
  lvCard();gdDraw();$('lvtip').textContent=tr3('اختر المواضيع من الأعلى. اضغط على نقطة لاختيار مستوى، واضغطها مرة أخرى لتلعبه. النقطة الممتلئة مستوى أكملته، والفارغة مستوى لم تلعبه بعد.','Tick the subjects you want above. Tap a dot to choose a level, tap it again to play. Filled dots are finished, empty ones are still open.','Vink hierboven de onderwerpen aan. Tik op een stip om een niveau te kiezen en nog eens om te spelen. Gevulde stippen zijn af, lege staan nog open.')}
 const lvTx=k=>({done:tr3('مكتمل ✓','Completed ✓','Voltooid ✓'),now:tr3('تلعبه الآن','Playing now','Nu bezig'),prev:tr3('المستوى السابق','Previous level','Vorig niveau'),next:tr3('المستوى التالي','Next level','Volgend niveau'),play:tr3('العب','Play','Spelen'),again:tr3('العب مرة أخرى','Play again','Opnieuw spelen')})[k];
 /* the order the arrows walk through: every level of every subject shown, row by row */
@@ -840,7 +840,7 @@ $('dome').innerHTML=`<circle cx="150" cy="80" r="90" fill="url(#halo)"/><path d=
 Object.assign(T.en,{diff:['Easy','Medium','Hard','Expert','Master'],chapters:'Levels',reset:'Restart level',cont3:'Continue to level 7',
  l5:'From level 7 the ink channels grow: tap a tile to turn it, drag it to swap. Gold-framed tiles are fixed, and cloth hides a tile until you tap it.',
  genName:'Letter',genHint:'Start from the inkwell and the paper and work inward. Gold-framed tiles are already right. Tap a cloth to see what it hides.',
- moves:'Moves',time:'Time',revealed:'is revealed',allDone:'All twenty levels are complete.',doneWord:'Well done',
+ moves:'Moves',time:'Time',revealed:'is revealed',allDone:'All levels are complete.',doneWord:'Well done',
  joinT:'Join the game',joinP:'Enter the game code your teacher gave you, and choose a nickname.',code:'Game code',nick:'Nickname',joinB:'Join',demoCode:'Demo mode: the code is NUR123',
  badCode:'That game code is not right.',badNick:'Choose a nickname of 2 to 20 letters.',netErr:'Could not connect. Try again.',
  blkT:'Your account is paused',blkP:'Ask your teacher to unblock you.',gateS:'Finish the chapter before this one first.',gateV:'Ask your teacher to verify your account to unlock this level.',gateC:'Your teacher has not opened this level yet.',gateO:'Finish the levels before it first.',locked:'Locked',
@@ -853,7 +853,7 @@ Object.assign(T.en,{diff:['Easy','Medium','Hard','Expert','Master'],chapters:'Le
 Object.assign(T.ar,{diff:['سهل','متوسط','صعب','خبير','أستاذ'],chapters:'المستويات',reset:'أعد المستوى',cont3:'تابع إلى المستوى 7',
  l5:'من المستوى 7 تكبر سواقي الحبر: انقر على البلاطة لتُديرها، واسحبها لتبادلها. البلاطات ذات الإطار الذهبي ثابتة، والقماش يُخفي البلاطة حتى تنقر عليه.',
  genName:'حرف',genHint:'ابدأ من المحبرة ومن الورقة واعمل نحو الوسط. البلاطات ذات الإطار الذهبي في مكانها الصحيح. انقر على القماش لترى ما تحته.',
- moves:'الحركات',time:'الوقت',revealed:'',allDone:'أكملتَ المستويات العشرين كلّها.',doneWord:'أحسنت',
+ moves:'الحركات',time:'الوقت',revealed:'',allDone:'أكملتَ المستويات كلّها.',doneWord:'أحسنت',
  joinT:'انضمّ إلى اللعبة',joinP:'أدخل رمز اللعبة الذي أعطاك إيّاه معلّمك، واختر اسمًا مستعارًا.',code:'رمز اللعبة',nick:'الاسم المستعار',joinB:'انضمّ',demoCode:'وضع العرض: الرمز هو NUR123',
  badCode:'رمز اللعبة غير صحيح.',badNick:'اختر اسمًا مستعارًا من 2 إلى 20 حرفًا.',netErr:'تعذّر الاتصال. حاول مرة أخرى.',
  blkT:'حسابك موقوف',blkP:'اطلب من معلّمك أن يرفع الإيقاف.',gateS:'أكمل الفصل الذي قبله أولًا.',gateV:'اطلب من معلّمك توثيق حسابك لفتح هذا المستوى.',gateC:'لم يفتح معلّمك هذا المستوى بعد.',gateO:'أكمل المستويات التي قبله أولًا.',locked:'مُقفل',
@@ -871,7 +871,7 @@ T.nl={title:'Nūr: panelen van licht',sub:'Een puzzel van panelen, licht en lett
  v0:'“Allah is het Licht van de hemelen en de aarde.” Koran 24:35',v1:'“Nūn. Bij de pen en wat zij schrijven.” Koran 68:1',tr:'“Allah is het Licht van de hemelen en de aarde.” Koran 24:35',
  empty:'Lege plek',back:'Terug',board:'Puzzelbord',more:'Er wacht nog een letter in de volgende panelen.',all:'Alle drie de letters zijn gevonden.',
  genName:'Letter',genHint:'Begin bij de inktpot en het papier en werk naar het midden. Tegels met een gouden rand liggen al goed. Tik op een doek om te zien wat eronder zit.',
- moves:'Zetten',time:'Tijd',revealed:'is onthuld',allDone:'Alle twintig niveaus zijn voltooid.',doneWord:'Goed gedaan',
+ moves:'Zetten',time:'Tijd',revealed:'is onthuld',allDone:'Alle niveaus zijn voltooid.',doneWord:'Goed gedaan',
  joinT:'Doe mee',joinP:'',code:'Spelcode',nick:'Bijnaam',joinB:'Meedoen',demoCode:'Demomodus: de code is NUR123',badCode:'Die spelcode klopt niet.',badNick:'Kies een bijnaam van 2 tot 20 tekens.',netErr:'Geen verbinding. Probeer het opnieuw.',
  blkT:'Je account is gepauzeerd',blkP:'Vraag je leraar om je te deblokkeren.',gateS:'Maak eerst het hoofdstuk hiervoor af.',gateV:'Vraag je leraar om je account te verifiëren om dit niveau te openen.',gateC:'Je leraar heeft dit niveau nog niet geopend.',gateO:'Maak eerst de niveaus ervoor af.',locked:'Op slot',
  lbT:'Ranglijst',lvlShort:'Niveau',verified:'Geverifieerd',pending:'Wacht op verificatie',you:'jij',

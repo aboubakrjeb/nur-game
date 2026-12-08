@@ -3,13 +3,13 @@
 **Play:** https://aboubakrjeb.github.io/nur-game/
 **Code:** https://github.com/aboubakrjeb/nur-game
 
-The game is one web page (`index.html`). Each subject has five panel puzzles, in Arabic, English and Dutch. Players join with a game code, as a **guest** (nickname only) or with an **email account** (keeps progress on any device). They choose an avatar and a subject: Islamic studies, Quran, Arabic or Hadith. Teachers and admins use `yoursite/#admin`.
+The game is one web page (`index.html`). Each subject has its own panel puzzles (seven so far, growing to 25), in Arabic, English and Dutch. Players join with a game code, as a **guest** (nickname only) or with an **email account** (keeps progress on any device). They choose an avatar and a subject: Islamic studies, Quran, Arabic or Hadith. Teachers and admins use `yoursite/#admin`.
 
 Until you fill in `config.js`, the game runs in **demo mode**. In demo mode, everything is saved only in the browser, and the admin panel shows sample players that are made up.
 
 ## Files
 - `index.html`: the game, the player panel and the admin panel
-- `pz-engine.js`, `pz-chapters.js`, `pz-extra.js`, `pz-quran.js`, `pz-hadith.js`: the puzzle engine and every level, five per subject. See `PUZZLES.md`.
+- `pz-engine.js`, `pz-chapters.js`, `pz-extra.js`, `pz-quran.js`, `pz-hadith.js`, `pz-kit2.js`, `pz-islamic2.js`, `pz-quran2.js`, `pz-arabic2.js`, `pz-hadith2.js`: the puzzle engine and every level. See `PUZZLES.md`.
 - `nur-extras.js`: the account menu (log out, switch player), tester feedback and the admin settings panel. Upload it together with `index.html`.
 - `nur-fbimg.js`: pictures with feedback (screenshots and photos). Upload it together with `index.html`.
 - `config.js`: your Supabase keys go here
