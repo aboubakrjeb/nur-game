@@ -273,16 +273,13 @@ button:focus-visible,.nbtn:focus-visible,input:focus-visible,select:focus-visibl
 .lvfill{display:block;height:100%;inline-size:0;background:linear-gradient(90deg,var(--gold),var(--gold-hi));border-radius:inherit;transition:inline-size .35s var(--ease)}
 :root[dir=rtl] .lvfill{background:linear-gradient(270deg,var(--gold),var(--gold-hi))}
 .lvdots{position:relative;display:flex;justify-content:space-between}
-.lvd{flex:1 1 0;max-width:var(--cell,44px);height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer;font:600 13px/1 var(--font-ui)}
-.lvd i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;background:var(--bg-deep);border:2px solid var(--line-strong);color:var(--mut);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
-.lvd.open i{border-color:var(--gold);color:var(--gold)}
-.lvd.done i{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
-.lvd.now i{border-color:var(--gold-hi);box-shadow:0 0 0 4px #e2ac4633,0 0 16px #e2ac4688}
-.lvd.lock{cursor:not-allowed}.lvd.lock i{background:#070d22;border-style:dashed;border-color:#ffffff33;color:#ffffff55}
-.lvd.lock svg{width:13px;height:13px}
-.lvd.sel i{transform:scale(1.28)}.lvd.sel:not(.done):not(.lock) i{background:#e2ac4626}
+.lvd{flex:1 1 0;max-width:var(--cell,32px);height:44px;min-height:44px;padding:0;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.lvd i{display:block;width:14px;height:14px;border-radius:50%;background:var(--bg-deep);border:2px solid var(--gold);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.lvd.done i{background:var(--gold)}
+.lvd.lock{cursor:not-allowed}.lvd.lock i{border-color:#ffffff40}
+.lvd.now i{box-shadow:0 0 0 4px #e2ac4633,0 0 12px #e2ac4688}
+.lvd.sel i{transform:scale(1.45)}
 .lvd:focus-visible{outline:none}.lvd:focus-visible i{box-shadow:var(--focus)}
-.lvnav.many .lvd i{width:14px;height:14px;font-size:0;border-width:2px}.lvnav.many .lvd.lock svg{display:none}
 .lvtip{margin:0;text-align:center;color:var(--mut)}:root[dir=rtl] .ov p.lvtip{font:13px/1.5 var(--font-ui)}
 @media(max-width:700px){#intro{padding-bottom:max(96px,env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.lvinfo.slide{animation:none}.lvd i,.lvfill{transition:none}}
@@ -608,14 +605,13 @@ function wonText(){if(pzOn())return NurPZ.wonText();$('lesson').innerHTML=lesson
 function finText(){if(window.NurPZ?.count(curSubj())){const n=NLV(),lv=NurPZ.level(curSubj(),n-1)?.lv;$('finW').textContent=T[L].doneWord;$('finV').textContent=lv?.learn?.key||'';$('finT').textContent=T[L].subDone.replace('{n}',n).replace('{s}',T[L]['s_'+curSubj()]);$('again').textContent=T[L].again;return}if(cur>=19){$('finW').textContent=T[L].doneWord;$('finV').textContent=GL;$('finT').textContent=T[L].allDone;$('again').textContent=T[L].again;return}const p=Math.floor(st.ch/3);$('finW').textContent=p?'قلم':'نور';$('finV').textContent=p?'نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ':'ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ';$('finT').textContent=T[L]['v'+p];$('again').textContent=T[L][p?'cont3':'cont2']}
 /* level dots: lvSel is the level shown in the card; tap a dot to choose it, tap it again (or Begin) to play */
 let lvSel=-1;
-const LOCKSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const lvState=i=>gateReason(i)?'lock':found[i]?'done':'open';
 function levels(){const n=NLV(),t=T[L];if(lvSel<0||lvSel>=n)lvSel=(gateReason(cur)||found[cur])?Math.max(0,allowedMax()):cur;
- const nav=$('lvnav');nav.classList.toggle('many',n>8);nav.style.setProperty('--cell',n>8?'32px':'44px');nav.style.setProperty('--half',n>8?'16px':'22px');
+ const nav=$('lvnav');nav.style.setProperty('--cell',n>12?'24px':'32px');nav.style.setProperty('--half',n>12?'12px':'16px');
  $('lv').setAttribute('aria-label',tr3('المستويات','Levels','Niveaus'));
  $('lv').innerHTML=[...Array(n)].map((_,i)=>{const s=lvState(i),nm=storyLvl(i)?CH[i].name[L]:genLabel(i),
   lab=`${t.lvlShort} ${i+1} · ${nm} · ${s==='lock'?t.locked:s==='done'?lvTx('done'):t.diff[LVD(i)]}`;
-  return `<button type="button" class="lvd ${s}${i===cur?' now':''}${i===lvSel?' sel':''}" data-c="${i}" tabindex="${i===lvSel?0:-1}" aria-label="${esc(lab)}"${s==='lock'?' aria-disabled="true"':''}${i===cur?' aria-current="step"':''}${i===lvSel?' aria-pressed="true"':''}><i>${s==='lock'?LOCKSVG:s==='done'?'✓':i+1}</i></button>`}).join('');
+  return `<button type="button" class="lvd ${s}${i===cur?' now':''}${i===lvSel?' sel':''}" data-c="${i}" tabindex="${i===lvSel?0:-1}" aria-label="${esc(lab)}"${s==='lock'?' aria-disabled="true"':''}${i===cur?' aria-current="step"':''}${i===lvSel?' aria-pressed="true"':''}><i></i></button>`}).join('');
  const reach=Math.max(0,Math.min(n-1,allowedMax()));$('lvfill').style.inlineSize=(n>1?reach/(n-1)*100:0)+'%';
  lvCard();$('lvtip').textContent=tr3('اسحب البطاقة أو اضغط على نقطة لاختيار مستوى','Swipe the card or tap a dot to choose a level','Veeg over de kaart of tik op een stip om een niveau te kiezen')}
 const lvTx=k=>({done:tr3('مكتمل ✓','Completed ✓','Voltooid ✓'),now:tr3('تلعبه الآن','Playing now','Nu bezig'),prev:tr3('المستوى السابق','Previous level','Vorig niveau'),next:tr3('المستوى التالي','Next level','Volgend niveau'),play:tr3('العب','Play','Spelen'),again:tr3('العب مرة أخرى','Play again','Opnieuw spelen')})[k];
