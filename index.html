@@ -269,19 +269,14 @@ button:focus-visible,.nbtn:focus-visible,input:focus-visible,select:focus-visibl
 .lvinfo.slide{animation:lvin .22s var(--ease)}
 @keyframes lvin{from{opacity:0;transform:translateX(calc(var(--dir,1)*14px))}to{opacity:1;transform:none}}
 /* the levels as a grid of dots: one row per subject, one dot per level */
-.lvgrid{display:grid;gap:var(--sp-1);background:#ffffff06;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3)}
-.lvrow{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--cols,5),48px);align-items:center;gap:0 2px;border-radius:var(--r-sm)}
-.lvrow.cur{background:#e2ac460f}
-.lvrl{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft);text-align:start;padding-inline-start:4px;line-height:1.25}
-.lvrow.cur .lvrl{color:var(--gold)}
-.lvrl .ic{flex:none;width:18px;height:18px}
+.lvsubs{justify-content:center}.lvsubs .sub.chk .ic{width:16px;height:16px}
+.lvgrid{display:grid;grid-template-columns:repeat(5,48px);justify-content:center;gap:var(--sp-1) var(--sp-3);background:#ffffff06;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3)}
 .lvd{width:48px;height:48px;min-height:48px;padding:0;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer}
 .lvd i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 14px/1 var(--font-ui);font-style:normal;color:var(--gold);background:var(--bg-deep);border:2px solid var(--gold);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
 .lvd.done i{background:var(--gold);color:var(--gold-ink)}
 .lvd.lock{cursor:not-allowed}.lvd.lock i{border-color:#ffffff30;color:#ffffff55}
 .lvd.now i{box-shadow:0 0 0 4px #e2ac4633,0 0 12px #e2ac4688}
 .lvd.sel i{transform:scale(1.15);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold)}
-.lvgh{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--cols,5),44px);gap:0 2px;font-size:12px;color:var(--mut);text-align:center}
 .howto{width:min(100%,460px);text-align:start;background:#ffffff06;border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-2) var(--sp-3)}
 .howto summary{cursor:pointer;color:var(--gold);font-weight:600;min-height:32px;display:flex;align-items:center}
 .howto ul{margin-top:var(--sp-2)}
@@ -357,7 +352,7 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
 :root[data-theme=light] .lvd.lock i{border-color:#2b1e1033;color:#2b1e1055}
 :root[data-theme=light] .lvd.now i{box-shadow:0 0 0 4px #9a6a1226,0 0 10px #9a6a1255}
 :root[data-theme=light] .lvgrid,:root[data-theme=light] .lvcard,:root[data-theme=light] .howto,:root[data-theme=light] .ov>ul{background:#ffffffa0}
-:root[data-theme=light] .lvrow.cur{background:#9a6a1212}
+
 :root[data-theme=light] .toast{background:#fffaf0;color:var(--ink)}
 :root[data-theme=light] #hinttxt{color:var(--ink-soft)}
 </style></head><body>
@@ -390,7 +385,8 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
    <details class="howto"><summary data-t="howT"></summary><ul><li data-t="l1"></li><li data-t="l2"></li><li data-t="l3"></li><li data-t="l4"></li><li data-t="l5"></li></ul></details>
    <div class="lvnav" id="lvnav">
     <div class="lvcard"><button type="button" class="lvarr" data-step="-1"><span aria-hidden="true">‹</span></button><div class="lvinfo" id="lvinfo" aria-live="polite"></div><button type="button" class="lvarr" data-step="1"><span aria-hidden="true">›</span></button></div>
-    <div class="lvgrid" id="lv" role="grid"></div>
+    <div class="subs lvsubs" id="lvSubs" role="group"></div>
+    <div class="lvgrid" id="lv" role="group"></div>
     <p class="lvtip small" id="lvtip"></p>
    </div>
    <button class="pri" id="begin" data-t="begin"></button>
@@ -658,21 +654,23 @@ const qKey=()=>'nur-qdone-'+(player?.id||'anon');
 const qGet=()=>{try{return JSON.parse(localStorage.getItem(qKey()))||{}}catch(e){return {}}};
 const qSet=(sub,i)=>{const q=qGet();(q[sub]=q[sub]||{})[i]=1;try{localStorage.setItem(qKey(),JSON.stringify(q))}catch(e){}};
 const qDone=(sub,i)=>!!(qGet()[sub]||{})[i];
-const qSubs=()=>{const on=window.NUR_SETTINGS?.subjects;return SUBJ.filter(k=>!Array.isArray(on)||on.includes(k)||k===curSubj())};
+const allSubs=()=>{const on=window.NUR_SETTINGS?.subjects;return SUBJ.filter(k=>!Array.isArray(on)||on.includes(k)||k===curSubj())};
+/* the subjects the player has ticked above the grid; at least one always stays ticked */
+const qPick=()=>{let v=null;try{v=JSON.parse(localStorage.getItem('nur-qsubs'))}catch(e){}return Array.isArray(v)?v:null};
+const qSubs=()=>{const a=allSubs(),p=qPick(),f=p?a.filter(k=>p.includes(k)):a;return f.length?f:a};
 const nIn=sub=>window.NurPZ?.count(sub)||0;
 /* every level gets one number across all subjects (1 to 20), row by row */
-const gNum=(sub,i)=>{let n=0;for(const k of qSubs()){if(k===sub)return n+i+1;n+=nIn(k)}return i+1};const gTot=()=>qSubs().reduce((a,k)=>a+nIn(k),0);
+const gNum=(sub,i)=>{let n=0;for(const k of allSubs()){if(k===sub)return n+i+1;n+=nIn(k)}return i+1};const gTot=()=>allSubs().reduce((a,k)=>a+nIn(k),0);
 const lvName=(sub,i)=>sub===curSubj()?(storyLvl(i)?CH[i].name[L]:genLabel(i)):(NurPZ.name(sub,i)||'');
 const lvState=(i,sub=curSubj())=>gateReason(i)?'lock':qDone(sub,i)?'done':'open';
 function levels(){const t=T[L],cs=curSubj();if(!lvSub||!qSubs().includes(lvSub))lvSub=cs;const n=nIn(lvSub)||NLV();
  if(lvSel<0||lvSel>=n){lvSub=cs;lvSel=(gateReason(cur)||found[cur])?Math.max(0,allowedMax()):cur}
- const cols=Math.max(...qSubs().map(nIn),1),g=$('lv');g.style.setProperty('--cols',cols);
- g.setAttribute('aria-label',tr3('المستويات','Levels','Niveaus'));
- g.innerHTML=qSubs().map(sub=>`<div class="lvrow${sub===cs?' cur':''}" role="row" data-sub="${sub}"><span class="lvrl" role="rowheader">${ic(SUBIC[sub])}<span>${esc(t['s_'+sub])}</span></span>`+
-  [...Array(nIn(sub))].map((_,i)=>{const s=lvState(i,sub),on=sub===lvSub&&i===lvSel,now=sub===cs&&i===cur,
-   lab=`${t.lvlShort} ${gNum(sub,i)} · ${t['s_'+sub]} ${i+1} · ${lvName(sub,i)} · ${s==='lock'?t.locked:s==='done'?lvTx('done'):t.diff[LVD(i,sub)]}`;
-   return `<button type="button" role="gridcell" class="lvd ${s}${now?' now':''}${on?' sel':''}" data-s="${sub}" data-c="${i}" data-d="${LVD(i,sub)}" tabindex="${on?0:-1}" aria-label="${esc(lab)}"${s==='lock'?' aria-disabled="true"':''}${now?' aria-current="step"':''}${on?' aria-pressed="true"':''}><i>${gNum(sub,i)}</i></button>`}).join('')+'</div>').join('');
- lvCard();gdDraw();$('lvtip').textContent=tr3('المستويات العشرون كلها، كل صفّ لموضوع. اضغط على نقطة لاختيار مستوى، واضغطها مرة أخرى لتلعبه. النقطة الممتلئة مستوى أكملته، والحلقة مستوى لم تلعبه بعد.','All 20 levels, one row per subject. Tap a dot to choose a level, tap it again to play. Filled dots are finished, rings are still to play.','Alle 20 niveaus, één rij per onderwerp. Tik op een stip om een niveau te kiezen en nog eens om te spelen. Gevulde stippen zijn af, ringen moet je nog spelen.')}
+ const g=$('lv');g.setAttribute('aria-label',tr3('المستويات','Levels','Niveaus'));
+ const ps=qSubs();$('lvSubs').innerHTML=allSubs().map(k=>{const on=ps.includes(k);return `<button type="button" class="sub chk${on?' on':''}" data-sub="${k}" aria-pressed="${on}">${ic(on?'check':SUBIC[k])}<span>${esc(t['s_'+k])}</span></button>`}).join('');
+ g.innerHTML=ps.flatMap(sub=>[...Array(nIn(sub))].map((_,i)=>{const s=lvState(i,sub),on=sub===lvSub&&i===lvSel,now=sub===cs&&i===cur,
+   lab=`${t.lvlShort} ${gNum(sub,i)} · ${t['s_'+sub]} · ${lvName(sub,i)} · ${s==='lock'?t.locked:s==='done'?lvTx('done'):t.diff[LVD(i,sub)]}`;
+   return `<button type="button" class="lvd ${s}${now?' now':''}${on?' sel':''}" data-s="${sub}" data-c="${i}" data-d="${LVD(i,sub)}" tabindex="${on?0:-1}" aria-label="${esc(lab)}" title="${esc(t['s_'+sub]+' · '+lvName(sub,i))}"${s==='lock'?' aria-disabled="true"':''}${now?' aria-current="step"':''}${on?' aria-pressed="true"':''}><i>${gNum(sub,i)}</i></button>`})).join('');
+ lvCard();gdDraw();$('lvtip').textContent=tr3('اختر المواضيع من الأعلى. اضغط على نقطة لاختيار مستوى، واضغطها مرة أخرى لتلعبه. النقطة الممتلئة مستوى أكملته، والفارغة مستوى لم تلعبه بعد.','Tick the subjects you want above. Tap a dot to choose a level, tap it again to play. Filled dots are finished, empty ones are still open.','Vink hierboven de onderwerpen aan. Tik op een stip om een niveau te kiezen en nog eens om te spelen. Gevulde stippen zijn af, lege staan nog open.')}
 const lvTx=k=>({done:tr3('مكتمل ✓','Completed ✓','Voltooid ✓'),now:tr3('تلعبه الآن','Playing now','Nu bezig'),prev:tr3('المستوى السابق','Previous level','Vorig niveau'),next:tr3('المستوى التالي','Next level','Volgend niveau'),play:tr3('العب','Play','Spelen'),again:tr3('العب مرة أخرى','Play again','Opnieuw spelen')})[k];
 /* the order the arrows walk through: every level of every subject shown, row by row */
 const lvSeq=()=>qSubs().flatMap(sub=>[...Array(nIn(sub))].map((_,i)=>[sub,i]));
@@ -737,11 +735,12 @@ $('gdiff').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{local
 addEventListener('nur-settings',()=>{gdDraw()});
 $('begin').onclick=()=>lvPlay(lvSel<0?Math.max(0,allowedMax()):lvSel);
 $('lv').onclick=e=>{const b=e.target.closest('.lvd');if(!b)return;const i=+b.dataset.c,sub=b.dataset.s;if(i===lvSel&&sub===lvSub)lvPlay(i,sub);else lvPick(i,false,sub)};
-$('lv').onkeydown=e=>{const rtl=document.documentElement.dir==='rtl',k=e.key,subs=qSubs(),r=subs.indexOf(lvSub);let i=null,sub=lvSub;
- if(k==='ArrowRight')i=lvSel+(rtl?-1:1);else if(k==='ArrowLeft')i=lvSel+(rtl?1:-1);else if(k==='Home')i=0;else if(k==='End')i=nIn(lvSub)-1;
- else if(k==='ArrowUp'||k==='ArrowDown'){sub=subs[r+(k==='ArrowUp'?-1:1)];if(!sub)return;i=Math.min(lvSel,nIn(sub)-1)}
+$('lv').onkeydown=e=>{const rtl=document.documentElement.dir==='rtl',k=e.key,q=lvSeq(),at=q.findIndex(([a,b])=>a===lvSub&&b===lvSel);let d=null;
+ if(k==='ArrowRight')d=rtl?-1:1;else if(k==='ArrowLeft')d=rtl?1:-1;else if(k==='ArrowUp')d=-5;else if(k==='ArrowDown')d=5;else if(k==='Home')d=-at;else if(k==='End')d=q.length-1-at;
  else if(k==='Enter'||k===' '){e.preventDefault();lvPlay(lvSel);return}
- if(i===null)return;e.preventDefault();lvPick(i,true,sub)};
+ if(d===null)return;e.preventDefault();const n=q[Math.max(0,Math.min(q.length-1,at+d))];if(n)lvPick(n[1],true,n[0])};
+$('lvSubs').onclick=e=>{const b=e.target.closest('.sub');if(!b)return;let p=qSubs();const k=b.dataset.sub;p=p.includes(k)?p.filter(x=>x!==k):[...p,k];if(!p.length)return SFX.play('nope');
+ try{localStorage.setItem('nur-qsubs',JSON.stringify(p))}catch(x){}SFX.play('tap');if(!p.includes(lvSub)){lvSub=p[0];lvSel=0}levels()};
 document.querySelectorAll('#lvnav .lvarr').forEach(b=>b.onclick=()=>lvStep(+b.dataset.step));
 {let sx=null,sy=0;const nav=document.querySelector('#lvnav .lvcard');
  nav.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;sx=e.clientX;sy=e.clientY});
