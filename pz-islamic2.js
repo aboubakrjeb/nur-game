@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 if(!window.NurPZ||!NurPZ.kit||!NurPZ.kit.person)return;
-const {T3,AR,arch,star8,TE,f1,SRC,stars,person,stream,trail,label,date,glow,hills,INK}=NurPZ.kit;
+const {T3,AR,arch,star8,TE,f1,SRC,stars,person,stream,trail,label,date,glow,hills,INK,coin}=NurPZ.kit;
 const S={};
 
 /* =====================================================================
@@ -355,6 +355,94 @@ S.i_hj_muzd={label:T3('مزدلفة ليلًا','Muzdalifa at night','Muzdalifa 
 S.i_hj_mina2={label:T3('منى يوم النحر','Minā on the day of sacrifice','Minā op de dag van het offer'),art:(c,x)=>placeArt('mina2',x.on),ports:[{e:'t',at:150,k:'hajj'}],sink:1};
 S.i_hj_kaaba={label:T3('المسجد الحرام','The Sacred Mosque','De Heilige Moskee'),art:`<rect width="300" height="300" fill="url(#pzday)"/><rect y="200" width="300" height="100" fill="#e9e4d6"/><rect x="110" y="110" width="80" height="90" fill="#14110f"/><rect x="110" y="130" width="80" height="10" fill="#c9a040"/>${AR(150,60,20,'طَوَافُ الإِفَاضَةِ بَعْدَ مِنًى','#0b1430','text-anchor="middle"')}`,ports:[{e:'l',at:150,k:'hajj'},{e:'t',at:150,k:'hajj'}],sink:1};
 
+/* =====================================================================
+   21 · The rider greets the walker, the walker greets the sitter, the few greet the many (Bukhari 6232)
+   ===================================================================== */
+NurPZ.kinds({slR:'#7fe0c9',slW:'#7fe0c9',slQ:'#7fe0c9'});
+const SLbub=(x,y,w,t,col)=>`<rect x="${x-w/2}" y="${y-26}" width="${w}" height="38" rx="14" fill="${col}"/>${AR(x,y,15,t,'#2a1d14','text-anchor="middle"')}`;
+const slBg=on=>`<rect width="300" height="300" fill="url(#pzday)"/>${on?glow(150,160,140,.5):''}<rect y="240" width="300" height="60" fill="url(#pzsand)"/>`;
+const camel=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-60,0V-40M-30,0V-40M30,0V-40M55,0V-40" stroke="#9a6a3a" stroke-width="8"/><path d="M-70,-40C-70,-70 -40,-90 -20,-70C-5,-95 30,-95 40,-60L60,-60C70,-90 80,-110 95,-108C105,-106 100,-92 90,-90L72,-40Z" fill="#c08a4a"/></g>`;
+S.i_sl_rider={label:T3('راكب','A rider','Een ruiter'),art:`${slBg(1)}${camel(130,250)}${person(140,180,.9,'#1d3f86',{mood:'glad'})}${SLbub(90,60,150,'السَّلَامُ عَلَيْكُمْ','#fff6dc')}${AR(150,286,16,'الرَّاكِبُ','#5a3a10','text-anchor="middle"')}`,src:['slR'],ports:[{e:'l',at:150,k:'slR'}]};
+const walkerArt=(on,g)=>`${slBg(on)}${person(150,250,1.3,'#3f7a3a',{mood:on?'glad':''})}<path d="M186,250L196,150" stroke="#6a4a2a" stroke-width="5"/>${[0,1,2].map(i=>`<path d="M${200+i*12},${200+i*14}h22" stroke="#fff" stroke-width="3" opacity=".7"/>`).join('')}${on?SLbub(90,70,150,'وَعَلَيْكُمُ السَّلَامُ','#dff4ea'):''}${g?SLbub(80,118,150,'السَّلَامُ عَلَيْكُمْ','#fff6dc'):''}${AR(150,286,16,'المَاشِي','#5a3a10','text-anchor="middle"')}`;
+S.i_sl_walker={label:T3('ماشٍ','Someone walking','Iemand die loopt'),art:walkerArt(0,0),ports:[{e:'r',at:150,k:'slR'}],power:[{k:'slR',to:'i_sl_walkerOn'}]};
+S.i_sl_walkerOn={label:T3('ردّ السلام ثم سلّم على القاعد','He returned the greeting, then greets the one sitting','Hij beantwoordde de groet en groet nu wie zit'),art:walkerArt(1,1),ports:[{e:'r',at:150,k:'slR'},{e:'l',at:150,k:'slW'}],src:['slW']};
+const sitterArt=on=>`${slBg(on)}<rect x="70" y="230" width="160" height="16" rx="4" fill="#a0503a"/><g transform="translate(150 240) scale(1.3)"><path d="M-30,0C-30,-20 -22,-38 0,-40C22,-38 30,-20 30,0Z" fill="#7a2a4a"/><circle cx="0" cy="-54" r="13" fill="#c98f62"/><path d="M-14,-56C-14,-74 14,-74 14,-56C9,-63 -9,-63 -14,-56Z" fill="#f4f1ea"/><circle cx="-4.5" cy="-53" r="1.4" fill="#2a1d14"/><circle cx="4.5" cy="-53" r="1.4" fill="#2a1d14"/><path d="M-5,-47c2,${on?4:0} 8,${on?4:0} 10,0" stroke="#2a1d14" stroke-width="1.6" fill="none"/></g>${on?SLbub(150,90,150,'وَعَلَيْكُمُ السَّلَامُ','#dff4ea'):''}${AR(150,286,16,'القَاعِدُ','#5a3a10','text-anchor="middle"')}`;
+S.i_sl_sitter={label:T3('قاعد','Someone sitting','Iemand die zit'),art:sitterArt(0),ports:[{e:'r',at:150,k:'slW'}],sink:1,power:[{k:'slW',to:'i_sl_sitterOn'}]};
+S.i_sl_sitterOn={label:T3('ردّ القاعد السلام','The one sitting returned the greeting','Wie zit beantwoordde de groet'),art:sitterArt(1),ports:[{e:'r',at:150,k:'slW'}],sink:1};
+S.i_sl_few={label:T3('اثنان','Two people','Twee mensen'),art:`${slBg(1)}${person(120,250,1.1,'#b8542e',{mood:'glad'})}${person(185,250,1.1,'#147a72',{mood:'glad'})}${SLbub(150,70,150,'السَّلَامُ عَلَيْكُمْ','#fff6dc')}${AR(150,286,16,'القَلِيلُ','#5a3a10','text-anchor="middle"')}`,src:['slQ'],ports:[{e:'l',at:150,k:'slQ'}]};
+const manyArt=on=>`${slBg(on)}${[50,100,150,200,250].map((x,i)=>person(x,250,.8,['#3f7a3a','#7a2a4a','#1d3f86','#8a6a3a','#5a4a7a'][i],{mood:on?'glad':''})).join('')}${on?SLbub(150,70,170,'وَعَلَيْكُمُ السَّلَامُ','#dff4ea'):''}${AR(150,286,16,'الكَثِيرُ','#5a3a10','text-anchor="middle"')}`;
+S.i_sl_many={label:T3('جماعة كبيرة','A big group','Een grote groep'),art:manyArt(0),ports:[{e:'r',at:150,k:'slQ'}],sink:1,power:[{k:'slQ',to:'i_sl_manyOn'}]};
+S.i_sl_manyOn={label:T3('ردّوا السلام','They returned the greeting','Ze beantwoordden de groet'),art:manyArt(1),ports:[{e:'r',at:150,k:'slQ'}],sink:1};
+
+/* =====================================================================
+   22 · When one of you sneezes: al-ḥamdu lillāh, yarḥamuka llāh, yahdīkumu llāh (Bukhari 6224)
+   The words pass from one to the next: each answer only comes after the one before it.
+   ===================================================================== */
+NurPZ.kinds({at0:'#fff1c4',at1:'#fff1c4',at2:'#fff1c4',at3:'#fff1c4'});
+const AT4=k=>[{e:'l',at:150,k},{e:'r',at:150,k},{e:'t',at:150,k},{e:'b',at:150,k}];
+const atBg=on=>`<rect width="300" height="300" fill="${on?'#f2e2bc':'url(#pzwall)'}"/>${on?glow(150,150,140,.45):''}<rect y="250" width="300" height="50" fill="#cdb98f"/>`;
+const atSay=(who,t,on)=>`${atBg(on)}${person(who?200:100,250,1.3,who?'#3f7a3a':'#1d3f86',{mood:on?'glad':''})}<rect x="${who?30:110}" y="70" width="170" height="54" rx="18" fill="${on?'#fff6dc':'#f4ead2'}"/><path d="M${who?170:140},124l${who?14:-14},22l${who?-2:18},-22Z" fill="${on?'#fff6dc':'#f4ead2'}"/>${AR(who?115:195,106,19,t,on?'#147a72':'#5a3a10','text-anchor="middle"')}${AR(150,288,14,who?'أَخُوهُ':'العَاطِسُ','#5a3a10','text-anchor="middle"')}`;
+S.i_at_sneeze={label:T3('عطس الولد','The boy sneezed','De jongen niesde'),art:`${atBg(1)}${person(150,250,1.6,'#1d3f86')}<path d="M175,140l40,-14M178,150l44,0M175,160l40,14" stroke="#9fd3ff" stroke-width="4" stroke-linecap="round"/>${AR(150,60,24,'هَاتْشِي!','#1d3f86','text-anchor="middle"')}`,src:['at0'],ports:AT4('at0')};
+const ATP=[['h','الحَمْدُ لِلَّهِ',0,T3('العاطس: الحمد لله','The sneezer: al-ḥamdu lillāh','De niezer: al-ḥamdu lillāh')],['r','يَرْحَمُكَ اللَّهُ',1,T3('أخوه: يرحمك الله','His brother: yarḥamuka llāh','Zijn broer: yarḥamuka llāh')],['y','يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ',0,T3('العاطس: يهديكم الله ويصلح بالكم','The sneezer: yahdīkumu llāh wa yuṣliḥu bālakum','De niezer: yahdīkumu llāh wa yuṣliḥu bālakum')]];
+ATP.forEach(([k,t,who,lab],i)=>{const a='at'+i,b='at'+(i+1);
+ S['i_at_'+k]={label:lab,art:atSay(who,t,0),ports:AT4(a),sink:1,power:[{k:a,to:'i_at_'+k+'On'}]};
+ S['i_at_'+k+'On']={label:lab,art:atSay(who,t,1),ports:[...AT4(a),...AT4(b)],src:[b]}});
+S.i_at_x={label:T3('كلمة ليست في الحديث','A word that is not in the hadith','Een woord dat niet in de hadith staat'),art:atSay(1,'لَا شَيْءَ… يَسْكُتُ',0),ports:[]};
+const atEnd=on=>`${atBg(on)}${person(100,250,1.2,'#1d3f86',{mood:on?'glad':''})}${person(200,250,1.2,'#3f7a3a',{mood:on?'glad':''})}${on?`<path d="M150,120c-14,-12 -26,-22 -26,-32c0,-12 18,-14 26,-2c8,-12 26,-10 26,2c0,10 -12,20 -26,32Z" fill="#d0546a"/>`:''}${AR(150,60,20,on?'أُخُوَّةٌ وَدُعَاءٌ':'…','#5a3a10','text-anchor="middle"')}`;
+S.i_at_end={label:T3('الأخوان','The two brothers','De twee broers'),art:atEnd(0),ports:AT4('at3'),sink:1,power:[{k:'at3',to:'i_at_endOn'}]};
+S.i_at_endOn={label:T3('دعا كلّ منهما للآخر','Each prayed for the other','Elk bad voor de ander'),art:atEnd(1),ports:AT4('at3'),sink:1};
+
+/* =====================================================================
+   23 · On the day of ʿĪd he went by one road and came back by another (Bukhari 986)
+   ===================================================================== */
+NurPZ.kinds({edG:'#ffd98a',edR:'#9fd3ff'});
+const edBg=`<rect width="300" height="300" fill="#d8c08a"/>${[[40,40],[250,60],[60,250],[240,240]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="#7a9a4a"/>`).join('')}`;
+const edSeg={l:'M0,150H150',r:'M150,150H300',t:'M150,0V150',b:'M150,150V300'};
+const edRoad=(es,go)=>`${edBg}${es.map(e=>`<path d="${edSeg[e]}" stroke="${go?'#efd9a0':'#b9d8ea'}" stroke-width="70" stroke-linecap="round"/>`).join('')}${es.map(e=>`<path d="${edSeg[e]}" stroke="${go?'#c9a050':'#5a8ab0'}" stroke-width="4" stroke-dasharray="10 12"/>`).join('')}${AR(150,156,16,go?'ذَهَابًا':'رُجُوعًا',go?'#7a5a1a':'#1d4a7a','text-anchor="middle"')}`;
+const EDT={gV:[['t','b'],1],gC:[['b','r'],1],gH:[['l','r'],1],rV:[['t','b'],0],rC:[['t','l'],0],rH:[['l','r'],0]};
+for(const k in EDT){const [es,go]=EDT[k];S['i_ed_'+k]={label:go?T3('طريق الذهاب','The road there','De weg erheen'):T3('طريق الرجوع','The road back','De weg terug'),art:edRoad(es,go),ports:es.map(e=>({e,at:150,k:go?'edG':'edR'}))}}
+const edHome=on=>`${edBg}<path d="M150,0V110" stroke="#efd9a0" stroke-width="70"/><path d="M190,150H300" stroke="#b9d8ea" stroke-width="70"/><rect x="70" y="140" width="140" height="110" fill="#efe2c2"/><path d="M60,140L140,80L220,140Z" fill="#b8542e"/><path d="${arch(120,180,40,250)}" fill="#6f4228"/>${on?[90,150,210].map((x,i)=>person(x,290,.55,['#1d3f86','#7a2a4a','#3f7a3a'][i],{mood:'glad'})).join('')+glow(150,180,120,.5):''}${AR(150,74,16,on?'عِيدٌ مُبَارَكٌ':'البَيْتُ','#5a3a10','text-anchor="middle"')}`;
+S.i_ed_home={label:T3('البيت صباح العيد','Home on the morning of ʿĪd','Thuis op de ochtend van ʿĪd'),art:edHome(0),src:['edG'],ports:[{e:'t',at:150,k:'edG'},{e:'r',at:150,k:'edR'}],power:[{k:'edR',to:'i_ed_homeOn'}]};
+S.i_ed_homeOn={label:T3('رجعوا من طريق آخر','They came back by another road','Ze kwamen terug via een andere weg'),art:edHome(1),src:['edG'],ports:[{e:'t',at:150,k:'edG'},{e:'r',at:150,k:'edR'}]};
+const edMus=on=>`${edBg}<path d="M0,150H110" stroke="#efd9a0" stroke-width="70"/><path d="M150,190V300" stroke="#b9d8ea" stroke-width="70"/><rect x="90" y="60" width="180" height="110" fill="${on?'#f6eccc':'#e8dcc0'}" stroke="#b8a070" stroke-width="3"/><rect x="230" y="20" width="20" height="60" fill="#e8dcc0" stroke="#b8a070" stroke-width="3"/>${on?[120,160,200,240].map(x=>person(x,166,.5,'#f4f1ea')).join('')+glow(180,110,100,.5):''}${AR(180,200,16,'المُصَلَّى','#5a3a10','text-anchor="middle"')}`;
+S.i_ed_msl={label:T3('مصلّى العيد','The ʿĪd prayer ground','Het ʿĪd-gebedsveld'),art:edMus(0),ports:[{e:'l',at:150,k:'edG'},{e:'b',at:150,k:'edR'}],sink:1,power:[{k:'edG',to:'i_ed_mslOn'}]};
+S.i_ed_mslOn={label:T3('صلّوا العيد','They prayed the ʿĪd prayer','Ze baden het ʿĪd-gebed'),art:edMus(1),ports:[{e:'l',at:150,k:'edG'},{e:'b',at:150,k:'edR'}],src:['edR']};
+
+/* =====================================================================
+   24 · Whoever forgets and eats or drinks, let him complete his fast (Bukhari 1933)
+   ===================================================================== */
+NurPZ.kinds({sawm:'#ffd98a'});
+const nsT=(sky,sun,lab,extra,on)=>`<rect width="300" height="300" fill="url(#${sky})"/>${sun}${on?glow(150,160,140,.35):''}<rect y="250" width="300" height="50" fill="url(#pzsand)"/>${extra}${AR(150,40,18,lab,'#fff6dc','text-anchor="middle" stroke="#0b1430" stroke-width="3" paint-order="stroke"')}`;
+const nsBoy=(m)=>person(150,250,1.3,'#1d3f86',{mood:m});
+S.i_ns_fajr={label:T3('الفجر: نوى الصيام','Dawn: he intends to fast','Dageraad: hij neemt zich voor te vasten'),art:nsT('pzdawn','',' الفَجْرُ: بَدَأَ الصَّوْمُ',nsBoy('glad')+`<path d="M0,250Q150,220 300,250" fill="#ffb070" opacity=".5"/>`,1),src:['sawm'],ports:[{e:'l',at:150,k:'sawm'}]};
+const NSD=[[T3('نسي فشرب… ثم تذكّر!','He forgot and drank… then remembered!','Hij vergat het en dronk… toen herinnerde hij het zich!'),'نَسِيَ فَشَرِبَ… ثُمَّ تَذَكَّرَ!',`<rect x="186" y="170" width="24" height="34" rx="4" fill="#9fd3ff" stroke="#3a6a8a" stroke-width="2"/><circle cx="110" cy="90" r="26" fill="#fff6dc"/>${AR(110,100,30,'!','#b8542e','text-anchor="middle"')}`,''],
+ [T3('أتمّ صومه','He completed his fast','Hij maakte zijn vasten af'),'فَلْيُتِمَّ صَوْمَهُ',`<rect x="216" y="230" width="24" height="20" rx="4" fill="#9fd3ff" stroke="#3a6a8a" stroke-width="2"/>`,'glad'],
+ [T3('ظنّ أن صومه بطل فأكل','He thought his fast was broken and ate','Hij dacht dat zijn vasten verbroken was en at'),'ظَنَّ أَنَّ صَوْمَهُ بَطَلَ فَأَكَلَ',`<ellipse cx="200" cy="230" rx="40" ry="12" fill="#b8892f"/>${[184,200,216].map(x=>date(x,222,1.2)).join('')}`,'sad']];
+NSD.forEach(([lab,w,ex,m],i)=>{S['i_ns_d'+i]={label:lab,art:(c,x)=>nsT('pzday',`<circle cx="230" cy="80" r="26" fill="#ffe38a"/>`,w,nsBoy(m)+ex,i===1&&x.on),ports:[{e:'l',at:150,k:'sawm'},{e:'r',at:150,k:'sawm'}],...(i===1?{}:{sink:1}),tap:[{x:150,y:160,r:130,set:'i_ns_d'+((i+1)%3)}]}});
+S.i_ns_asr={label:T3('العصر: ما زال صائمًا','Afternoon: still fasting','Middag: nog steeds aan het vasten'),art:(c,x)=>nsT('pzdusk',`<circle cx="70" cy="150" r="24" fill="#ffd08a"/>`,'العَصْرُ: مَا زَالَ صَائِمًا',nsBoy(x.on?'glad':''),x.on),ports:[{e:'l',at:150,k:'sawm'},{e:'r',at:150,k:'sawm'}]};
+const nsMag=on=>nsT('pzdusk',`<circle cx="60" cy="250" r="28" fill="#ff9a5a"/>`,on?'المَغْرِبُ: أَفْطَرَ صَائِمًا':'المَغْرِبُ',nsBoy(on?'glad':'')+(on?`<ellipse cx="220" cy="240" rx="40" ry="10" fill="#b8892f"/>${[204,220,236].map(x=>date(x,232,1.2)).join('')}`:''),on);
+S.i_ns_mag={label:T3('المغرب','Sunset','Zonsondergang'),art:nsMag(0),ports:[{e:'r',at:150,k:'sawm'}],sink:1,power:[{k:'sawm',to:'i_ns_magOn'}]};
+S.i_ns_magOn={label:T3('أفطر وقد تمّ صومه','He breaks his fast, and his fast is complete','Hij breekt zijn vasten, en zijn vasten is compleet'),art:nsMag(1),ports:[{e:'r',at:150,k:'sawm'}],sink:1};
+
+/* =====================================================================
+   25 · Zakat is only for eight kinds of people (9:60)
+   ===================================================================== */
+const ZK={
+ fuqara:['لِلْفُقَرَاءِ',T3('الفقراء','The poor','De armen'),1,`${person(150,240,1.2,'#8a7a6a',{mood:'sad'})}<path d="M126,220h20v10h-20Z" fill="#a08a6a"/>`],
+ masakin:['وَالْمَسَاكِينِ',T3('المساكين','The needy','De behoeftigen'),1,`${person(120,240,1.1,'#6a5a4a',{mood:'sad'})}${person(185,240,.7,'#7a6a5a',{mood:'sad'})}<ellipse cx="150" cy="242" rx="26" ry="6" fill="#8a6a4a"/>`],
+ amilin:['وَالْعَامِلِينَ عَلَيْهَا',T3('العاملون عليها','Those who collect it','Wie haar inzamelen'),1,`${person(130,240,1.1,'#147a72')}<rect x="160" y="190" width="60" height="44" rx="6" fill="#f6ecd2" stroke="#7a5a2a" stroke-width="2"/><path d="M168,202h44M168,214h44M168,226h30" stroke="#7a5a2a" stroke-width="2"/>`],
+ muallafa:['وَالْمُؤَلَّفَةِ قُلُوبُهُمْ',T3('من تُؤلَّف قلوبهم','Those whose hearts are being brought together','Wier harten worden samengebracht'),1,`${person(110,240,1,'#1d3f86',{mood:'glad'})}${person(190,240,1,'#b8542e',{mood:'glad'})}<path d="M150,150c-10,-9 -20,-16 -20,-24c0,-9 14,-11 20,-2c6,-9 20,-7 20,2c0,8 -10,15 -20,24Z" fill="#d0546a"/>`],
+ riqab:['وَفِي الرِّقَابِ',T3('تحرير الرقاب','Freeing captives','Gevangenen bevrijden'),1,`${person(150,240,1.1,'#6a5a4a',{mood:'glad'})}<path d="M100,200a16,10 0 1 0 1,0M200,200a16,10 0 1 0 1,0" stroke="#7a7a7a" stroke-width="5" fill="none"/><path d="M118,200l-10,-10M182,200l10,-10" stroke="#7a7a7a" stroke-width="5"/>`],
+ gharimin:['وَالْغَارِمِينَ',T3('المدينون','Those in debt','Wie schulden heeft'),1,`${person(130,240,1.1,'#7a4a2a',{mood:'sad'})}<rect x="170" y="150" width="70" height="80" fill="#f6ecd2" stroke="#7a5a2a" stroke-width="2"/>${AR(205,200,16,'دَيْنٌ','#8a3a1a','text-anchor="middle"')}`],
+ sabil:['وَفِي سَبِيلِ اللَّهِ',T3('في سبيل الله','In the cause of Allah','Op de weg van Allah'),1,`<path d="M60,240L150,120L240,240Z" fill="#e8dcc0"/><path d="M150,120V90" stroke="#6a4a2a" stroke-width="3"/><path d="M150,90h30l-8,8l8,8h-30Z" fill="#147a72"/>`],
+ ibn:['وَابْنِ السَّبِيلِ',T3('ابن السبيل: مسافر انقطع به الطريق','The stranded traveller','De gestrande reiziger'),1,`${person(150,240,1.1,'#8a6a3a',{mood:'sad'})}<path d="M186,240L196,150" stroke="#6a4a2a" stroke-width="5"/><ellipse cx="100" cy="232" rx="22" ry="14" fill="#a08a6a"/><path d="M0,250H300" stroke="#cdb98f" stroke-width="8" stroke-dasharray="20 14"/>`],
+ ghani:['غَنِيٌّ',T3('رجل غنيّ','A rich man','Een rijke man'),0,`${person(150,240,1.2,'#5a2a7a',{mood:'glad'})}${[100,200,120,180].map((x,i)=>coin(x,i<2?220:180,14)).join('')}`],
+ qasr:['قَصْرٌ لِصَاحِبِ المَالِ',T3('قصر لصاحب المال نفسه','A palace for the owner of the wealth himself','Een paleis voor de eigenaar van het geld zelf'),0,`<rect x="70" y="130" width="160" height="110" fill="#efe2c2"/>${[70,110,150,190,230].map(x=>`<rect x="${x-10}" y="118" width="20" height="14" fill="#efe2c2"/>`).join('')}<path d="${arch(130,180,40,240)}" fill="#6f4228"/><circle cx="150" cy="110" r="10" fill="#e2ac46"/>`]};
+const zkArt=(w,a,given,ok)=>`<rect width="300" height="300" fill="${given?(ok?'#f2e2bc':'#e8cfc0'):'url(#pzwall)'}"/>${given&&ok?glow(150,170,140,.5):''}<rect y="240" width="300" height="60" fill="#cdb98f"/>${a}${AR(150,54,20,w,'#2a1d14','text-anchor="middle"')}${given?coin(250,60,22):''}`;
+for(const k in ZK){const [w,lab,ok,a]=ZK[k];
+ S['i_zk_'+k]={label:lab,art:zkArt(w,a,0,ok),tap:[{x:150,y:160,r:130,set:'i_zk_'+k+'G'}]};
+ S['i_zk_'+k+'G']={label:lab,art:zkArt(w,a,1,ok),tap:[{x:150,y:160,r:130,set:'i_zk_'+k}]}}
+
 NurPZ.scenes(S);
 NurPZ.add({id:'islamic-worship',subject:'islamic',start:5,
  title:T3('عبادة بين يديك','Worship in your hands','Aanbidding in je handen'),
@@ -586,6 +674,84 @@ NurPZ.add({id:'islamic-worship',subject:'islamic',start:5,
    p:T3('سرتَ مع الحجّاج: من منى يوم الثامن إلى عرفات يوم التاسع، ووقفوا يدعون حتى غربت الشمس، ثم أفاضوا إلى مزدلفة وهي المشعر الحرام فباتوا بها، ثم رجعوا إلى منى يوم النحر لرمي جمرة العقبة. وطواف الإفاضة بالبيت يأتي بعد ذلك، لا قبل عرفات.',
     'You travelled with the pilgrims: from Minā on the eighth day to ʿArafāt on the ninth, where they stood in prayer until sunset, then moved on to Muzdalifa, al-Mashʿar al-Ḥarām, to spend the night, then back to Minā on the day of sacrifice to throw at Jamrat al-ʿAqaba. The ṭawāf al-ifāḍa at the Kaaba comes after that, not before ʿArafāt.',
     'Je reisde met de pelgrims: van Minā op de achtste dag naar ʿArafāt op de negende, waar ze in gebed stonden tot zonsondergang, dan verder naar Muzdalifa, al-Mashʿar al-Ḥarām, om er de nacht door te brengen, en terug naar Minā op de dag van het offer om te werpen bij Jamrat al-ʿAqaba. De ṭawāf al-ifāḍa bij de Kaaba komt daarna, niet vóór ʿArafāt.'),
-   src:SRC('القرآن 2:198–199','Qur’an 2:198–199','Koran 2:198–199')}}
+   src:SRC('القرآن 2:198–199','Qur’an 2:198–199','Koran 2:198–199')}},
+{id:'salam',grid:[2,3],par:3,diff:1,reveal:'سلام',
+  title:T3('يسلّم الراكب على الماشي','The rider greets the walker','De ruiter groet wie loopt'),
+  cards:[{id:'rider',scene:'i_sl_rider',at:0},{id:'many',scene:'i_sl_many',at:1},{id:'sitter',scene:'i_sl_sitter',at:2},{id:'walker',scene:'i_sl_walker',at:3},{id:'few',scene:'i_sl_few',at:5}],
+  goal:{scene:{walker:'i_sl_walkerOn',sitter:'i_sl_sitterOn',many:'i_sl_manyOn'}},keep:['rider','walker','sitter','few','many'],
+  sol:[['move','rider',2],['move','walker',1],['move','many',4]],
+  hint:T3('السلام يبدأ من اليمين ويمضي إلى اليسار. من يبدأ بالسلام؟ الراكب يسلّم على الماشي، والماشي على القاعد، والقليل على الكثير. رتّبهم حتى يُردّ كل سلام.',
+   'The greeting starts on the right and goes to the left. Who greets first? The rider greets the one walking, the walker greets the one sitting, and the few greet the many. Arrange them so every greeting is returned.',
+   'De groet begint rechts en gaat naar links. Wie groet eerst? De ruiter groet wie loopt, wie loopt groet wie zit, en de kleine groep groet de grote. Zet ze zo dat elke groet beantwoord wordt.'),
+  learn:{h:T3('من يبدأ بالسلام؟','Who greets first?','Wie groet eerst?'),
+   ar:'يُسَلِّمُ الرَّاكِبُ عَلَى الْمَاشِي، وَالْمَاشِي عَلَى الْقَاعِدِ، وَالْقَلِيلُ عَلَى الْكَثِيرِ',key:'يُسَلِّمُ الرَّاكِبُ عَلَى الْمَاشِي',
+   tr:T3('','“The rider greets the one walking, the one walking greets the one sitting, and the few greet the many.”','“De ruiter groet wie loopt, wie loopt groet wie zit, en de kleine groep groet de grote.”'),
+   p:T3('رتّبتَ السلام كما علّمنا النبي ﷺ: الراكب أعلى وأسرع فيبدأ هو، والماشي يأتي إلى القاعد فيسلّم عليه، والقليل يسلّمون على الكثير. فإذا سُلِّم عليك فردّ السلام. وهكذا ينتشر السلام بين الناس بلا تكبّر.',
+    'You arranged the greeting the way the Prophet ﷺ taught: the rider is higher and faster, so he starts; the walker comes to the one sitting, so he greets him; and the few greet the many. When someone greets you, return the greeting. That is how peace spreads between people, without pride.',
+    'Je zette de groet in de volgorde die de Profeet ﷺ leerde: de ruiter zit hoger en gaat sneller, dus hij begint; wie loopt komt bij wie zit, dus hij groet hem; en de kleine groep groet de grote. Als iemand jou groet, groet dan terug. Zo verspreidt vrede zich tussen mensen, zonder hoogmoed.'),
+   src:SRC('صحيح البخاري 6232، عن أبي هريرة','Sahih al-Bukhari 6232, narrated by Abū Hurayra','Sahih al-Bukhari 6232, overgeleverd door Abū Hurayra')}},
+ {id:'atas',grid:[2,3],par:2,diff:1,reveal:'حمد',
+  title:T3('إذا عطس أحدكم','When one of you sneezes','Als een van jullie niest'),
+  cards:[{id:'sneeze',scene:'i_at_sneeze',at:2},{id:'h',scene:'i_at_h',at:4},{id:'r',scene:'i_at_r',at:3},{id:'y',scene:'i_at_y',at:1},{id:'x',scene:'i_at_x',at:5},{id:'end',scene:'i_at_end',at:0}],
+  goal:{scene:{h:'i_at_hOn',r:'i_at_rOn',y:'i_at_yOn',end:'i_at_endOn'}},keep:['sneeze','h','r','y','end'],
+  sol:[['move','h',5],['move','r',4]],
+  hint:T3('كل كلمة تأتي بعد التي قبلها: العاطس يحمد الله أوّلًا، ثم يدعو له أخوه، ثم يردّ العاطس بالدعاء. اجعل كل كلمة بجانب التي قبلها حتى تصل إلى الأخوين.',
+   'Each phrase comes after the one before it: the sneezer praises Allah first, then his brother prays for him, then the sneezer answers with a prayer. Put each phrase next to the one before it until the words reach the two brothers.',
+   'Elke zin komt na de vorige: de niezer prijst eerst Allah, dan bidt zijn broer voor hem, dan antwoordt de niezer met een gebed. Zet elke zin naast de vorige tot de woorden de twee broers bereiken.'),
+  learn:{h:T3('آداب العطاس','What to say when you sneeze','Wat je zegt als je niest'),
+   ar:'إِذَا عَطَسَ أَحَدُكُمْ فَلْيَقُلِ الْحَمْدُ لِلَّهِ، وَلْيَقُلْ لَهُ أَخُوهُ أَوْ صَاحِبُهُ يَرْحَمُكَ اللَّهُ، فَإِذَا قَالَ لَهُ يَرْحَمُكَ اللَّهُ فَلْيَقُلْ يَهْدِيكُمُ اللَّهُ وَيُصْلِحُ بَالَكُمْ',key:'الْحَمْدُ لِلَّهِ · يَرْحَمُكَ اللَّهُ',
+   tr:T3('','“When one of you sneezes, let him say: al-ḥamdu lillāh (praise be to Allah). And let his brother or companion say to him: yarḥamuka llāh (may Allah have mercy on you). When he says yarḥamuka llāh, let him answer: yahdīkumu llāh wa yuṣliḥu bālakum (may Allah guide you and set your affairs right).”','“Als een van jullie niest, laat hij zeggen: al-ḥamdu lillāh (alle lof is voor Allah). En laat zijn broer of metgezel tegen hem zeggen: yarḥamuka llāh (moge Allah je genadig zijn). Als hij yarḥamuka llāh zegt, laat hij antwoorden: yahdīkumu llāh wa yuṣliḥu bālakum (moge Allah je leiden en je zaken goed maken).”'),
+   p:T3('صارت العطسة الصغيرة ثلاث كلمات طيّبة: حمدٌ لله، ثم دعاء بالرحمة، ثم دعاء بالهداية وصلاح الحال. فلا يمرّ شيء في يوم المسلم بلا ذكر، حتى العطاس، ويخرج الأخوان وكلٌّ منهما قد دعا للآخر.',
+    'A small sneeze became three good words: praise for Allah, then a prayer for mercy, then a prayer for guidance and a good life. Nothing in a Muslim’s day passes without remembering Allah, not even a sneeze, and the two brothers part with each having prayed for the other.',
+    'Een kleine nies werd drie goede woorden: lof voor Allah, dan een gebed om genade, dan een gebed om leiding en een goed leven. Niets in de dag van een moslim gaat voorbij zonder Allah te gedenken, zelfs een nies niet, en de twee broers gaan uiteen terwijl elk voor de ander gebeden heeft.'),
+   src:SRC('صحيح البخاري 6224، عن أبي هريرة','Sahih al-Bukhari 6224, narrated by Abū Hurayra','Sahih al-Bukhari 6224, overgeleverd door Abū Hurayra')}},
+ {id:'eid',grid:[3,3],par:6,diff:2,reveal:'عيد',
+  title:T3('خالف الطريق يوم العيد','Another road back on ʿĪd','Een andere weg terug op ʿĪd'),
+  cards:[{id:'home',scene:'i_ed_home',at:6},{id:'msl',scene:'i_ed_msl',at:2},
+   {id:'rH',scene:'i_ed_rH',at:0},{id:'gV',scene:'i_ed_gV',at:1},{id:'rC',scene:'i_ed_rC',at:3},{id:'gC',scene:'i_ed_gC',at:4},{id:'gH',scene:'i_ed_gH',at:5},{id:'rV',scene:'i_ed_rV',at:7}],
+  goal:{scene:{msl:'i_ed_mslOn',home:'i_ed_homeOn'}},keep:['home','msl','rH','gV','rC','gC','gH','rV'],
+  sol:[['move','gC',0],['move','gH',1],['move','gV',3],['move','rC',8],['move','rV',5],['move','rH',7]],
+  hint:T3('من البيت اخرج من فوق بالطريق الذهبي إلى المصلّى، ثم ارجع من أسفل المصلّى بالطريق الأزرق إلى باب البيت الآخر. طريقان مختلفان: واحد للذهاب وواحد للرجوع.',
+   'From the house, leave from the top on the golden road to the prayer ground, then come back from the bottom of the prayer ground on the blue road to the house’s other side. Two different roads: one there, one back.',
+   'Vertrek vanaf het huis bovenaan over de gouden weg naar het gebedsveld, en kom dan vanaf de onderkant van het gebedsveld over de blauwe weg terug naar de andere kant van het huis. Twee verschillende wegen: één erheen, één terug.'),
+  learn:{h:T3('طريقان يوم العيد','Two roads on ʿĪd','Twee wegen op ʿĪd'),
+   ar:'كَانَ النَّبِيُّ صلى الله عليه وسلم إِذَا كَانَ يَوْمُ عِيدٍ خَالَفَ الطَّرِيقَ',key:'خَالَفَ الطَّرِيقَ',
+   tr:T3('','“On the day of ʿĪd, the Prophet ﷺ would take a different road (back from the one he went by).”','“Op de dag van ʿĪd nam de Profeet ﷺ een andere weg (terug dan de weg waarlangs hij ging).”'),
+   p:T3('ذهبتَ إلى المصلّى من طريق ورجعتَ من طريق آخر، كما كان النبي ﷺ يفعل يوم العيد. قال العلماء: ليسلّم على أهل الطريقين، ويُظهر فرحة العيد في أماكن أكثر، وتشهد له الطريقان بالخير.',
+    'You went to the prayer ground by one road and came back by another, as the Prophet ﷺ did on the day of ʿĪd. Scholars said: so he could greet the people of both roads, show the joy of ʿĪd in more places, and so that both roads bear witness to the good.',
+    'Je ging over de ene weg naar het gebedsveld en kwam over een andere terug, zoals de Profeet ﷺ deed op de dag van ʿĪd. Geleerden zeiden: zo kon hij de mensen van beide wegen groeten, de vreugde van ʿĪd op meer plekken laten zien, en zodat beide wegen getuigen van het goede.'),
+   src:SRC('صحيح البخاري 986، عن جابر بن عبد الله','Sahih al-Bukhari 986, narrated by Jābir ibn ʿAbdullāh','Sahih al-Bukhari 986, overgeleverd door Jābir ibn ʿAbdullāh')}},
+ {id:'nasiya',grid:[2,4],par:5,diff:1,reveal:'صوم',
+  title:T3('من نسي وهو صائم','Whoever forgets while fasting','Wie vergeet terwijl hij vast'),
+  cards:[{id:'fajr',scene:'i_ns_fajr',at:0},{id:'mag',scene:'i_ns_mag',at:1},{id:'asr',scene:'i_ns_asr',at:2},{id:'d',scene:'i_ns_d0',at:5}],
+  goal:{seq:['fajr','d','asr','mag'],scene:{d:'i_ns_d1',mag:'i_ns_magOn'}},keep:['fajr','d','asr','mag'],
+  sol:[['move','fajr',3],['move','mag',0],['move','asr',1],['move','d',2],['tap','d']],
+  hint:T3('رتّب يوم الصائم من اليمين إلى اليسار: الفجر، ثم الضحى، ثم العصر، ثم المغرب. وفي الضحى نسي فشرب ثم تذكّر: انقر لتختار ما يفعل كما في الحديث.',
+   'Order the fasting day from right to left: dawn, then morning, then afternoon, then sunset. In the morning he forgot and drank, then remembered: tap to choose what he does, as in the hadith.',
+   'Zet de vastendag van rechts naar links: dageraad, dan ochtend, dan middag, dan zonsondergang. In de ochtend vergat hij het en dronk, toen herinnerde hij het zich: tik om te kiezen wat hij doet, zoals in de hadith.'),
+  learn:{h:T3('النسيان في الصيام','Forgetting while fasting','Vergeten tijdens het vasten'),
+   ar:'إِذَا نَسِيَ فَأَكَلَ وَشَرِبَ فَلْيُتِمَّ صَوْمَهُ، فَإِنَّمَا أَطْعَمَهُ اللَّهُ وَسَقَاهُ',key:'فَلْيُتِمَّ صَوْمَهُ',
+   tr:T3('','“If he forgets and eats or drinks, let him complete his fast, for it was Allah who fed him and gave him drink.”','“Als hij het vergeet en eet of drinkt, laat hij zijn vasten afmaken, want het was Allah die hem te eten en te drinken gaf.”'),
+   p:T3('شرب الولد ناسيًا، فلمّا تذكّر توقّف وأتمّ صومه حتى المغرب، وصومه صحيح كامل. النسيان ليس ذنبًا، فالله هو الذي أطعمه وسقاه. أمّا من ظنّ أن صومه بطل فأكل بقية اليوم فقد أضاع يومه بلا سبب.',
+    'The boy drank because he forgot. When he remembered, he stopped and completed his fast until sunset, and his fast is valid and complete. Forgetting is not a sin: it was Allah who fed him and gave him drink. But whoever thinks his fast is broken and eats for the rest of the day has lost his day for no reason.',
+    'De jongen dronk omdat hij het vergat. Toen hij het zich herinnerde, stopte hij en maakte zijn vasten af tot zonsondergang, en zijn vasten is geldig en compleet. Vergeten is geen zonde: Allah gaf hem te eten en te drinken. Maar wie denkt dat zijn vasten verbroken is en de rest van de dag eet, verliest zijn dag zonder reden.'),
+   src:SRC('صحيح البخاري 1933، عن أبي هريرة','Sahih al-Bukhari 1933, narrated by Abū Hurayra','Sahih al-Bukhari 1933, overgeleverd door Abū Hurayra')}},
+ {id:'masarif',grid:[2,5],par:8,diff:2,reveal:'زكاة',
+  title:T3('إنما الصدقات للفقراء','Zakat is only for…','Zakat is alleen voor…'),
+  cards:[{id:'ghani',scene:'i_zk_ghani',at:0},{id:'fuqara',scene:'i_zk_fuqara',at:1},{id:'amilin',scene:'i_zk_amilin',at:2},{id:'riqab',scene:'i_zk_riqab',at:3},{id:'ibn',scene:'i_zk_ibn',at:4},
+   {id:'masakin',scene:'i_zk_masakin',at:5},{id:'qasr',scene:'i_zk_qasr',at:6},{id:'muallafa',scene:'i_zk_muallafa',at:7},{id:'gharimin',scene:'i_zk_gharimin',at:8},{id:'sabil',scene:'i_zk_sabil',at:9}],
+  goal:{scene:{fuqara:'i_zk_fuqaraG',masakin:'i_zk_masakinG',amilin:'i_zk_amilinG',muallafa:'i_zk_muallafaG',riqab:'i_zk_riqabG',gharimin:'i_zk_ghariminG',sabil:'i_zk_sabilG',ibn:'i_zk_ibnG',ghani:'i_zk_ghani',qasr:'i_zk_qasr'}},
+  keep:['fuqara','masakin','amilin','muallafa','riqab','gharimin','sabil','ibn'],
+  sol:[['tap','fuqara'],['tap','masakin'],['tap','amilin'],['tap','muallafa'],['tap','riqab'],['tap','gharimin'],['tap','sabil'],['tap','ibn']],
+  hint:T3('سمّى الله في آية واحدة ثمانية أصناف تُعطى لهم الزكاة. انقر على كل من يستحقّها لتعطيه، واترك من ليس منهم. إن أخطأت فانقر مرة أخرى لتسترجعها.',
+   'In one verse Allah names eight kinds of people who receive zakat. Tap each one who should receive it to give, and leave out whoever is not one of them. If you make a mistake, tap again to take it back.',
+   'In één vers noemt Allah acht soorten mensen die zakat krijgen. Tik op ieder die het moet krijgen om te geven, en sla over wie er niet bij hoort. Vergis je je, tik dan nog eens om het terug te nemen.'),
+  learn:{h:T3('مصارف الزكاة الثمانية','The eight who receive zakat','De acht die zakat ontvangen'),
+   ar:'إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ وَالْعَامِلِينَ عَلَيْهَا وَالْمُؤَلَّفَةِ قُلُوبُهُمْ وَفِي الرِّقَابِ وَالْغَارِمِينَ وَفِي سَبِيلِ اللَّهِ وَابْنِ السَّبِيلِ فَرِيضَةً مِنَ اللَّهِ',key:'إِنَّمَا الصَّدَقَاتُ لِلْفُقَرَاءِ وَالْمَسَاكِينِ',
+   tr:T3('','“Zakat is only for the poor and the needy, for those who work to collect it, for those whose hearts are being brought together, for freeing captives, for those in debt, in the cause of Allah, and for the stranded traveller: a duty from Allah.”','“Zakat is alleen voor de armen en de behoeftigen, voor wie werkt om haar in te zamelen, voor wie hun harten worden samengebracht, voor het bevrijden van gevangenen, voor wie schulden heeft, op de weg van Allah, en voor de gestrande reiziger: een plicht van Allah.”'),
+   p:T3('أعطيتَ الأصناف الثمانية التي سمّاها الله، وتركتَ الغنيّ، ولم تجعل الزكاة قصرًا لصاحب المال. فالزكاة ليست لمن شاء صاحب المال، بل قسمها الله بنفسه في القرآن على من يحتاجها، ولهذا قال: فريضة من الله.',
+    'You gave to the eight kinds Allah named, left out the rich man, and did not turn the zakat into a palace for its owner. Zakat does not go to whoever the owner likes: Allah Himself divided it in the Qur’an among those who need it, which is why He says: a duty from Allah.',
+    'Je gaf aan de acht soorten die Allah noemde, sloeg de rijke man over, en maakte van de zakat geen paleis voor de eigenaar. Zakat gaat niet naar wie de eigenaar wil: Allah Zelf verdeelde haar in de Koran onder wie haar nodig hebben, daarom zegt Hij: een plicht van Allah.'),
+   src:SRC('القرآن 9:60','Qur’an 9:60','Koran 9:60')}}
  ]});
 })();

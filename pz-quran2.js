@@ -332,6 +332,81 @@ for(const k in TP2)S['q_tr_'+k]={label:{far:T3('أغصان في السماء','B
 S.q_tr_bad={label:T3('شجرة خبيثة اجتُثّت من فوق الأرض','A bad tree uprooted from the earth','Een slechte boom, uit de aarde gerukt'),art:`<rect width="300" height="300" fill="url(#pzday)"/><rect y="220" width="300" height="80" fill="#a08a62"/><g transform="rotate(70 150 220)"><path d="M150,220V100" stroke="#5a4a3a" stroke-width="18"/><path d="M150,100l-30,-40M150,120l30,-40" stroke="#5a4a3a" stroke-width="8"/>${[-30,-10,10,30].map(d=>`<path d="M150,220l${d},30" stroke="#5a4a3a" stroke-width="5"/>`).join('')}</g>${AR(150,60,20,'مَا لَهَا مِن قَرَارٍ','#8a3a1a','text-anchor="middle"')}`,ports:[{e:'l',at:150,k:'kalima'},{e:'t',at:150,k:'kalima'},{e:'b',at:150,k:'kalima'}],sink:1};
 S.q_tr_word={label:T3('كلمة طيبة','A good word','Een goed woord'),art:`<rect width="300" height="300" fill="url(#pzpaper)"/>${AR(150,140,24,'لَا إِلٰهَ إِلَّا اللَّهُ','#147a72','text-anchor="middle"')}${AR(150,200,20,'كَلِمَةٌ طَيِّبَةٌ','#5a3a10','text-anchor="middle"')}<path d="M0,150H24" stroke="#9fe3c8" stroke-width="5"/>`,src:['kalima'],ports:[{e:'l',at:150,k:'kalima'}]};
 
+/* =====================================================================
+   21 · Strike the sea with your staff: it split, each part like a great mountain (26:63)
+   No prophet is drawn: only the staff, the sea and the people crossing.
+   ===================================================================== */
+NurPZ.kinds({asa:'#9fd3ff'});
+S.q_bh_asa={label:T3('العصا مرفوعة','The staff, raised','De staf, opgeheven'),art:`<rect width="300" height="300" fill="url(#pzdawn)"/><rect y="230" width="300" height="70" fill="url(#pzsand)"/><path d="M150,250L170,40" stroke="#7a5a2a" stroke-width="10" stroke-linecap="round"/><path d="M170,40c10,-14 30,-10 26,6" stroke="#7a5a2a" stroke-width="8" fill="none" stroke-linecap="round"/>${AR(150,280,18,'اضْرِبْ بِعَصَاكَ البَحْرَ','#2a1d14','text-anchor="middle"')}`,tap:[{x:160,y:150,r:120,set:'q_bh_asaD'}]};
+S.q_bh_asaD={label:T3('ضربت العصا البحر','The staff struck the sea','De staf sloeg op de zee'),art:`<rect width="300" height="300" fill="url(#pzdawn)"/>${glow(80,240,120,.7)}<rect y="230" width="300" height="70" fill="url(#pzsand)"/><path d="M220,80L40,240" stroke="#7a5a2a" stroke-width="10" stroke-linecap="round"/><path d="M220,80c14,-6 26,8 14,18" stroke="#7a5a2a" stroke-width="8" fill="none" stroke-linecap="round"/>${[0,1,2].map(i=>`<path d="M${20+i*12},${230-i*14}l-14,-10" stroke="#9fd3ff" stroke-width="4" stroke-linecap="round"/>`).join('')}${AR(170,280,18,'فَانْفَلَقَ','#147a72','text-anchor="middle"')}<path d="M0,150H30" stroke="#9fd3ff" stroke-width="6"/>`,src:['asa'],ports:[{e:'l',at:150,k:'asa'}]};
+const seaArt2=(open,on)=>open?`<rect width="300" height="300" fill="url(#pzdawn)"/><path d="M0,40C30,20 60,40 90,20L110,300H0Z" fill="url(#pzwater)"/><path d="M300,40C270,20 240,40 210,20L190,300H300Z" fill="url(#pzwater)"/><path d="M110,300L90,20H210L190,300Z" fill="#d8c08a"/>${on?[170,140,110].map((y,i)=>person(150,y+120,.45+i*.1,['#7a2a4a','#3f7a3a','#1d3f86'][i])).join(''):''}${AR(150,60,16,'كَالطَّوْدِ العَظِيمِ','#fff6dc','text-anchor="middle" stroke="#0b1430" stroke-width="3" paint-order="stroke"')}`
+ :`<rect width="300" height="300" fill="url(#pzdawn)"/><rect y="90" width="300" height="210" fill="url(#pzwater)"/>${[120,170,220,270].map(y=>`<path d="M0,${y}q37,-14 75,0t75,0t75,0t75,0" stroke="#cfe6f2" stroke-width="3" fill="none" opacity=".6"/>`).join('')}${AR(150,60,18,'البَحْرُ','#cfe6f2','text-anchor="middle"')}`;
+S.q_bh_sea={label:T3('البحر','The sea','De zee'),art:seaArt2(0),ports:[{e:'l',at:150,k:'asa'},{e:'r',at:150,k:'asa'}],sink:1,power:[{k:'asa',to:'q_bh_seaOpen'}]};
+S.q_bh_seaOpen={label:T3('انفلق البحر طريقًا يابسًا','The sea split into a dry path','De zee spleet in een droog pad'),art:(c,x)=>seaArt2(1,x.on),ports:[{e:'l',at:150,k:'asa'},{e:'r',at:150,k:'asa'}]};
+const shoreArt2=on=>`<rect width="300" height="300" fill="${on?'url(#pzday)':'url(#pzdawn)'}"/>${on?glow(150,150,150,.5):''}<path d="M0,0H60C80,100 60,200 70,300H0Z" fill="url(#pzwater)"/><rect x="60" y="230" width="240" height="70" fill="url(#pzsand)"/>${on?[120,170,220,260].map((x,i)=>person(x,262,.7,['#1d3f86','#7a2a4a','#3f7a3a','#b8542e'][i],{mood:'glad'})).join('')+AR(180,60,18,'نَجَوْا','#5a3a10','text-anchor="middle"'):AR(180,60,18,'الشَّاطِئُ الآخَرُ','#cfe6f2','text-anchor="middle"')}`;
+S.q_bh_shore={label:T3('الشاطئ الآخر','The far shore','De overkant'),art:shoreArt2(0),ports:[{e:'r',at:150,k:'asa'}],sink:1,power:[{k:'asa',to:'q_bh_shoreOn'}]};
+S.q_bh_shoreOn={label:T3('عبر بنو إسرائيل ونجوا','The Children of Israel crossed and were saved','De Kinderen van Israël staken over en werden gered'),art:shoreArt2(1),ports:[{e:'r',at:150,k:'asa'}],sink:1};
+S.q_bh_army={label:T3('جيش فرعون يقترب','Pharaoh’s army is coming','Het leger van Farao komt eraan'),art:`<rect width="300" height="300" fill="url(#pzdawn)"/><rect y="230" width="300" height="70" fill="url(#pzsand)"/>${[60,110,160,210,260].map(x=>`<path d="M${x-14},236l6,-40h16l6,40Z" fill="#5a3a3a"/><circle cx="${x}" cy="186" r="9" fill="#8a6a5a"/><path d="M${x+14},230L${x+18},150" stroke="#9a9a9a" stroke-width="3"/>`).join('')}<path d="M0,140c60,-20 120,-10 300,-30" stroke="#c9b48a" stroke-width="18" opacity=".4"/>${AR(150,60,18,'فِرْعَوْنُ وَجُنُودُهُ','#ffd0a0','text-anchor="middle"')}`};
+
+/* =====================================================================
+   22 · Eleven stars, the sun and the moon, prostrating (12:4)
+   ===================================================================== */
+const starPts=(cx,cy,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;return `${f1(cx+rr*Math.cos(a))},${f1(cy+rr*Math.sin(a))}`}).join(' ');
+const ysBg=`<rect width="300" height="300" fill="url(#pznight)"/>${stars(14,300,4)}<rect y="262" width="300" height="38" fill="#1a1f3a"/>`;
+const ysTxt=(w,on)=>AR(150,290,16,w,on?'#ffe3a0':'#b8c0e0','text-anchor="middle"');
+const ysStars=(n,bow)=>Array.from({length:n},(_,i)=>{const row=i<6?0:1,col=row?i-6:i,cols=row?n-6:Math.min(n,6),x=150+(col-(cols-1)/2)*40,y=bow?200+row*34:80+row*44;return `<polygon points="${starPts(x,y,13)}" fill="#ffe38a"/>`}).join('');
+for(let n=9;n<=12;n++)S['q_ys_k'+n]={label:T3(n+' كوكبًا ساجدة',n+' stars, prostrating',n+' sterren, neergeknield'),art:`${ysBg}${glow(150,210,120,.3)}${ysStars(n,1)}${AR(150,60,30,String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),'#ffe3a0','text-anchor="middle"')}${ysTxt(n===11?'أَحَدَ عَشَرَ كَوْكَبًا':'كَوَاكِبُ',n===11)}`,tap:[{x:150,y:150,r:130,set:'q_ys_k'+(n===12?9:n+1)}]};
+const sunM=(moon,bow)=>{const y=bow?205:90;return moon?`<circle cx="150" cy="${y}" r="40" fill="#e8ecf8"/><circle cx="168" cy="${y-10}" r="36" fill="#1a2450"/>`:`<circle cx="150" cy="${y}" r="44" fill="#ffcf5a"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<path d="M${f1(150+52*Math.cos(a))},${f1(y+52*Math.sin(a))}L${f1(150+66*Math.cos(a))},${f1(y+66*Math.sin(a))}" stroke="#ffcf5a" stroke-width="5" stroke-linecap="round"/>`}).join('')}`};
+for(const [k,moon,w] of [['sun',0,'الشَّمْسُ'],['moon',1,'القَمَرُ']]){
+ S['q_ys_'+k]={label:moon?T3('القمر في السماء','The moon in the sky','De maan aan de hemel'):T3('الشمس في السماء','The sun in the sky','De zon aan de hemel'),art:`${ysBg}${sunM(moon,0)}${ysTxt(w,0)}`,tap:[{x:150,y:150,r:130,set:'q_ys_'+k+'B'}]};
+ S['q_ys_'+k+'B']={label:moon?T3('القمر ساجدًا','The moon, prostrating','De maan, neergeknield'):T3('الشمس ساجدة','The sun, prostrating','De zon, neergeknield'),art:`${ysBg}${glow(150,210,120,.4)}${sunM(moon,1)}${ysTxt(w+' سَاجِدًا',1)}`,tap:[{x:150,y:150,r:130,set:'q_ys_'+k}]}}
+
+/* =====================================================================
+   23 · O fire, be coolness and safety (21:68–69)
+   The command passes from panel to panel and each blaze turns cool. No prophet is drawn.
+   ===================================================================== */
+NurPZ.kinds({bard:'#9fe3ff'});
+const nrSeg={l:'M0,150H150',r:'M150,150H300',t:'M150,0V150',b:'M150,150V300'};
+const flames=(n)=>Array.from({length:n},(_,i)=>{const x=40+i*(220/(n-1||1));return `<path d="M${x},250C${x-30},200 ${x-10},160 ${x},120C${x+10},160 ${x+30},200 ${x},250Z" fill="#ff7a2a"/><path d="M${x},250C${x-14},220 ${x-6},190 ${x},170C${x+6},190 ${x+14},220 ${x},250Z" fill="#ffd34a"/>`}).join('');
+const nrArt=(es,cool,last)=>cool?`<rect width="300" height="300" fill="#dff1e2"/>${glow(150,160,140,.5)}<rect y="240" width="300" height="60" fill="#8ac07a"/>${es.map(e=>`<path d="${nrSeg[e]}" stroke="#9fe3ff" stroke-width="10" opacity=".7"/>`).join('')}${[60,110,190,240].map((x,i)=>`<circle cx="${x}" cy="${244-i%2*6}" r="9" fill="${['#f2a0b0','#fff','#f2d04a','#fff'][i]}"/>`).join('')}${last?AR(150,90,20,'بَرْدًا وَسَلَامًا','#147a72','text-anchor="middle"')+AR(150,124,16,'عَلَى إِبْرَاهِيمَ','#147a72','text-anchor="middle"'):AR(150,60,18,'بَرْدًا','#147a72','text-anchor="middle"')}`
+ :`<rect width="300" height="300" fill="#4a1a10"/>${glow(150,200,150,.7)}<rect y="250" width="300" height="50" fill="#2a1008"/>${es.map(e=>`<path d="${nrSeg[e]}" stroke="#ffb04a" stroke-width="6" stroke-dasharray="8 10" opacity=".5"/>`).join('')}${flames(last?5:3)}${AR(150,60,18,last?'النَّارُ العَظِيمَةُ':'نَارٌ','#ffd0a0','text-anchor="middle"')}`;
+const NRT={a:['l','r'],b:['r','b'],c:['t','r'],z:['l']};
+for(const k in NRT){const es=NRT[k],last=k==='z',ps=es.map(e=>({e,at:150,k:'bard'}));
+ S['q_nr_'+k]={label:last?T3('وسط النار','The heart of the fire','Het hart van het vuur'):T3('نار تشتعل','A blazing fire','Een laaiend vuur'),art:nrArt(es,0,last),ports:ps,sink:1,power:[{k:'bard',to:'q_nr_'+k+'C'}]};
+ S['q_nr_'+k+'C']={label:last?T3('بردًا وسلامًا على إبراهيم','Coolness and safety for Ibrāhīm','Koelte en veiligheid voor Ibrāhīm'):T3('صارت النار بردًا','The fire became cool','Het vuur werd koel'),art:nrArt(es,1,last),ports:ps,...(last?{sink:1}:{})}}
+S.q_nr_amr={label:T3('قلنا يا نار','We said: O fire','Wij zeiden: o vuur'),art:`<rect width="300" height="300" fill="url(#pznight)"/>${stars(16,300,5)}${glow(150,150,130,.6)}${AR(150,140,26,'قُلْنَا يَا نَارُ','#ffe3a0','text-anchor="middle"')}${AR(150,186,26,'كُونِي بَرْدًا','#ffe3a0','text-anchor="middle"')}<path d="M0,150H40" stroke="#9fe3ff" stroke-width="6"/>`,src:['bard'],ports:[{e:'l',at:150,k:'bard'}]};
+
+/* =====================================================================
+   24 · The weakest of houses is the spider’s house (29:41)
+   The wind goes straight through a web; only a real wall keeps the lamp alight.
+   ===================================================================== */
+NurPZ.kinds({rih:'#cfe6f2'});
+const AK4=[{e:'l',at:150,k:'rih'},{e:'r',at:150,k:'rih'},{e:'t',at:150,k:'rih'},{e:'b',at:150,k:'rih'}];
+S.q_ak_wind={label:T3('ريح شديدة','A strong wind','Een harde wind'),art:`<rect width="300" height="300" fill="#8fa8c0"/>${[70,120,170,220].map((y,i)=>`<path d="M${30+i*10},${y}c60,-20 120,20 200,-6c20,-6 30,-26 14,-30" stroke="#eef4fa" stroke-width="6" fill="none" stroke-linecap="round"/>`).join('')}${AR(150,40,18,'رِيحٌ','#0b1430','text-anchor="middle"')}`,src:['rih'],ports:AK4};
+const web=(torn)=>`<g stroke="#f4f4f4" stroke-width="2" fill="none" opacity=".95">${Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return torn&&i%3===0?'':`<path d="M150,150L${f1(150+110*Math.cos(a))},${f1(150+110*Math.sin(a))}"/>`}).join('')}${[30,55,80,105].map((r,j)=>torn&&j>1?'':`<polygon points="${Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return `${f1(150+r*Math.cos(a))},${f1(150+r*Math.sin(a))}`}).join(' ')}"/>`).join('')}</g><circle cx="150" cy="150" r="9" fill="#2a2a2a"/><path d="M142,144l-10,-8M142,156l-10,8M158,144l10,-8M158,156l10,8" stroke="#2a2a2a" stroke-width="2"/>`;
+const webArt=on=>`<rect width="300" height="300" fill="#6a7a8a"/>${web(on)}${on?[80,150,220].map(y=>`<path d="M0,${y}H300" stroke="#eef4fa" stroke-width="4" opacity=".7" stroke-dasharray="30 20"/>`).join(''):''}${AR(150,286,16,'بَيْتُ العَنْكَبُوتِ','#fff6dc','text-anchor="middle"')}`;
+S.q_ak_web={label:T3('بيت العنكبوت','A spider’s house','Het huis van een spin'),art:(c,x)=>webArt(x.on),ports:AK4};
+S.q_ak_wall={label:T3('جدار من حجر','A wall of stone','Een muur van steen'),art:`<rect width="300" height="300" fill="#8fa8c0"/>${Array.from({length:6},(_,r)=>Array.from({length:4},(_,c)=>`<rect x="${(r%2?-35:0)+c*75+4}" y="${30+r*40}" width="68" height="34" rx="4" fill="#b8a888" stroke="#7a6a4a" stroke-width="2"/>`).join('')).join('')}${AR(150,286,16,'جِدَارٌ','#2a1d14','text-anchor="middle"')}`};
+const lampArt=out=>`<rect width="300" height="300" fill="${out?'#2a2a3a':'#3a2a1a'}"/>${out?'':glow(150,150,140,.8)}<rect y="230" width="300" height="70" fill="#4a3a2a"/><path d="M110,230h80l-10,-30h-60Z" fill="#c9a467"/><path d="M130,200c0,-10 40,-10 40,0" fill="#c9a467"/>${out?`<path d="M150,190c-10,-20 10,-30 0,-60c-6,-14 8,-22 4,-34" stroke="#8a8a8a" stroke-width="4" fill="none" opacity=".6"/>`:`<path d="M150,195C136,175 142,150 150,135C158,150 164,175 150,195Z" fill="#ffd34a"/>`}${AR(150,60,18,out?'انْطَفَأَ السِّرَاجُ':'سِرَاجٌ فِي البَيْتِ',out?'#b8c0e0':'#ffe3a0','text-anchor="middle"')}`;
+S.q_ak_lamp={label:T3('سراج مضيء','A lamp alight','Een brandende lamp'),art:lampArt(0),ports:AK4,sink:1,power:[{k:'rih',to:'q_ak_lampOut'}]};
+S.q_ak_lampOut={label:T3('أطفأت الريح السراج','The wind blew the lamp out','De wind blies de lamp uit'),art:lampArt(1),ports:AK4,sink:1};
+
+/* =====================================================================
+   25 · The boat of the poor and the king who seized every good ship (18:71, 18:79)
+   No prophet is drawn: only the boat, its owners and the king’s harbour.
+   ===================================================================== */
+NurPZ.kinds({sn:'#9fd3ff',snM:'#9fd3ff'});
+const boat=(hole,x=150,y=200)=>`<path d="M${x-90},${y}h180l-26,40h-128Z" fill="#8a5a30" stroke="#4a3018" stroke-width="3"/><path d="M${x},${y}V${y-110}" stroke="#4a3018" stroke-width="5"/><path d="M${x+4},${y-104}L${x+70},${y-20}H${x+4}Z" fill="#f4f1ea"/>${hole?`<path d="M${x-40},${y+10}l10,6l-4,10l-12,-4Z" fill="#1a1008"/>`:''}`;
+const snSea=`<rect width="300" height="300" fill="url(#pzday)"/><rect y="220" width="300" height="80" fill="url(#pzwater)"/>`;
+for(const h of [0,1])S['q_sn_b'+h]={label:h?T3('سفينة فيها عيب','A boat with a flaw in it','Een boot met een gebrek'):T3('سفينة المساكين، سليمة جميلة','The poor men’s boat, sound and fine','De boot van de armen, heel en mooi'),art:`${snSea}${boat(h)}${person(70,200,.5,'#6a5a4a')}${person(230,200,.5,'#7a6a5a')}${AR(150,50,17,h?'فَأَرَدْتُ أَنْ أَعِيبَهَا':'سَفِينَةٌ لِمَسَاكِينَ',h?'#8a3a1a':'#0b1430','text-anchor="middle"')}`,src:[h?'snM':'sn'],ports:[{e:'l',at:150,k:h?'snM':'sn'}],tap:[{x:110,y:215,r:50,set:'q_sn_b'+(1-h)}]};
+const kingArt=st=>`${snSea}<rect x="180" y="100" width="120" height="120" fill="#7a6a8a"/><path d="M180,100l20,-30l20,30l20,-30l20,30l20,-30l20,30" fill="#7a6a8a"/>${st==='seized'?`<g transform="translate(-30 0) scale(.85)">${boat(0,150,230)}</g><path d="M60,140h70v20h-70z" fill="#5a2a2a"/>${AR(95,156,14,'أُخِذَتْ','#ffd0a0','text-anchor="middle"')}`:st==='pass'?`<g transform="translate(-40 10) scale(.85)">${boat(1,150,230)}</g>${AR(110,80,15,'سَفِينَةٌ مَعِيبَةٌ… لَا نُرِيدُهَا','#0b1430','text-anchor="middle"')}`:''}${AR(150,40,16,'مَلِكٌ يَأْخُذُ كُلَّ سَفِينَةٍ غَصْبًا','#0b1430','text-anchor="middle"')}`;
+S.q_sn_king={label:T3('مرفأ الملك الظالم','The unjust king’s harbour','De haven van de onrechtvaardige koning'),art:kingArt(''),ports:[{e:'r',at:150,k:'sn'},{e:'r',at:150,k:'snM'},{e:'l',at:150,k:'snM'}],sink:1,power:[{k:'sn',to:'q_sn_kingT'},{k:'snM',to:'q_sn_kingP'}]};
+S.q_sn_kingT={label:T3('أخذ الملك السفينة غصبًا','The king seized the boat by force','De koning nam de boot met geweld'),art:kingArt('seized'),ports:[{e:'r',at:150,k:'sn'}],sink:1};
+S.q_sn_kingP={label:T3('تركها الملك لأن فيها عيبًا','The king left it because it had a flaw','De koning liet haar, want ze had een gebrek'),art:kingArt('pass'),ports:[{e:'r',at:150,k:'snM'},{e:'l',at:150,k:'snM'}]};
+const portArt=on=>`${snSea}${on?glow(150,180,140,.5):''}<rect x="0" y="210" width="120" height="20" fill="#8a6a4a"/>${on?boat(0,190,200)+person(60,210,.7,'#6a5a4a',{mood:'glad'})+person(100,210,.7,'#7a6a5a',{mood:'glad'})+AR(150,50,17,'أَصْلَحُوهَا وَبَقِيَتْ لَهُمْ','#0b1430','text-anchor="middle"'):AR(150,50,17,'مَرْسَى المَسَاكِينِ','#0b1430','text-anchor="middle"')}`;
+S.q_sn_port={label:T3('مرسى المساكين','The poor men’s harbour','De haven van de armen'),art:portArt(0),ports:[{e:'r',at:150,k:'snM'}],sink:1,power:[{k:'snM',to:'q_sn_portOn'}]};
+S.q_sn_portOn={label:T3('بقيت السفينة لأهلها','The boat stayed with its owners','De boot bleef bij haar eigenaars'),art:portArt(1),ports:[{e:'r',at:150,k:'snM'}],sink:1};
+
 NurPZ.scenes(S);
 NurPZ.add({id:'quran-prophets',subject:'quran',start:5,
  title:T3('مع الأنبياء','With the prophets','Met de profeten'),
@@ -560,6 +635,81 @@ NurPZ.add({id:'quran-prophets',subject:'quran',start:5,
    p:T3('أوصلتَ الكلمة الطيبة إلى الجذور، فصعدت في الجذع حتى أثمرت الأغصان. قال ابن عباس: الكلمة الطيبة شهادة أن لا إله إلا الله. جذرها في القلب ثابت، وأعمالها الصالحة تصعد كالأغصان، وثمرها لا ينقطع. أمّا الكلمة الخبيثة فكشجرة اجتُثّت من فوق الأرض، ما لها من قرار.',
     'You brought the good word to the roots, and it rose through the trunk until the branches bore fruit. Ibn ʿAbbās said the good word is the testimony that there is no god but Allah. Its root is firm in the heart, its good deeds rise like branches, and its fruit never stops. The bad word is like a tree torn out of the earth, with no firm place (14:26).',
     'Je bracht het goede woord naar de wortels, en het steeg op door de stam tot de takken vrucht droegen. Ibn ʿAbbās zei dat het goede woord de getuigenis is dat er geen god is dan Allah. De wortel staat vast in het hart, de goede daden stijgen op als takken, en de vrucht houdt nooit op. Het slechte woord is als een boom die uit de aarde is gerukt, zonder vaste plek (14:26).'),
-   src:SRC('القرآن 14:24–26؛ تفسير ابن كثير','Qur’an 14:24–26; Tafsir Ibn Kathīr','Koran 14:24–26; Tafsir Ibn Kathīr')}}
+   src:SRC('القرآن 14:24–26؛ تفسير ابن كثير','Qur’an 14:24–26; Tafsir Ibn Kathīr','Koran 14:24–26; Tafsir Ibn Kathīr')}},
+{id:'bahr',grid:[2,4],par:3,diff:1,reveal:'عصا',
+  title:T3('اضرب بعصاك البحر','Strike the sea with your staff','Sla met je staf op de zee'),
+  cards:[{id:'asa',scene:'q_bh_asa',at:0},{id:'sea1',scene:'q_bh_sea',at:1},{id:'shore',scene:'q_bh_shore',at:2},{id:'sea2',scene:'q_bh_sea',at:3},{id:'army',scene:'q_bh_army',at:7}],
+  goal:{scene:{sea1:'q_bh_seaOpen',sea2:'q_bh_seaOpen',shore:'q_bh_shoreOn'}},keep:['asa','sea1','sea2','shore','army'],
+  sol:[['move','asa',3],['move','shore',0],['tap','asa']],
+  hint:T3('الجيش يقترب من خلفهم والبحر أمامهم. ضع العصا في أوّل الطريق عن اليمين، والبحر بعدها، والشاطئ الآخر في آخره، ثم انقر على العصا لتضرب البحر.',
+   'The army is coming from behind and the sea is ahead. Put the staff at the start of the way on the right, the sea after it and the far shore at the end, then tap the staff to strike the sea.',
+   'Het leger komt van achteren en de zee ligt voor hen. Zet de staf aan het begin van de weg rechts, de zee erna en de overkant aan het eind, en tik dan op de staf om op de zee te slaan.'),
+  learn:{h:T3('البحر ينفلق','The sea splits','De zee splijt'),
+   ar:'فَأَوْحَيْنَا إِلَى مُوسَى أَنِ اضْرِبْ بِعَصَاكَ الْبَحْرَ فَانْفَلَقَ فَكَانَ كُلُّ فِرْقٍ كَالطَّوْدِ الْعَظِيمِ',key:'فَانْفَلَقَ فَكَانَ كُلُّ فِرْقٍ كَالطَّوْدِ الْعَظِيمِ',
+   tr:T3('','“Then We inspired Mūsā: Strike the sea with your staff. And it split, and each part was like a great towering mountain.”','“Toen gaven Wij Mūsā in: Sla met je staf op de zee. En zij spleet, en elk deel was als een grote, hoge berg.”'),
+   p:T3('ضربت العصا البحر فانشقّ، وقام الماء عن الجانبين كالجبل العظيم، وصار بينهما طريق يابس عبر عليه بنو إسرائيل إلى الشاطئ الآخر. قال أصحاب موسى قبلها: إنّا لمُدرَكون، فقال: كلّا إنّ معي ربّي سيهدين. فالعصا لا تشقّ البحر بنفسها، بل الله هو الذي فلقه.',
+    'The staff struck the sea and it split. The water stood on both sides like a great mountain, and between them was a dry path on which the Children of Israel crossed to the far shore. Just before, Mūsā’s people had said: “We will surely be caught!” He said: “No! My Lord is with me; He will guide me.” The staff does not split the sea by itself: it is Allah who split it.',
+    'De staf sloeg op de zee en zij spleet. Het water stond aan beide kanten als een grote berg, en daartussen lag een droog pad waarover de Kinderen van Israël naar de overkant trokken. Vlak daarvoor zeiden de mensen van Mūsā: “We worden zeker ingehaald!” Hij zei: “Nee! Mijn Heer is met mij; Hij zal mij leiden.” De staf splijt de zee niet uit zichzelf: Allah is het die haar spleet.'),
+   src:SRC('القرآن 26:61–63','Qur’an 26:61–63','Koran 26:61–63')}},
+ {id:'ruya',grid:[1,3],par:5,diff:2,reveal:'رؤيا',
+  title:T3('رأيت أحد عشر كوكبًا','I saw eleven stars','Ik zag elf sterren'),
+  cards:[{id:'stars',scene:'q_ys_k10',at:0},{id:'moon',scene:'q_ys_moon',at:1},{id:'sun',scene:'q_ys_sun',at:2}],
+  goal:{seq:['stars','sun','moon'],scene:{stars:'q_ys_k11',sun:'q_ys_sunB',moon:'q_ys_moonB'}},keep:['stars','sun','moon'],
+  sol:[['move','stars',2],['move','sun',1],['tap','stars'],['tap','sun'],['tap','moon']],
+  hint:T3('رتّب رؤيا يوسف كما في الآية من اليمين: الكواكب أوّلًا، ثم الشمس، ثم القمر. انقر على الكواكب حتى يصير عددها كما في الآية، وانقر على الشمس والقمر ليسجدا.',
+   'Arrange Yūsuf’s dream as in the verse, from the right: the stars first, then the sun, then the moon. Tap the stars until there are as many as the verse says, and tap the sun and the moon so they prostrate.',
+   'Zet de droom van Yūsuf zoals in het vers, van rechts: eerst de sterren, dan de zon, dan de maan. Tik op de sterren tot het er zoveel zijn als het vers zegt, en tik op de zon en de maan zodat ze neerknielen.'),
+  learn:{h:T3('رؤيا يوسف','Yūsuf’s dream','De droom van Yūsuf'),
+   ar:'إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَا أَبَتِ إِنِّي رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَالشَّمْسَ وَالْقَمَرَ رَأَيْتُهُمْ لِي سَاجِدِينَ',key:'أَحَدَ عَشَرَ كَوْكَبًا وَالشَّمْسَ وَالْقَمَرَ',
+   tr:T3('','“When Yūsuf said to his father: O my father, I saw eleven stars, and the sun and the moon; I saw them prostrating to me.”','“Toen Yūsuf tegen zijn vader zei: O mijn vader, ik zag elf sterren, en de zon en de maan; ik zag ze voor mij neerknielen.”'),
+   p:T3('أكملتَ الرؤيا: أحد عشر كوكبًا، ثم الشمس والقمر، كلّها ساجدة. كان ليوسف أحد عشر أخًا، والشمس والقمر أبوه وأمّه، وتحقّقت الرؤيا بعد سنين طويلة حين جاؤوا إليه في مصر فقال: هذا تأويل رؤياي من قبل قد جعلها ربّي حقًّا (12:100).',
+    'You completed the dream: eleven stars, then the sun and the moon, all prostrating. Yūsuf had eleven brothers, and the sun and the moon were his father and mother. The dream came true many years later, when they came to him in Egypt and he said: “This is the meaning of my dream of long ago: my Lord has made it come true” (12:100).',
+    'Je maakte de droom compleet: elf sterren, dan de zon en de maan, allemaal neergeknield. Yūsuf had elf broers, en de zon en de maan waren zijn vader en moeder. De droom kwam vele jaren later uit, toen ze bij hem in Egypte kwamen en hij zei: “Dit is de betekenis van mijn droom van vroeger: mijn Heer heeft hem laten uitkomen” (12:100).'),
+   src:SRC('القرآن 12:4، 12:100','Qur’an 12:4, 12:100','Koran 12:4, 12:100')}},
+ {id:'nar',grid:[2,3],par:2,diff:1,reveal:'برد',
+  title:T3('يا نار كوني بردًا وسلامًا','O fire, be coolness and safety','O vuur, wees koelte en veiligheid'),
+  cards:[{id:'amr',scene:'q_nr_amr',at:2},{id:'c',scene:'q_nr_c',at:0},{id:'z',scene:'q_nr_z',at:1},{id:'b',scene:'q_nr_b',at:3},{id:'a',scene:'q_nr_a',at:4}],
+  goal:{scene:{a:'q_nr_aC',b:'q_nr_bC',c:'q_nr_cC',z:'q_nr_zC'}},keep:['amr','a','b','c','z'],
+  sol:[['move','a',1],['move','b',0]],
+  hint:T3('أمر الله يمضي على الخطوط المرسومة في كل لوحة. صِل اللوحات من الأمر حتى وسط النار، فتبرد كل نار يصل إليها.',
+   'Allah’s command travels along the lines drawn on each panel. Connect the panels from the command to the heart of the fire, and every fire it reaches turns cool.',
+   'Het bevel van Allah gaat langs de lijnen op elk paneel. Verbind de panelen van het bevel tot het hart van het vuur, en elk vuur dat het bereikt wordt koel.'),
+  learn:{h:T3('النار التي لم تحرق','The fire that did not burn','Het vuur dat niet brandde'),
+   ar:'قَالُوا حَرِّقُوهُ وَانْصُرُوا آلِهَتَكُمْ إِنْ كُنْتُمْ فَاعِلِينَ ۝ قُلْنَا يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَى إِبْرَاهِيمَ',key:'يَا نَارُ كُونِي بَرْدًا وَسَلَامًا',
+   tr:T3('','“They said: Burn him and support your gods, if you are going to act. We said: O fire, be coolness and safety for Ibrāhīm.”','“Ze zeiden: Verbrand hem en steun jullie goden, als jullie iets willen doen. Wij zeiden: O vuur, wees koelte en veiligheid voor Ibrāhīm.”'),
+   p:T3('أوصلتَ أمر الله إلى النار كلّها حتى وسطها، فصارت بردًا. أراد قوم إبراهيم أن يحرقوه لأنه كسر أصنامهم، فأوقدوا نارًا عظيمة، لكن النار لا تحرق إلا بإذن الله، فقال لها: كوني بردًا، وقال: وسلامًا، فلا تؤذيه حتى بالبرد.',
+    'You carried Allah’s command through the whole fire to its heart, and it became cool. Ibrāhīm’s people wanted to burn him because he broke their idols, so they lit a huge fire. But fire only burns with Allah’s permission. He told it: be coolness, and also: and safety, so that even the cold would not harm him.',
+    'Je bracht het bevel van Allah door het hele vuur tot het hart, en het werd koel. Het volk van Ibrāhīm wilde hem verbranden omdat hij hun afgoden had gebroken, dus staken ze een enorm vuur aan. Maar vuur brandt alleen met Allahs toestemming. Hij zei tegen het vuur: wees koelte, en ook: en veiligheid, zodat zelfs de kou hem geen kwaad zou doen.'),
+   src:SRC('القرآن 21:68–69','Qur’an 21:68–69','Koran 21:68–69')}},
+ {id:'ankabut',grid:[2,3],par:2,diff:1,reveal:'بيت',
+  title:T3('أوهن البيوت','The weakest of houses','Het zwakste van alle huizen'),
+  cards:[{id:'lamp',scene:'q_ak_lamp',at:0},{id:'web1',scene:'q_ak_web',at:1},{id:'wall1',scene:'q_ak_wall',at:2},{id:'web2',scene:'q_ak_web',at:3},{id:'wind',scene:'q_ak_wind',at:4},{id:'wall2',scene:'q_ak_wall',at:5}],
+  goal:{scene:{lamp:'q_ak_lamp'}},keep:['lamp','wall1','wall2','wind'],
+  sol:[['move','wall1',1],['move','wall2',3]],
+  hint:T3('الريح تمرّ من خلال بيت العنكبوت كأنه ليس موجودًا، ولا يوقفها إلا الجدار. احمِ السراج من الريح.',
+   'The wind goes through the spider’s house as if it were not there; only a wall stops it. Protect the lamp from the wind.',
+   'De wind gaat door het huis van de spin alsof het er niet is; alleen een muur houdt hem tegen. Bescherm de lamp tegen de wind.'),
+  learn:{h:T3('بيت العنكبوت','The spider’s house','Het huis van de spin'),
+   ar:'مَثَلُ الَّذِينَ اتَّخَذُوا مِنْ دُونِ اللَّهِ أَوْلِيَاءَ كَمَثَلِ الْعَنْكَبُوتِ اتَّخَذَتْ بَيْتًا وَإِنَّ أَوْهَنَ الْبُيُوتِ لَبَيْتُ الْعَنْكَبُوتِ لَوْ كَانُوا يَعْلَمُونَ',key:'وَإِنَّ أَوْهَنَ الْبُيُوتِ لَبَيْتُ الْعَنْكَبُوتِ',
+   tr:T3('','“The example of those who take protectors other than Allah is like the spider that takes a house. And the weakest of houses is the spider’s house, if only they knew.”','“Het voorbeeld van wie beschermers neemt naast Allah is als de spin die een huis neemt. En het zwakste van alle huizen is het huis van de spin, als ze het maar wisten.”'),
+   p:T3('رأيتَ أن بيت العنكبوت لا يردّ ريحًا ولا يحمي سراجًا، فاحتجت إلى جدار حقيقي. هكذا من اعتمد على غير الله: يظنّ أن عنده بيتًا يحميه، وهو أضعف من خيوط العنكبوت. أمّا من اعتمد على الله فقد أوى إلى ركن شديد.',
+    'You saw that the spider’s house stops no wind and protects no lamp, so you needed a real wall. That is how it is for whoever relies on something other than Allah: he thinks he has a house that protects him, but it is weaker than a spider’s threads. Whoever relies on Allah has found a strong shelter.',
+    'Je zag dat het huis van de spin geen wind tegenhoudt en geen lamp beschermt, dus had je een echte muur nodig. Zo is het voor wie op iets anders dan Allah vertrouwt: hij denkt dat hij een huis heeft dat hem beschermt, maar het is zwakker dan de draden van een spin. Wie op Allah vertrouwt, heeft een sterke schuilplaats gevonden.'),
+   src:SRC('القرآن 29:41','Qur’an 29:41','Koran 29:41')}},
+ {id:'safina2',grid:[2,3],par:3,diff:2,reveal:'سفينة',
+  title:T3('أمّا السفينة فكانت لمساكين','As for the boat, it belonged to poor men','De boot behoorde toe aan arme mannen'),
+  cards:[{id:'boat',scene:'q_sn_b0',at:0},{id:'port',scene:'q_sn_port',at:1},{id:'king',scene:'q_sn_king',at:2}],
+  goal:{scene:{king:'q_sn_kingP',port:'q_sn_portOn'}},keep:['boat','king','port'],
+  sol:[['move','boat',2],['move','king',1],['tap','boat']],
+  hint:T3('السفينة تبحر من اليمين، وفي الطريق ملك يأخذ كل سفينة سليمة. رتّب الطريق، ثم انقر على جانب السفينة لتجعل فيها عيبًا صغيرًا فيتركها الملك.',
+   'The boat sails from the right, and on the way is a king who takes every sound boat. Arrange the way, then tap the side of the boat to put a small flaw in it, so the king leaves it.',
+   'De boot vaart van rechts, en onderweg is een koning die elke goede boot afpakt. Zet de weg op orde, en tik dan op de zijkant van de boot om er een klein gebrek in te maken, zodat de koning haar laat.'),
+  learn:{h:T3('العيب الذي أنقذ السفينة','The flaw that saved the boat','Het gebrek dat de boot redde'),
+   ar:'أَمَّا السَّفِينَةُ فَكَانَتْ لِمَسَاكِينَ يَعْمَلُونَ فِي الْبَحْرِ فَأَرَدْتُ أَنْ أَعِيبَهَا وَكَانَ وَرَاءَهُمْ مَلِكٌ يَأْخُذُ كُلَّ سَفِينَةٍ غَصْبًا',key:'فَأَرَدْتُ أَنْ أَعِيبَهَا',
+   tr:T3('','“As for the boat, it belonged to poor people who worked at sea. I wanted to make it flawed, because ahead of them was a king who seized every boat by force.”','“Wat de boot betreft, die behoorde toe aan arme mensen die op zee werkten. Ik wilde er een gebrek in maken, want voor hen was een koning die elke boot met geweld afnam.”'),
+   p:T3('السفينة السليمة أخذها الملك، أمّا التي فيها عيب صغير فتركها، فرجعت إلى أهلها فأصلحوها. حين خُرقت السفينة قال موسى: أخرقتها لتغرق أهلها؟ وكان لا يعلم ما وراءها. فقد يكون في الشيء الذي نكرهه خير لا نراه الآن.',
+    'The king took the sound boat, but he left the one with a small flaw, so it went back to its owners and they repaired it. When the boat was holed, Mūsā said: “Did you hole it to drown its people?” He did not know what lay ahead. Something we dislike may hold a good we cannot see yet.',
+    'De koning nam de goede boot, maar liet de boot met een klein gebrek, dus ging die terug naar haar eigenaars en ze repareerden haar. Toen er een gat in de boot werd gemaakt, zei Mūsā: “Heb je er een gat in gemaakt om de mensen te laten verdrinken?” Hij wist niet wat er verderop lag. Iets wat we niet fijn vinden, kan iets goeds bevatten dat we nu nog niet zien.'),
+   src:SRC('القرآن 18:71، 18:79','Qur’an 18:71, 18:79','Koran 18:71, 18:79')}}
  ]});
 })();

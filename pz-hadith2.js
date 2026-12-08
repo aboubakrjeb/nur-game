@@ -4,7 +4,7 @@
 (function(){
 'use strict';
 if(!window.NurPZ||!NurPZ.kit||!NurPZ.kit.person)return;
-const {T3,AR,arch,f1,SRC,stars,person,trail,coin,glow,stream,hills}=NurPZ.kit;
+const {T3,AR,arch,f1,SRC,stars,person,trail,coin,glow,stream,hills,date}=NurPZ.kit;
 const S={};
 const room=(warm)=>`<rect width="300" height="300" fill="${warm?'#f2d79a':'url(#pzwall)'}"/>${warm?glow(150,140,170,.6):''}<rect y="240" width="300" height="60" fill="#cdb98f"/>`;
 
@@ -314,6 +314,79 @@ for(const k in AKH){const o=AKH[k],kk='k_'+k;
  S['h_ar_'+k]={label:o.rl,art:ra(0),ports:[{e:'t',at:150,k:kk}],sink:1,power:[{k:kk,to:'h_ar_'+k+'On'}]};
  S['h_ar_'+k+'On']={label:o.rl,art:ra(1),ports:[{e:'t',at:150,k:kk}],sink:1}}
 
+/* =====================================================================
+   21 · Islam is built on five (Bukhari 8)
+   Each part of the roof needs its own pillar under it, in the order of the hadith.
+   ===================================================================== */
+NurPZ.kinds({bn1:'#ffd98a',bn2:'#ffd98a',bn3:'#ffd98a',bn4:'#ffd98a',bn5:'#ffd98a'});
+const BN=[['shahada','الشَّهَادَةُ',T3('شهادة أن لا إله إلا الله وأن محمدًا رسول الله','Bearing witness that there is no god but Allah and that Muhammad is His messenger','Getuigen dat er geen god is dan Allah en dat Mohammed Zijn boodschapper is'),`<path d="M150,90v-30" stroke="#147a72" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="48" r="8" fill="#147a72"/>`],
+ ['salah','الصَّلَاةُ',T3('إقام الصلاة','Establishing the prayer','Het gebed verrichten'),`<rect x="120" y="70" width="60" height="30" rx="4" fill="#147a72"/><path d="M128,70a22,22 0 0 1 44,0Z" fill="#147a72"/>`],
+ ['zakah','الزَّكَاةُ',T3('إيتاء الزكاة','Giving zakat','Zakat geven'),coin(150,70,20)],
+ ['hajj','الحَجُّ',T3('الحجّ','The pilgrimage','De bedevaart'),`<rect x="126" y="50" width="48" height="44" fill="#1a1a1a"/><rect x="126" y="60" width="48" height="6" fill="#e2ac46"/>`],
+ ['sawm','صَوْمُ رَمَضَانَ',T3('صوم رمضان','Fasting Ramadan','Het vasten van Ramadan'),`<circle cx="150" cy="70" r="24" fill="#ffe38a"/><circle cx="162" cy="62" r="22" fill="#efe2c2"/>`]];
+const pillarArt=(i,on)=>{const [,w,,ic]=BN[i];return `<rect width="300" height="300" fill="${on?'#f6e8c0':'url(#pzwall)'}"/>${on?glow(150,150,140,.4):''}${ic}<rect x="110" y="110" width="80" height="170" fill="${on?'#fff6dc':'#e8dcc0'}" stroke="#b8a070" stroke-width="3"/>${[130,150,170].map(x=>`<path d="M${x},118V272" stroke="#cbb88a" stroke-width="3"/>`).join('')}<rect x="96" y="100" width="108" height="16" fill="#d8c49a"/><rect x="96" y="276" width="108" height="16" fill="#d8c49a"/>${AR(150,206,22,w,'#2a1d14','text-anchor="middle" stroke="#fff6dc" stroke-width="5" paint-order="stroke"')}<path d="M150,0V100" stroke="${on?'#ffd98a':'#c9b48a'}" stroke-width="5"/>`};
+BN.forEach(([n,,lab],i)=>{S['h_bn_'+n]={label:lab,art:(c,x)=>pillarArt(i,x.on),src:['bn'+(i+1)],ports:[{e:'t',at:150,k:'bn'+(i+1)}]}});
+const roofArt=(i,on)=>{const s=4-i,y=x=>f1(170-140*(1-Math.abs(x-750)/750)),x0=s*300,x1=x0+300;const pts=[`0,${y(x0)}`,...(x0<750&&x1>750?[`${750-x0},30`]:[]),`300,${y(x1)}`,'300,170','0,170'].join(' ');return `<rect width="300" height="300" fill="url(#pzday)"/>${on?glow(150,220,140,.5):''}<polygon points="${pts}" fill="${on?'#147a72':'#9ab8b0'}"/>${s===2?'<circle cx="150" cy="22" r="10" fill="#e2ac46"/>':''}<rect y="170" width="300" height="40" fill="${on?'#e8d8a8':'#d8ccb0'}"/>${AR(150,198,26,'١٢٣٤٥'[i],'#5a3a10','text-anchor="middle"')}<path d="M150,210V300" stroke="${on?'#ffd98a':'#c9b48a'}" stroke-width="5" stroke-dasharray="${on?'0':'6 6'}"/>`};
+for(let i=0;i<5;i++){S['h_bn_r'+i]={label:T3('سقف الإسلام: الركن '+'١٢٣٤٥'[i],'The roof of Islam: pillar '+(i+1),'Het dak van de islam: zuil '+(i+1)),art:roofArt(i,0),ports:[{e:'b',at:150,k:'bn'+(i+1)}],sink:1,power:[{k:'bn'+(i+1),to:'h_bn_r'+i+'On'}]};
+ S['h_bn_r'+i+'On']={label:T3('قام الركن','The pillar stands','De zuil staat'),art:roofArt(i,1),ports:[{e:'b',at:150,k:'bn'+(i+1)}],sink:1}}
+
+/* =====================================================================
+   22 · Allah wrote the good deeds and the bad (Bukhari 6491)
+   ===================================================================== */
+NurPZ.kinds({hs1:'#9fe3c8',hs10:'#ffd98a',hs0:'#e8a0a0'});
+const HS={niyya:['hs1',T3('نوى أن يتصدّق ولم يستطع','He meant to give charity but could not','Hij wilde liefdadigheid geven maar kon het niet'),'هَمَّ بِحَسَنَةٍ فَلَمْ يَعْمَلْهَا',`${person(150,250,1.3,'#1d3f86')}<ellipse cx="210" cy="90" rx="50" ry="34" fill="#fff6dc"/><circle cx="186" cy="138" r="8" fill="#fff6dc"/><circle cx="172" cy="156" r="5" fill="#fff6dc"/>${coin(210,90,18)}`],
+ amal:['hs10',T3('تصدّق فعلًا','He actually gave charity','Hij gaf echt liefdadigheid'),'هَمَّ بِحَسَنَةٍ فَعَمِلَهَا',`${person(110,250,1.2,'#1d3f86',{mood:'glad'})}${person(210,250,1.2,'#7a6a5a',{mood:'glad'})}${coin(160,190,16)}`],
+ taraka:['hs1',T3('همّ بأخذ ما ليس له ثم تركه لله','He thought of taking what was not his, then left it for Allah','Hij dacht erover te nemen wat niet van hem was, en liet het toen voor Allah'),'هَمَّ بِسَيِّئَةٍ فَلَمْ يَعْمَلْهَا',`${person(110,250,1.2,'#1d3f86',{mood:'glad'})}<rect x="170" y="200" width="70" height="40" fill="#8a5a30"/>${[184,204,224].map(x=>`<circle cx="${x}" cy="196" r="10" fill="#d0402a"/>`).join('')}<path d="M140,200l20,-10" stroke="#1d3f86" stroke-width="8" stroke-linecap="round"/><path d="M150,170l14,14M164,170l-14,14" stroke="#147a72" stroke-width="5"/>`],
+ sayyia:['hs0',T3('عمل السيّئة','He did the bad deed','Hij deed de slechte daad'),'هَمَّ بِسَيِّئَةٍ فَعَمِلَهَا',`${person(140,250,1.2,'#1d3f86',{mood:'sad'})}<rect x="200" y="200" width="70" height="40" fill="#8a5a30"/><circle cx="174" cy="200" r="10" fill="#d0402a"/>${[214,234,254].map(x=>`<circle cx="${x}" cy="196" r="10" fill="#d0402a"/>`).join('')}`]};
+for(const n in HS){const [k,lab,w,a]=HS[n];const art=on=>`<rect width="300" height="300" fill="${on?'#f2e2bc':'url(#pzwall)'}"/>${on?glow(150,160,140,.4):''}<rect y="250" width="300" height="50" fill="#cdb98f"/>${a}${AR(150,40,17,w,'#2a1d14','text-anchor="middle"')}<path d="M150,276V300" stroke="${on?'#ffd98a':'#c9b48a'}" stroke-width="5"/>`;
+ S['h_hs_'+n]={label:lab,art:art(0),ports:[{e:'b',at:150,k}],sink:1,power:[{k,to:'h_hs_'+n+'On'}]};
+ S['h_hs_'+n+'On']={label:lab,art:art(1),ports:[{e:'b',at:150,k}],sink:1}}
+const REC={hs1:['حَسَنَةً كَامِلَةً','+١',T3('حسنة كاملة','One full good deed','Eén volledige goede daad'),'#147a72'],hs10:['عَشْرَ حَسَنَاتٍ إِلَى سَبْعِمِائَةِ ضِعْفٍ','+١٠ … ٧٠٠',T3('عشر حسنات إلى سبعمائة ضعف وأكثر','Ten good deeds, up to seven hundred times and more','Tien goede daden, tot zevenhonderd keer en meer'),'#b8892f'],hs0:['سَيِّئَةً وَاحِدَةً','−١',T3('سيّئة واحدة','One bad deed','Eén slechte daad'),'#8a3a1a']};
+for(const k in REC){const [w,num,lab,c]=REC[k];S['h_hs_rec_'+k]={label:lab,src:[k],ports:[{e:'t',at:150,k}],art:`<rect width="300" height="300" fill="#3b2418"/><path d="M50,40h200v220h-200Z" fill="#f6ecd2"/><path d="M40,40a10,10 0 0 1 20,0v220a10,10 0 0 1 -20,0ZM240,40a10,10 0 0 1 20,0v220a10,10 0 0 1 -20,0Z" fill="#d8c49a"/>${AR(150,140,52,num,c,'text-anchor="middle"')}${AR(150,200,k==='hs10'?14:20,w,'#2a1d14','text-anchor="middle"')}<path d="M150,0V40" stroke="#ffd98a" stroke-width="5"/>`}}
+
+/* =====================================================================
+   23 · Three men in the cave, and the rock that moved for sincere deeds (Bukhari 2272)
+   ===================================================================== */
+const caveA=n=>`<rect width="300" height="300" fill="${n===3?'url(#pzday)':'#2a2018'}"/><path d="M0,300V120C40,40 260,40 300,120V300Z" fill="#6a5040"/><path d="M60,300V170C80,110 220,110 240,170V300Z" fill="#1a120c"/>${[0,1,2].map(i=>person(110+i*40,290,.55,['#3f7a3a','#7a2a4a','#1d3f86'][i],{mood:n===3?'glad':n?'':'sad'})).join('')}<g transform="translate(${n*50} 0)"><path d="M70,300C50,220 90,150 150,150C210,150 250,220 230,300Z" fill="#8a7a6a" stroke="#5a4a3a" stroke-width="4"/></g>${n===3?glow(150,200,120,.5):''}${AR(150,40,18,['سَدَّتِ الصَّخْرَةُ الغَارَ','انْفَرَجَتْ شَيْئًا','انْفَرَجَتْ أَكْثَرَ','فَخَرَجُوا يَمْشُونَ'][n],n===3?'#0b1430':'#e8dcc0','text-anchor="middle"')}`;
+const GDEED={birr:['h_gh_birr',T3('سقى والديه قبل أهله، وانتظرهما حتى الفجر','He served his old parents their milk before anyone else, waiting until dawn','Hij gaf zijn oude ouders hun melk vóór iedereen, en wachtte tot de dageraad'),'بِرُّ الوَالِدَيْنِ',`${person(110,250,1.1,'#3f7a3a')}<rect x="130" y="200" width="22" height="24" rx="4" fill="#f4f1ea" stroke="#8a8a8a" stroke-width="2"/>${[200,250].map(x=>`<rect x="${x-26}" y="226" width="52" height="24" fill="#a0503a"/><circle cx="${x}" cy="218" r="11" fill="#c98f62"/><path d="M${x-12},216h24" stroke="#f4f1ea" stroke-width="6"/>`).join('')}<circle cx="60" cy="60" r="14" fill="#e8ecf8"/>`],
+ iffa:['h_gh_iffa',T3('ترك الحرام وهو قادر عليه، خوفًا من الله','He left what was forbidden although he could do it, out of fear of Allah','Hij liet het verbodene, hoewel hij het kon doen, uit vrees voor Allah'),'تَرَكَ الحَرَامَ لِلَّهِ',`${person(150,250,1.3,'#7a2a4a')}<path d="M80,120c0,-30 50,-30 50,0" stroke="#147a72" stroke-width="5" fill="none"/><path d="M200,160l40,40M240,160l-40,40" stroke="#b8542e" stroke-width="8" stroke-linecap="round"/>`],
+ amana:['h_gh_amana',T3('حفظ أجر العامل ونمّاه، ثم أعطاه كلّه','He kept a worker’s wage, grew it into herds, then gave him all of it','Hij bewaarde het loon van een arbeider, liet het groeien tot kuddes, en gaf hem alles'),'أَدَّى الأَمَانَةَ كُلَّهَا',`${person(80,250,1.1,'#1d3f86',{mood:'glad'})}${[150,190,230,260].map((x,i)=>`<ellipse cx="${x}" cy="${236-i%2*8}" rx="20" ry="12" fill="${['#f4f1ea','#c08a4a','#f4f1ea','#7a5a3a'][i]}"/><circle cx="${x+18}" cy="${228-i%2*8}" r="7" fill="${['#f4f1ea','#c08a4a','#f4f1ea','#7a5a3a'][i]}"/>`).join('')}`],
+ riya:['h_gh_riya',T3('تصدّق ليمدحه الناس','He gave charity so people would praise him','Hij gaf liefdadigheid zodat mensen hem zouden prijzen'),'لِيَرَاهُ النَّاسُ',`${person(150,250,1.3,'#8a6a3a')}${coin(150,180,14)}${[50,250].map(x=>`<circle cx="${x}" cy="130" r="12" fill="#c98f62"/><circle cx="${x-4}" cy="128" r="1.6" fill="#2a1d14"/><circle cx="${x+4}" cy="128" r="1.6" fill="#2a1d14"/>`).join('')}`]};
+for(const n in GDEED){const [id,lab,w,a]=GDEED[n];S[id]={label:lab,art:`<rect width="300" height="300" fill="url(#pzwall)"/><rect y="250" width="300" height="50" fill="#cdb98f"/>${a}${AR(150,44,20,w,n==='riya'?'#8a3a1a':'#147a72','text-anchor="middle"')}`}}
+const ok3=['h_gh_birr','h_gh_iffa','h_gh_amana'];
+for(let n=0;n<=3;n++)S['h_gh_rock'+n]={label:n<3?T3('صخرة سدّت الغار','A rock that closed the cave','Een rots die de grot afsloot'):T3('انفرجت الصخرة فخرجوا','The rock moved and they walked out','De rots schoof weg en ze liepen naar buiten'),art:caveA(n),...(n<3?{accept:Object.fromEntries(ok3.map(k=>[k,'h_gh_rock'+(n+1)]))}:{})};
+
+/* =====================================================================
+   24 · The mother who split one date between her two daughters (Bukhari 1418)
+   ===================================================================== */
+NurPZ.kinds({nisf:'#ffd98a'});
+S.h_bt_date={label:T3('تمرة واحدة، كل ما كان في البيت','One date: all there was in the house','Eén dadel: alles wat er in huis was'),art:`<rect width="300" height="300" fill="url(#pzwall)"/>${glow(150,150,100,.5)}<ellipse cx="150" cy="190" rx="70" ry="18" fill="#b8892f"/>${date(150,170,4)}${AR(150,60,20,'تَمْرَةٌ وَاحِدَةٌ','#5a3a10','text-anchor="middle"')}`};
+const momArt=st=>`<rect width="300" height="300" fill="${st===2?'#f2e2bc':'url(#pzwall)'}"/>${st===2?glow(150,160,140,.5):''}<rect y="250" width="300" height="50" fill="#cdb98f"/>${wom(150,250,1.6,'#5a4a7a')}${st===1?date(190,200,2.4):st===2?date(80,200,2)+date(220,200,2)+'<path d="M0,150H40M260,150H300" stroke="#ffd98a" stroke-width="6"/>':''}${AR(150,40,18,['أُمٌّ فَقِيرَةٌ تَسْأَلُ','فِي يَدِهَا تَمْرَةٌ','قَسَمَتْهَا بَيْنَ ابْنَتَيْهَا'][st],'#5a3a10','text-anchor="middle"')}${st===2?AR(150,74,15,'وَلَمْ تَأْكُلْ مِنْهَا','#147a72','text-anchor="middle"'):''}`;
+S.h_bt_mom={label:T3('أمّ فقيرة','A poor mother','Een arme moeder'),art:momArt(0),accept:{h_bt_date:'h_bt_momD'}};
+S.h_bt_momD={label:T3('في يدها تمرة واحدة','One date in her hand','Eén dadel in haar hand'),art:momArt(1),tap:[{x:170,y:180,r:120,set:'h_bt_momS'}]};
+S.h_bt_momS={label:T3('قسمت التمرة بين ابنتيها ولم تأكل','She split the date between her daughters and ate none','Ze verdeelde de dadel tussen haar dochters en at zelf niets'),art:momArt(2),src:['nisf'],ports:[{e:'l',at:150,k:'nisf'},{e:'r',at:150,k:'nisf'}]};
+const girlArt=(on,robe)=>`<rect width="300" height="300" fill="${on?'#f2e2bc':'url(#pzwall)'}"/>${on?glow(150,160,130,.5):''}<rect y="250" width="300" height="50" fill="#cdb98f"/>${wom(150,250,1.1,robe)}${on?date(196,214,2)+AR(150,60,18,'نِصْفُ تَمْرَةٍ','#147a72','text-anchor="middle"'):AR(150,60,18,'جَائِعَةٌ','#8a3a1a','text-anchor="middle"')}`;
+for(const [g,robe] of [['g1','#b8542e'],['g2','#3f7a3a']]){
+ S['h_bt_'+g]={label:T3('بنت صغيرة جائعة','A hungry little girl','Een hongerig meisje'),art:girlArt(0,robe),ports:[{e:'l',at:150,k:'nisf'},{e:'r',at:150,k:'nisf'}],sink:1,power:[{k:'nisf',to:'h_bt_'+g+'On'}]};
+ S['h_bt_'+g+'On']={label:T3('أكلت نصف التمرة','She ate half the date','Ze at een halve dadel'),art:girlArt(1,robe),ports:[{e:'l',at:150,k:'nisf'},{e:'r',at:150,k:'nisf'}],sink:1}}
+
+/* =====================================================================
+   25 · The merchant who said “let it go”, and Allah let it go for him (Bukhari 2078)
+   ===================================================================== */
+NurPZ.kinds({tj:'#9fe3c8'});
+const TJ4=[{e:'l',at:150,k:'tj'},{e:'r',at:150,k:'tj'},{e:'t',at:150,k:'tj'},{e:'b',at:150,k:'tj'}];
+S.h_tj_tajir={label:T3('تاجر يقرض الناس','A merchant who lends to people','Een koopman die mensen geld leent'),art:`<rect width="300" height="300" fill="url(#pzwall)"/>${glow(150,150,130,.5)}<rect y="250" width="300" height="50" fill="#cdb98f"/>${person(110,250,1.4,'#5a2a7a',{mood:'glad'})}${person(210,250,.9,'#3f7a3a')}${person(255,250,.8,'#b8542e')}<rect x="20" y="70" width="210" height="44" rx="14" fill="#fff6dc"/>${AR(125,100,17,'تَجَاوَزُوا عَنْهُ','#147a72','text-anchor="middle"')}`,src:['tj'],ports:TJ4};
+const debtArt=(st,rich)=>`<rect width="300" height="300" fill="${st==='afw'||st==='paid'?'#f2e2bc':'url(#pzwall)'}"/>${st==='afw'?glow(150,160,140,.5):''}<rect y="250" width="300" height="50" fill="#cdb98f"/>${person(110,250,1.2,rich?'#1d3f86':'#7a6a5a',{mood:st==='press'?'sad':'glad'})}${person(220,250,.9,'#3f7a3a')}
+ ${st==='afw'?`<rect x="160" y="110" width="70" height="80" fill="#f6ecd2" stroke="#7a5a2a" stroke-width="2"/><path d="M160,110L230,190M230,110L160,190" stroke="#147a72" stroke-width="5"/>`:st==='paid'?coin(170,180,16)+coin(200,186,16):`<rect x="160" y="110" width="70" height="80" fill="#f6ecd2" stroke="#7a5a2a" stroke-width="2"/>${AR(195,156,16,'دَيْنٌ','#8a3a1a','text-anchor="middle"')}`}
+ ${rich?'':`<path d="M70,260h80" stroke="#8a7a6a" stroke-width="3"/><path d="M84,190l8,6M128,190l-8,6" stroke="#5a4a3a" stroke-width="2"/>`}
+ ${AR(150,44,18,st==='afw'?'تَجَاوَزُوا عَنْهُ':st==='paid'?'غَنِيٌّ قَضَى دَيْنَهُ':rich?'غَنِيٌّ يَقْدِرُ عَلَى القَضَاءِ':'مُعْسِرٌ لَا يَجِدُ مَا يَقْضِي','#5a3a10','text-anchor="middle"')}`;
+for(const d of ['m1','m2']){S['h_tj_'+d]={label:T3('مُعسِر يُطالَب بدَينه','A man in hardship pressed for his debt','Een man in nood die om zijn schuld wordt gemaand'),art:debtArt('press',0),ports:TJ4,sink:1,tap:[{x:150,y:160,r:130,set:'h_tj_'+d+'A'}]};
+ S['h_tj_'+d+'A']={label:T3('تجاوزوا عنه','They let his debt go','Ze schonken hem zijn schuld'),art:debtArt('afw',0),ports:TJ4,tap:[{x:150,y:160,r:130,set:'h_tj_'+d}]}}
+S.h_tj_g={label:T3('غنيّ قضى دينه','A rich man who paid his debt','Een rijke man die zijn schuld betaalde'),art:debtArt('paid',1),ports:TJ4};
+const tjEnd=on=>`<rect width="300" height="300" fill="${on?'#f6e0a0':'#2a2440'}"/>${on?glow(150,150,150,.8):stars(12,300,7)}${AR(150,140,22,'فَتَجَاوَزَ اللَّهُ عَنْهُ',on?'#5a3a10':'#b8a8d8','text-anchor="middle"')}${AR(150,180,15,on?'كَمَا تَجَاوَزَ عَنِ النَّاسِ':'…',on?'#5a3a10':'#b8a8d8','text-anchor="middle"')}`;
+S.h_tj_end={label:T3('فتجاوز الله عنه','So Allah let his sins go','Dus vergaf Allah hem'),art:tjEnd(0),ports:TJ4,sink:1,power:[{k:'tj',to:'h_tj_endOn'}]};
+S.h_tj_endOn={label:T3('فتجاوز الله عنه','So Allah let his sins go','Dus vergaf Allah hem'),art:tjEnd(1),ports:TJ4,sink:1};
+
 NurPZ.scenes(S);
 NurPZ.add({id:'hadith-hands',subject:'hadith',start:5,
  title:T3('خير تصنعه بيدك','Good you do with your hands','Goed dat je met je handen doet'),
@@ -547,6 +620,83 @@ NurPZ.add({id:'hadith-hands',subject:'hadith',start:5,
    p:T3('حملتَ مع أخيك حِمله، وأخرجتَه من الحفرة، وسترتَ خطأه عن أعين الناس، ثم رأيت أن كل عمل له جزاء من جنسه: تساعد أخاك فيساعدك الله، وتفرّج عنه فيفرّج الله عنك، وتستره فيسترك الله. فالمسلم لا يترك أخاه وحده في الشدّة.',
     'You carried your brother’s load with him, pulled him out of the pit and hid his mistake from people’s eyes, and then you saw that each deed has a reward of the same kind: you help your brother and Allah helps you, you relieve him and Allah relieves you, you cover him and Allah covers you. A Muslim does not leave his brother alone in hardship.',
     'Je droeg de last van je broer met hem mee, trok hem uit de kuil en verborg zijn fout voor de ogen van de mensen, en toen zag je dat elke daad een beloning van dezelfde soort heeft: je helpt je broer en Allah helpt jou, je haalt hem uit de nood en Allah haalt jou eruit, je bedekt hem en Allah bedekt jou. Een moslim laat zijn broer niet alleen in moeilijkheden.'),
-   src:SRC('صحيح البخاري 2442، عن عبد الله بن عمر','Sahih al-Bukhari 2442, narrated by ʿAbdullāh ibn ʿUmar','Sahih al-Bukhari 2442, overgeleverd door ʿAbdullāh ibn ʿUmar')}}
+   src:SRC('صحيح البخاري 2442، عن عبد الله بن عمر','Sahih al-Bukhari 2442, narrated by ʿAbdullāh ibn ʿUmar','Sahih al-Bukhari 2442, overgeleverd door ʿAbdullāh ibn ʿUmar')}},
+{id:'bunya',grid:[2,5],par:3,diff:1,reveal:'خمس',
+  title:T3('بُني الإسلام على خمس','Islam is built on five','De islam is gebouwd op vijf'),
+  cards:[{id:'r4',scene:'h_bn_r4',at:0},{id:'r3',scene:'h_bn_r3',at:1},{id:'r2',scene:'h_bn_r2',at:2},{id:'r1',scene:'h_bn_r1',at:3},{id:'r0',scene:'h_bn_r0',at:4},
+   {id:'zakah',scene:'h_bn_zakah',at:5},{id:'shahada',scene:'h_bn_shahada',at:6},{id:'sawm',scene:'h_bn_sawm',at:7},{id:'hajj',scene:'h_bn_hajj',at:8},{id:'salah',scene:'h_bn_salah',at:9}],
+  goal:{scene:{r0:'h_bn_r0On',r1:'h_bn_r1On',r2:'h_bn_r2On',r3:'h_bn_r3On',r4:'h_bn_r4On'}},keep:['r0','r1','r2','r3','r4','shahada','salah','zakah','hajj','sawm'],
+  sol:[['move','shahada',9],['move','salah',8],['move','zakah',7]],
+  hint:T3('ضع الأركان تحت السقف بالترتيب الذي في الحديث، من اليمين: الشهادة، ثم الصلاة، ثم الزكاة، ثم الحجّ، ثم صوم رمضان.',
+   'Put the pillars under the roof in the order of the hadith, from the right: the shahāda, then the prayer, then zakat, then the pilgrimage, then fasting Ramadan.',
+   'Zet de zuilen onder het dak in de volgorde van de hadith, van rechts: de shahāda, dan het gebed, dan de zakat, dan de bedevaart, dan het vasten van Ramadan.'),
+  learn:{h:T3('أركان الإسلام','The pillars of Islam','De zuilen van de islam'),
+   ar:'بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلاَةِ، وَإِيتَاءِ الزَّكَاةِ، وَالْحَجِّ، وَصَوْمِ رَمَضَانَ',key:'بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ',
+   tr:T3('','“Islam is built on five: bearing witness that there is no god but Allah and that Muhammad is the messenger of Allah, establishing the prayer, giving zakat, the pilgrimage, and fasting Ramadan.”','“De islam is gebouwd op vijf: getuigen dat er geen god is dan Allah en dat Mohammed de boodschapper van Allah is, het gebed verrichten, zakat geven, de bedevaart, en het vasten van Ramadan.”'),
+   p:T3('رفعتَ السقف على خمسة أركان. شبّه النبي ﷺ الإسلام ببناء: الشهادة أساسه، والصلاة والزكاة والحجّ والصوم أعمدته. وإذا سقط ركن مال البناء كلّه، ولهذا نحافظ عليها جميعًا.',
+    'You raised the roof on five pillars. The Prophet ﷺ compared Islam to a building: the shahāda is its foundation, and prayer, zakat, the pilgrimage and fasting are its pillars. If one pillar falls the whole building leans, which is why we take care of all of them.',
+    'Je zette het dak op vijf zuilen. De Profeet ﷺ vergeleek de islam met een gebouw: de shahāda is het fundament, en gebed, zakat, bedevaart en vasten zijn de zuilen. Als één zuil valt, helt het hele gebouw over, daarom zorgen we voor allemaal.'),
+   src:SRC('صحيح البخاري 8، عن ابن عمر','Sahih al-Bukhari 8, narrated by Ibn ʿUmar','Sahih al-Bukhari 8, overgeleverd door Ibn ʿUmar')}},
+ {id:'hasanat',grid:[2,4],par:3,diff:2,reveal:'حسنة',
+  title:T3('إن الله كتب الحسنات والسيئات','Allah wrote the good and the bad deeds','Allah schreef de goede en de slechte daden'),
+  cards:[{id:'sayyia',scene:'h_hs_sayyia',at:0},{id:'taraka',scene:'h_hs_taraka',at:1},{id:'amal',scene:'h_hs_amal',at:2},{id:'niyya',scene:'h_hs_niyya',at:3},
+   {id:'b',scene:'h_hs_rec_hs1',at:4},{id:'c',scene:'h_hs_rec_hs10',at:5},{id:'a',scene:'h_hs_rec_hs1',at:6},{id:'d',scene:'h_hs_rec_hs0',at:7}],
+  goal:{scene:{niyya:'h_hs_niyyaOn',amal:'h_hs_amalOn',taraka:'h_hs_tarakaOn',sayyia:'h_hs_sayyiaOn'}},keep:['niyya','amal','taraka','sayyia','a','b','c','d'],
+  sol:[['move','a',7],['move','c',6],['move','b',5]],
+  hint:T3('في الأعلى أربعة أحوال، وفي الأسفل ما يُكتب لكلٍّ منها. ضع تحت كل حال ما يكتبه الله له كما في الحديث. انتبه: من همّ بسيّئة ثم تركها لله لا تُكتب عليه سيّئة.',
+   'At the top are four cases, and below is what is written for each. Put under each case what Allah writes for it, as in the hadith. Careful: whoever thinks of a bad deed and then leaves it for Allah does not get a bad deed written.',
+   'Bovenaan staan vier gevallen, en eronder wat er voor elk geschreven wordt. Zet onder elk geval wat Allah ervoor schrijft, zoals in de hadith. Let op: wie aan een slechte daad denkt en die dan voor Allah laat, krijgt geen slechte daad opgeschreven.'),
+  learn:{h:T3('كرم الله في الحساب','Allah’s generosity in the reckoning','Allahs vrijgevigheid bij de afrekening'),
+   ar:'فَمَنْ هَمَّ بِحَسَنَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللَّهُ لَهُ عِنْدَهُ حَسَنَةً كَامِلَةً، فَإِنْ هُوَ هَمَّ بِهَا فَعَمِلَهَا كَتَبَهَا اللَّهُ لَهُ عِنْدَهُ عَشْرَ حَسَنَاتٍ إِلَى سَبْعِمِائَةِ ضِعْفٍ إِلَى أَضْعَافٍ كَثِيرَةٍ، وَمَنْ هَمَّ بِسَيِّئَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللَّهُ لَهُ عِنْدَهُ حَسَنَةً كَامِلَةً، فَإِنْ هُوَ هَمَّ بِهَا فَعَمِلَهَا كَتَبَهَا اللَّهُ لَهُ سَيِّئَةً وَاحِدَةً',key:'عَشْرَ حَسَنَاتٍ إِلَى سَبْعِمِائَةِ ضِعْفٍ',
+   tr:T3('','“Whoever intends a good deed and does not do it, Allah writes it for him as one full good deed. If he intends it and does it, Allah writes it as ten good deeds, up to seven hundred times, up to many times more. Whoever intends a bad deed and does not do it, Allah writes it for him as one full good deed. If he intends it and does it, Allah writes it as one bad deed.”','“Wie een goede daad van plan is en hem niet doet, voor hem schrijft Allah één volledige goede daad. Als hij hem van plan is en doet, schrijft Allah tien goede daden, tot zevenhonderd keer, tot vele malen meer. Wie een slechte daad van plan is en hem niet doet, voor hem schrijft Allah één volledige goede daad. Als hij hem van plan is en doet, schrijft Allah één slechte daad.”'),
+   p:T3('رأيتَ كيف يحسب الله: النيّة الطيّبة وحدها حسنة، والعمل الطيّب عشرة أضعاف وأكثر، وترك السيّئة لله حسنة، والسيّئة إن عُملت واحدة فقط. فلا تستصغر نيّة خير، ولا تيأس إن أخطأت.',
+    'You saw how Allah counts: a good intention alone is a good deed, a good action is ten times and more, leaving a bad deed for Allah is a good deed, and a bad deed, if done, is only one. So never think a good intention is too small, and never give up hope if you make a mistake.',
+    'Je zag hoe Allah telt: een goed voornemen alleen is al een goede daad, een goede handeling is tien keer en meer, een slechte daad laten voor Allah is een goede daad, en een slechte daad, als je hem doet, telt maar één keer. Vind een goed voornemen dus nooit te klein, en geef de hoop niet op als je een fout maakt.'),
+   src:SRC('صحيح البخاري 6491، عن ابن عباس','Sahih al-Bukhari 6491, narrated by Ibn ʿAbbās','Sahih al-Bukhari 6491, overgeleverd door Ibn ʿAbbās')}},
+ {id:'ghar',grid:[2,3],par:3,diff:1,reveal:'غار',
+  title:T3('الثلاثة أصحاب الغار','The three men in the cave','De drie mannen in de grot'),
+  cards:[{id:'riya',scene:'h_gh_riya',at:0},{id:'rock',scene:'h_gh_rock0',at:1},{id:'amana',scene:'h_gh_amana',at:2},{id:'birr',scene:'h_gh_birr',at:3},{id:'iffa',scene:'h_gh_iffa',at:5}],
+  goal:{scene:{rock:'h_gh_rock3'}},keep:['rock'],
+  sol:[['drop','birr','rock'],['drop','iffa','rock'],['drop','amana','rock']],
+  hint:T3('سدّت صخرة الغار على ثلاثة رجال، فدعا كل واحد منهم الله بعمل صالح عمله لوجه الله وحده. اسحب إلى الصخرة الأعمال الخالصة لله، والصخرة تتحرّك قليلًا مع كل عمل.',
+   'A rock closed the cave on three men, and each one called on Allah by a good deed he had done for Allah alone. Drag onto the rock the deeds done sincerely for Allah; the rock moves a little with each one.',
+   'Een rots sloot de grot af voor drie mannen, en ieder van hen riep Allah aan met een goede daad die hij alleen voor Allah had gedaan. Sleep de daden die oprecht voor Allah waren naar de rots; de rots schuift bij elke daad een stukje.'),
+  learn:{h:T3('العمل الخالص','The sincere deed','De oprechte daad'),
+   ar:'اللَّهُمَّ فَإِنْ كُنْتُ فَعَلْتُ ذَلِكَ ابْتِغَاءَ وَجْهِكَ فَافْرُجْ عَنَّا مَا نَحْنُ فِيهِ، فَانْفَرَجَتِ الصَّخْرَةُ فَخَرَجُوا يَمْشُونَ',key:'ابْتِغَاءَ وَجْهِكَ',
+   tr:T3('','“O Allah, if I did that seeking Your Face, then release us from what we are in.” And the rock moved away, and they walked out.','“O Allah, als ik dat deed om Uw Aangezicht te zoeken, bevrijd ons dan uit waar we in zitten.” En de rots schoof weg, en ze liepen naar buiten.'),
+   p:T3('الأوّل برّ والديه حتى انتظرهما الليل كله، والثاني ترك الحرام وهو يقدر عليه خوفًا من الله، والثالث حفظ أجر عامل غائب ونمّاه ثم أعطاه كله. لكن العمل الذي يُفعل ليمدحه الناس لا يحرّك الصخرة: الذي ينفع عند الشدّة هو ما كان لله وحده.',
+    'The first honoured his parents, waiting all night for them to wake. The second left something forbidden that he could have done, out of fear of Allah. The third kept an absent worker’s wage, grew it, and then gave him all of it. A deed done so that people will praise you does not move the rock: what helps in hardship is what was done for Allah alone.',
+    'De eerste eerde zijn ouders en wachtte de hele nacht tot ze wakker werden. De tweede liet iets verbodens dat hij had kunnen doen, uit vrees voor Allah. De derde bewaarde het loon van een afwezige arbeider, liet het groeien en gaf hem toen alles. Een daad die je doet zodat mensen je prijzen, verschuift de rots niet: wat helpt in moeilijke tijden is wat alleen voor Allah gedaan werd.'),
+   src:SRC('صحيح البخاري 2272، عن ابن عمر','Sahih al-Bukhari 2272, narrated by Ibn ʿUmar','Sahih al-Bukhari 2272, overgeleverd door Ibn ʿUmar')}},
+ {id:'banat',grid:[2,3],par:4,diff:1,reveal:'تمرة',
+  title:T3('تمرة بين ابنتين','One date between two daughters','Eén dadel tussen twee dochters'),
+  cards:[{id:'g2',scene:'h_bt_g2',at:0},{id:'g1',scene:'h_bt_g1',at:1},{id:'date',scene:'h_bt_date',at:2},{id:'mom',scene:'h_bt_mom',at:4}],
+  goal:{scene:{mom:'h_bt_momS',g1:'h_bt_g1On',g2:'h_bt_g2On'}},keep:['mom','g1','g2'],
+  sol:[['drop','date','mom'],['move','g1',3],['move','g2',5],['tap','mom']],
+  hint:T3('لم يكن في البيت إلا تمرة واحدة. أعطِها للأمّ، واجعل ابنتيها عن يمينها وشمالها، ثم انقر على الأمّ لترى ماذا فعلت بالتمرة.',
+   'There was only one date in the house. Give it to the mother, put her two daughters on her right and left, then tap the mother to see what she did with the date.',
+   'Er was maar één dadel in huis. Geef die aan de moeder, zet haar twee dochters rechts en links van haar, en tik dan op de moeder om te zien wat ze met de dadel deed.'),
+  learn:{h:T3('رحمة الأمّ','A mother’s mercy','De barmhartigheid van een moeder'),
+   ar:'دَخَلَتِ امْرَأَةٌ مَعَهَا ابْنَتَانِ لَهَا تَسْأَلُ، فَلَمْ تَجِدْ عِنْدِي شَيْئًا غَيْرَ تَمْرَةٍ فَأَعْطَيْتُهَا إِيَّاهَا، فَقَسَمَتْهَا بَيْنَ ابْنَتَيْهَا وَلَمْ تَأْكُلْ مِنْهَا … مَنِ ابْتُلِيَ مِنْ هَذِهِ الْبَنَاتِ بِشَيْءٍ كُنَّ لَهُ سِتْرًا مِنَ النَّارِ',key:'فَقَسَمَتْهَا بَيْنَ ابْنَتَيْهَا وَلَمْ تَأْكُلْ مِنْهَا',
+   tr:T3('','ʿĀʾisha said: “A woman came in with her two daughters, asking. I found nothing with me but one date, so I gave it to her. She split it between her two daughters and ate none of it…” The Prophet ﷺ said: “Whoever is tested with something of these daughters, they will be a shield for him from the Fire.”','ʿĀʾisha zei: “Er kwam een vrouw binnen met haar twee dochters, die om iets vroeg. Ik had niets dan één dadel, dus gaf ik haar die. Ze verdeelde hem tussen haar twee dochters en at er zelf niets van…” De Profeet ﷺ zei: “Wie beproefd wordt met iets van deze dochters, voor hem zullen zij een schild zijn tegen het Vuur.”'),
+   p:T3('كانت الأمّ جائعة مثل ابنتيها، لكنها قسمت التمرة الوحيدة بينهما ولم تأكل شيئًا. ولم تكن عائشة تملك إلا تمرة واحدة فأعطتها. وبشّر النبي ﷺ من يُحسن إلى البنات ويصبر عليهنّ بأنهنّ يكنّ له سترًا من النار.',
+    'The mother was as hungry as her daughters, but she split the only date between them and ate nothing. ʿĀʾisha had only one date and still gave it. And the Prophet ﷺ gave good news to whoever is kind to daughters and patient with them: they will be his shield from the Fire.',
+    'De moeder had net zoveel honger als haar dochters, maar ze verdeelde de enige dadel tussen hen en at zelf niets. ʿĀʾisha had maar één dadel en gaf die toch weg. En de Profeet ﷺ gaf goed nieuws aan wie goed is voor dochters en geduld met hen heeft: zij zullen zijn schild zijn tegen het Vuur.'),
+   src:SRC('صحيح البخاري 1418، عن عائشة','Sahih al-Bukhari 1418, narrated by ʿĀʾisha','Sahih al-Bukhari 1418, overgeleverd door ʿĀʾisha')}},
+ {id:'tajir',grid:[2,3],par:2,diff:1,reveal:'عفو',
+  title:T3('تجاوزوا عنه','Let it go for him','Schenk het hem'),
+  cards:[{id:'tajir',scene:'h_tj_tajir',at:2},{id:'m1',scene:'h_tj_m1',at:1},{id:'end',scene:'h_tj_end',at:0},{id:'g',scene:'h_tj_g',at:4},{id:'m2',scene:'h_tj_m2',at:5}],
+  goal:{scene:{m1:'h_tj_m1A',m2:'h_tj_m2A',end:'h_tj_endOn'}},keep:['tajir','m1','m2','g','end'],
+  sol:[['tap','m2'],['tap','m1']],
+  hint:T3('كان التاجر يقول لفتيانه إذا رأوا مُعسِرًا: تجاوزوا عنه. انقر على كل مُعسِر لا يجد ما يقضي به دينه ليُعفى عنه. أمّا الغنيّ فقد قضى دينه.',
+   'Whenever the merchant’s young men saw someone in hardship, he told them: let it go for him. Tap each man in hardship who cannot pay, so his debt is let go. The rich man has already paid.',
+   'Als de jongemannen van de koopman iemand in nood zagen, zei hij: schenk het hem. Tik op elke man in nood die niet kan betalen, zodat zijn schuld kwijtgescholden wordt. De rijke man heeft al betaald.'),
+  learn:{h:T3('من تجاوز تجاوز الله عنه','Let go, and Allah lets go','Wie kwijtscheldt, wordt kwijtgescholden'),
+   ar:'كَانَ تَاجِرٌ يُدَايِنُ النَّاسَ، فَإِذَا رَأَى مُعْسِرًا قَالَ لِفِتْيَانِهِ تَجَاوَزُوا عَنْهُ، لَعَلَّ اللَّهَ أَنْ يَتَجَاوَزَ عَنَّا، فَتَجَاوَزَ اللَّهُ عَنْهُ',key:'تَجَاوَزُوا عَنْهُ',
+   tr:T3('','“There was a merchant who lent to people. Whenever he saw someone in hardship, he told his young men: let it go for him, perhaps Allah will let it go for us. And Allah let it go for him.”','“Er was een koopman die mensen geld leende. Als hij iemand in nood zag, zei hij tegen zijn jongemannen: schenk het hem, misschien schenkt Allah het ons. En Allah schonk het hem.”'),
+   p:T3('عفوتَ عن المُعسِرَين فتجاوز الله عن التاجر. الجزاء من جنس العمل: سهّل على الناس يسهّل الله عليك، وسامحهم يسامحك الله. وليس على من لا يجد ما يقضي حرج، والعفو عنه أفضل من الضغط عليه.',
+    'You let the two men in hardship off their debts, and Allah let the merchant off. The reward is like the deed: make things easy for people and Allah makes them easy for you; forgive them and Allah forgives you. Someone who truly cannot pay is not to be pressed, and letting it go is better still.',
+    'Je schold de twee mannen in nood hun schuld kwijt, en Allah schold de koopman kwijt. De beloning is als de daad: maak het mensen makkelijk en Allah maakt het jou makkelijk; vergeef hen en Allah vergeeft jou. Wie echt niet kan betalen, mag je niet opjagen, en kwijtschelden is nog beter.'),
+   src:SRC('صحيح البخاري 2078، عن أبي هريرة','Sahih al-Bukhari 2078, narrated by Abū Hurayra','Sahih al-Bukhari 2078, overgeleverd door Abū Hurayra')}}
  ]});
 })();

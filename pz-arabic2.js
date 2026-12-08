@@ -271,6 +271,78 @@ S.a_sptray={label:T3('علامتا الجمع: ـُونَ و ـَات','The plur
 S.a_un={label:T3('ـُونَ','-ūna','-ūna'),art:`<rect width="300" height="300" fill="#f6ecd2"/>${AR(150,190,100,'ـُونَ',INK,'text-anchor="middle"')}`};
 S.a_at={label:T3('ـَات','-āt','-āt'),art:`<rect width="300" height="300" fill="#f6ecd2"/>${AR(150,190,100,'ـَات',INK,'text-anchor="middle"')}`};
 
+/* =====================================================================
+   21 · Opposites: كَبِير صَغِير · طَوِيل قَصِير · حَارّ بَارِد · مَفْتُوح مُغْلَق
+   Each pair has its own kind: a word lights up only beside its opposite.
+   ===================================================================== */
+NurPZ.kinds({op1:'#e2ac46',op2:'#e2ac46',op3:'#e2ac46',op4:'#e2ac46'});
+const OPW={
+ kabir:['كَبِيرٌ','kabīr · big','op1',`<g transform="translate(150 150) scale(1.4)"><ellipse cx="0" cy="0" rx="50" ry="34" fill="#8a8a9a"/><circle cx="-46" cy="-10" r="22" fill="#8a8a9a"/><path d="M-62,0c-10,20 -6,40 4,44" stroke="#8a8a9a" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-30,30v20M-10,30v20M20,30v20M40,30v20" stroke="#7a7a8a" stroke-width="12"/><circle cx="-50" cy="-16" r="3" fill="#2a1d14"/></g>`],
+ saghir:['صَغِيرٌ','ṣaghīr · small','op1',`<g transform="translate(150 170)"><ellipse cx="0" cy="0" rx="12" ry="8" fill="#3a2a1a"/><circle cx="-14" cy="-2" r="6" fill="#3a2a1a"/><circle cx="14" cy="0" r="9" fill="#3a2a1a"/><path d="M-6,6l-6,8M0,6v9M6,6l6,8M-6,-6l-6,-8M6,-6l6,-8" stroke="#3a2a1a" stroke-width="2"/></g>`],
+ tawil:['طَوِيلٌ','ṭawīl · tall','op2',`<rect x="140" y="40" width="20" height="160" fill="#7a5a2a"/><circle cx="150" cy="50" r="40" fill="#5a9a4a"/>`],
+ qasir:['قَصِيرٌ','qaṣīr · short','op2',`<rect x="142" y="160" width="16" height="40" fill="#7a5a2a"/><circle cx="150" cy="156" r="30" fill="#5a9a4a"/>`],
+ harr:['حَارٌّ','ḥārr · hot','op3',`<circle cx="150" cy="120" r="44" fill="#ffb03a"/>${Array.from({length:10},(_,i)=>{const a=i*Math.PI/5;return `<path d="M${f1(150+54*Math.cos(a))},${f1(120+54*Math.sin(a))}L${f1(150+72*Math.cos(a))},${f1(120+72*Math.sin(a))}" stroke="#ff7a2a" stroke-width="6" stroke-linecap="round"/>`}).join('')}`],
+ barid:['بَارِدٌ','bārid · cold','op3',`${[0,1,2].map(i=>{const a=i*Math.PI/3;return `<path d="M${f1(150-70*Math.cos(a))},${f1(120-70*Math.sin(a))}L${f1(150+70*Math.cos(a))},${f1(120+70*Math.sin(a))}" stroke="#7cc8e8" stroke-width="8" stroke-linecap="round"/>`}).join('')}<circle cx="150" cy="120" r="12" fill="#cfe6f2"/>`],
+ maftuh:['مَفْتُوحٌ','maftūḥ · open','op4',`<rect x="100" y="40" width="100" height="170" fill="#2a1d14"/><path d="M100,40L70,56V226L100,210Z" fill="#6f4228"/>${glow(150,130,60,.5)}`],
+ mughlaq:['مُغْلَقٌ','mughlaq · closed','op4',`<rect x="100" y="40" width="100" height="170" fill="#6f4228" stroke="#3a2414" stroke-width="4"/><circle cx="182" cy="130" r="6" fill="#e2ac46"/><rect x="170" y="140" width="22" height="18" rx="3" fill="#8a8a8a"/>`]};
+for(const n in OPW){const [w,t,k,pic]=OPW[n],ps=[{e:'l',at:150,k},{e:'r',at:150,k}];
+ const art=on=>`${paper(on)}${pic}${AR(150,252,46,w,on?'#5a3a10':INK,'text-anchor="middle"')}${lat(150,284,16,t)}${on?`<path d="M0,150H18M282,150H300" stroke="#e2ac46" stroke-width="6"/>`:''}`;
+ S['a_dd_'+n]={label:T3(w,t,t),art:(c,x)=>art(x.on),ports:ps}}
+/* the engine lights a card only when a source reaches it: each pair's first word is a quiet source */
+for(const n of ['kabir','tawil','harr','maftuh'])S['a_dd_'+n].src=[OPW[n][2]];
+
+/* =====================================================================
+   22 · The days of the week: الأَحَد one, الاِثْنَيْن two, الثُّلَاثَاء three, الأَرْبِعَاء four, الخَمِيس five
+   ===================================================================== */
+NurPZ.kinds({dy1:'#e2ac46',dy2:'#e2ac46',dy3:'#e2ac46',dy4:'#e2ac46',dy5:'#e2ac46',dy6:'#e2ac46',dy7:'#e2ac46'});
+const DY4=k=>[{e:'l',at:150,k},{e:'r',at:150,k},{e:'t',at:150,k},{e:'b',at:150,k}];
+const DAYS=[['ahad','الأَحَدُ','al-aḥad · Sunday','أَحَد = ١'],['ithnayn','الاِثْنَيْنِ','al-ithnayn · Monday','اِثْنَانِ = ٢'],['thulatha','الثُّلَاثَاءُ','ath-thulāthāʾ · Tuesday','ثَلَاثَة = ٣'],['arbia','الأَرْبِعَاءُ','al-arbiʿāʾ · Wednesday','أَرْبَعَة = ٤'],['khamis','الخَمِيسُ','al-khamīs · Thursday','خَمْسَة = ٥'],['jumua','الجُمُعَةُ','al-jumuʿa · Friday','يَوْمُ الاجْتِمَاعِ'],['sabt','السَّبْتُ','as-sabt · Saturday','']];
+const dyArt=(i,on)=>{const [,w,t,hint]=DAYS[i];return `${paper(on)}${i<5?Array.from({length:i+1},(_,j)=>`<circle cx="${150+(j-i/2)*30}" cy="70" r="10" fill="${on?'#e2ac46':'#d8c49a'}"/>`).join(''):i===5?`<path d="M120,90a30,30 0 0 1 60,0Z" fill="${on?'#147a72':'#b8c8b8'}"/><rect x="116" y="90" width="68" height="10" fill="${on?'#147a72':'#b8c8b8'}"/>`:`<circle cx="150" cy="70" r="18" fill="${on?'#ffd98a':'#e8dcc0'}"/>`}${AR(150,170,54,w,on?'#5a3a10':INK,'text-anchor="middle"')}${hint?AR(150,226,22,hint,'#9a7a4a','text-anchor="middle"'):''}${lat(150,272,17,t)}`};
+DAYS.forEach(([n],i)=>{const a='dy'+i,b='dy'+(i+1);
+ if(i===0){S['a_ay_'+n]={label:T3(DAYS[i][1],DAYS[i][2],DAYS[i][2]),art:dyArt(0,1),src:['dy1'],ports:DY4('dy1')};return}
+ S['a_ay_'+n]={label:T3(DAYS[i][1],DAYS[i][2],DAYS[i][2]),art:dyArt(i,0),ports:DY4(a),sink:1,power:[{k:a,to:'a_ay_'+n+'On'}]};
+ S['a_ay_'+n+'On']={label:T3(DAYS[i][1],DAYS[i][2],DAYS[i][2]),art:dyArt(i,1),ports:i<6?[...DY4(a),...DY4(b)]:DY4(a),...(i<6?{src:[b]}:{sink:1})}});
+
+/* =====================================================================
+   23 · The word is a noun, a verb or a particle: اِسْم فِعْل حَرْف
+   ===================================================================== */
+const KL={bayt:['بَيْتٌ','bayt · house','ism'],qalam:['قَلَمٌ','qalam · pen','ism'],kataba:['كَتَبَ','kataba · he wrote','fil'],jalasa:['جَلَسَ','jalasa · he sat','fil'],fi:['فِي','fī · in','harf'],min:['مِنْ','min · from','harf']};
+for(const n in KL)S['a_kl_'+n]={label:T3(KL[n][0],KL[n][1],KL[n][1]),art:`${paper(0)}${AR(150,170,72,KL[n][0],INK,'text-anchor="middle"')}${lat(150,240,20,KL[n][1])}`};
+const KB={ism:['اِسْمٌ','ism · noun','شَيْءٌ أَوْ شَخْصٌ أَوْ مَكَانٌ','#147a72'],fil:['فِعْلٌ','fiʿl · verb','عَمَلٌ فِي زَمَنٍ','#b8542e'],harf:['حَرْفٌ','ḥarf · particle','يَرْبِطُ الكَلِمَاتِ','#5a4a7a']};
+const kbArt=(b,got)=>{const [w,t,d,c]=KB[b];return `<rect width="300" height="300" fill="${got.length===2?'#f6e0a0':'#efe2c2'}"/>${got.length===2?glow(150,150,150,.5):''}<rect x="30" y="130" width="240" height="130" rx="12" fill="${c}" opacity=".85"/>${AR(150,62,40,w,c,'text-anchor="middle"')}${AR(150,104,18,d,'#5a3a10','text-anchor="middle"')}${got.map((n,i)=>AR(i?95:205,212,36,KL[n][0],'#fff6dc','text-anchor="middle"')).join('')}${lat(150,286,16,t)}`};
+for(const b in KB){const ws=Object.keys(KL).filter(n=>KL[n][2]===b);
+ S['a_kb_'+b+'0']={label:T3(KB[b][0],KB[b][1],KB[b][1]),art:kbArt(b,[]),accept:Object.fromEntries(ws.map(n=>['a_kl_'+n,'a_kb_'+b+'_'+n]))};
+ for(const n of ws){const o=ws.find(m=>m!==n);S['a_kb_'+b+'_'+n]={label:T3(KB[b][0],KB[b][1],KB[b][1]),art:kbArt(b,[n]),accept:{['a_kl_'+o]:'a_kb_'+b+'2'}}}
+ S['a_kb_'+b+'2']={label:T3(KB[b][0],KB[b][1],KB[b][1]),art:kbArt(b,ws)}}
+
+/* =====================================================================
+   24 · The present tense letters أ ن ت ي: أَكْتُبُ نَكْتُبُ تَكْتُبُ يَكْتُبُ
+   The verb below each picture lights when its first letter fits the person above.
+   ===================================================================== */
+const MU={a:['أَكْتُبُ','aktubu · I write','k_ana'],n:['نَكْتُبُ','naktubu · we write','k_nahnu'],t:['تَكْتُبُ','taktubu · you write','k_anta'],y:['يَكْتُبُ','yaktubu · he writes','k_huwa']};
+const MUo=['a','n','t','y'];
+for(const p in MU){const [w,t,k]=MU[p],nx=MUo[(MUo.indexOf(p)+1)%4];
+ const art=on=>`${paper(on)}${plug(on,'#e2ac46')}${AR(150,186,74,w,on?'#5a3a10':INK,'text-anchor="middle"')}${lat(150,262,20,t)}`;
+ S['a_mu_'+p]={label:T3(w,t,t),art:(c,x)=>art(x.on),ports:[{e:'t',at:150,k}],tap:[{x:150,y:160,r:130,set:'a_mu_'+nx}]}}
+
+/* =====================================================================
+   25 · Possession (al-iḍāfa): كِتَابُ الوَلَدِ · بَابُ البَيْتِ · قَلَمُ المُعَلِّمِ
+   The first word drops its al- and its tanwīn; the second keeps al- and takes a kasra.
+   ===================================================================== */
+NurPZ.kinds({id1:'#e2ac46',id2:'#e2ac46',id3:'#e2ac46'});
+const IDF={1:{m:['الكِتَابُ','كِتَابٌ','كِتَابُ'],i:['الوَلَدُ','الوَلَدِ'],t:'kitābu l-waladi · the boy’s book',
+  pic:`${person(110,250,1.3,'#1d3f86',{mood:'glad'})}${book(200,190,'#b8542e',1.4)}`},
+ 2:{m:['البَابُ','بَابٌ','بَابُ'],i:['البَيْتُ','البَيْتِ'],t:'bābu l-bayti · the door of the house',
+  pic:`<rect x="60" y="120" width="180" height="130" fill="#efe2c2"/><path d="M50,120L150,60L250,120Z" fill="#b8542e"/><path d="${arch(120,170,60,250)}" fill="#6f4228"/>`},
+ 3:{m:['القَلَمُ','قَلَمٌ','قَلَمُ'],i:['المُعَلِّمُ','المُعَلِّمِ'],t:'qalamu l-muʿallimi · the teacher’s pen',
+  pic:`${person(100,250,1.3,'#147a72',{mood:'glad'})}<path d="M160,200L250,110" stroke="#e2ac46" stroke-width="12" stroke-linecap="round"/><path d="M160,200l-10,10l14,-4Z" fill="#2a1d14"/>`}};
+for(const r in IDF){const o=IDF[r],k='id'+r;
+ o.m.forEach((w,j)=>{const ok=j===2;S[`a_id_m${r}_${j}`]={label:T3(w,w,w),art:`${paper(ok)}${AR(150,180,64,w,ok?'#5a3a10':INK,'text-anchor="middle"')}${ok?AR(150,238,18,'مُضَافٌ','#9a7a4a','text-anchor="middle"')+lat(150,266,15,'the thing owned'):''}${ok?`<path d="M0,150H20" stroke="#e2ac46" stroke-width="6"/>`:''}`,...(ok?{src:[k],ports:[{e:'l',at:150,k}]}:{}),tap:[{x:150,y:150,r:140,set:`a_id_m${r}_${(j+1)%3}`}]}});
+ o.i.forEach((w,j)=>{const ok=j===1;S[`a_id_i${r}_${j}`]={label:T3(w,w,w),art:(c,x)=>`${paper(ok&&x.on)}${AR(150,180,60,w,ok&&x.on?'#5a3a10':INK,'text-anchor="middle"')}${ok?AR(150,238,18,'مُضَافٌ إِلَيْهِ','#9a7a4a','text-anchor="middle"')+lat(150,266,15,'the owner'):''}`,...(ok?{ports:[{e:'l',at:150,k},{e:'r',at:150,k}]}:{}),tap:[{x:150,y:150,r:140,set:`a_id_i${r}_${1-j}`}]}});
+ const pa=on=>`<rect width="300" height="300" fill="${on?'#f6e0a0':'url(#pzwall)'}"/>${on?glow(150,160,140,.5):''}${o.pic}${on?AR(150,46,24,o.m[2]+' '+o.i[1],'#5a3a10','text-anchor="middle"')+lat(150,284,15,o.t):''}`;
+ S['a_id_p'+r]={label:T3('صورة','A picture','Een plaatje'),art:pa(0),ports:[{e:'r',at:150,k}],sink:1,power:[{k,to:'a_id_p'+r+'On'}]};
+ S['a_id_p'+r+'On']={label:T3(o.m[2]+' '+o.i[1],o.t,o.t),art:pa(1),ports:[{e:'r',at:150,k}],sink:1}}
+
 NurPZ.scenes(S);
 NurPZ.add({id:'arabic-vowels',subject:'arabic',start:5,
  title:T3('أصوات الحروف','The sounds of the letters','De klanken van de letters'),
@@ -493,6 +565,87 @@ NurPZ.add({id:'arabic-vowels',subject:'arabic',start:5,
    p:T3('هذا جمع «سالم» لأن الكلمة تبقى كما هي وتُزاد عليها علامة: «ـُونَ» لجمع المذكّر، و«ـَات» لجمع المؤنّث. ولاحظ أن التاء المربوطة تسقط قبل «ـَات»: مُعَلِّمَة ← مُعَلِّمَات. وفي القرآن: «إِنَّ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ» (33:35).',
     'This plural is called “sound” because the word stays whole and an ending is added: -ūna for men, -āt for women. Notice that tāʾ marbūṭa drops before -āt: muʿallima → muʿallimāt. In the Qur’an: “inna l-muslimīna wa-l-muslimāt”, the Muslim men and the Muslim women (33:35).',
     'Dit meervoud heet “regelmatig” omdat het woord heel blijft en er een uitgang bij komt: -ūna voor mannen, -āt voor vrouwen. Let op dat tāʾ marbūṭa wegvalt voor -āt: muʿallima → muʿallimāt. In de Koran: “inna l-muslimīna wa-l-muslimāt”, de moslimmannen en de moslimvrouwen (33:35).'),
-   src:SRC('قواعد النحو العربي: جمع المذكّر والمؤنّث السالم؛ القرآن 33:35','Arabic grammar: the sound plural; Qur’an 33:35','Arabische grammatica: het regelmatige meervoud; Koran 33:35')}}
+   src:SRC('قواعد النحو العربي: جمع المذكّر والمؤنّث السالم؛ القرآن 33:35','Arabic grammar: the sound plural; Qur’an 33:35','Arabische grammatica: het regelmatige meervoud; Koran 33:35')}},
+{id:'addad',grid:[2,4],par:4,diff:1,reveal:'ضد',
+  title:T3('الكلمة وضدّها','A word and its opposite','Een woord en zijn tegendeel'),
+  cards:[{id:'saghir',scene:'a_dd_saghir',at:0},{id:'harr',scene:'a_dd_harr',at:1},{id:'maftuh',scene:'a_dd_maftuh',at:2},{id:'qasir',scene:'a_dd_qasir',at:3},
+   {id:'mughlaq',scene:'a_dd_mughlaq',at:4},{id:'kabir',scene:'a_dd_kabir',at:5},{id:'tawil',scene:'a_dd_tawil',at:6},{id:'barid',scene:'a_dd_barid',at:7}],
+  goal:{powered:['saghir','qasir','barid','mughlaq']},keep:['kabir','saghir','tawil','qasir','harr','barid','maftuh','mughlaq'],
+  sol:[['move','kabir',3],['move','saghir',2],['move','tawil',1],['move','qasir',0]],
+  hint:T3('ضع كل كلمة بجانب ضدّها في الصف نفسه: الكبير بجانب الصغير، والطويل بجانب القصير، والحارّ بجانب البارد، والمفتوح بجانب المغلق.',
+   'Put each word next to its opposite in the same row: big next to small, tall next to short, hot next to cold, open next to closed.',
+   'Zet elk woord naast zijn tegendeel in dezelfde rij: groot naast klein, lang naast kort, heet naast koud, open naast dicht.'),
+  learn:{h:T3('الأضداد','Opposites','Tegendelen'),
+   ar:'كَبِيرٌ وَصَغِيرٌ، طَوِيلٌ وَقَصِيرٌ، حَارٌّ وَبَارِدٌ، مَفْتُوحٌ وَمُغْلَقٌ',key:'كَبِيرٌ ≠ صَغِيرٌ',
+   tr:T3('','“big and small, tall and short, hot and cold, open and closed”','“groot en klein, lang en kort, heet en koud, open en dicht”'),
+   p:T3('جمعتَ كل كلمة مع ضدّها. حفظ الكلمات أزواجًا يجعلها أسهل: إذا عرفتَ «كبير» تذكّرتَ «صغير». وفي القرآن أضداد كثيرة: الليل والنهار، والظلمات والنور، والحياة والموت.',
+    'You put every word with its opposite. Learning words in pairs makes them easier: when you know kabīr, you remember ṣaghīr. The Qur’an has many opposites too: night and day (al-layl wa n-nahār), darkness and light (aẓ-ẓulumāt wa n-nūr), life and death.',
+    'Je zette elk woord bij zijn tegendeel. Woorden in paren leren maakt ze makkelijker: als je kabīr kent, onthoud je ṣaghīr. De Koran heeft ook veel tegendelen: nacht en dag (al-layl wa n-nahār), duisternis en licht (aẓ-ẓulumāt wa n-nūr), leven en dood.'),
+   src:SRC('مفردات عربية: الأضداد','Arabic vocabulary: opposites','Arabische woordenschat: tegendelen')}},
+ {id:'ayyam',grid:[2,4],par:5,diff:1,reveal:'يوم',
+  title:T3('أيّام الأسبوع','The days of the week','De dagen van de week'),
+  cards:[{id:'ithnayn',scene:'a_ay_ithnayn',at:0},{id:'jumua',scene:'a_ay_jumua',at:1},{id:'arbia',scene:'a_ay_arbia',at:2},{id:'ahad',scene:'a_ay_ahad',at:3},
+   {id:'sabt',scene:'a_ay_sabt',at:4},{id:'thulatha',scene:'a_ay_thulatha',at:6},{id:'khamis',scene:'a_ay_khamis',at:7}],
+  goal:{scene:{ithnayn:'a_ay_ithnaynOn',thulatha:'a_ay_thulathaOn',arbia:'a_ay_arbiaOn',khamis:'a_ay_khamisOn',jumua:'a_ay_jumuaOn',sabt:'a_ay_sabtOn'}},keep:['ahad','ithnayn','thulatha','arbia','khamis','jumua','sabt'],
+  sol:[['move','ithnayn',2],['move','thulatha',1],['move','khamis',4],['move','jumua',5],['move','sabt',6]],
+  hint:T3('الأحد يبدأ. كل يوم يضيء إذا كان بجانب اليوم الذي قبله. انظر إلى الأسماء: الأحد من «واحد»، والاثنين من «اثنان»، والثلاثاء من «ثلاثة»…',
+   'Al-aḥad starts. Each day lights up when it is next to the day before it. Look at the names: al-aḥad comes from “one”, al-ithnayn from “two”, ath-thulāthāʾ from “three”…',
+   'Al-aḥad begint. Elke dag licht op als hij naast de dag ervoor staat. Kijk naar de namen: al-aḥad komt van “één”, al-ithnayn van “twee”, ath-thulāthāʾ van “drie”…'),
+  learn:{h:T3('أسماء الأيام','The names of the days','De namen van de dagen'),
+   ar:'الأَحَدُ، الاِثْنَيْنِ، الثُّلَاثَاءُ، الأَرْبِعَاءُ، الخَمِيسُ، الجُمُعَةُ، السَّبْتُ',key:'الأَحَدُ · الاِثْنَيْنِ · الثُّلَاثَاءُ',
+   tr:T3('','“Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday”','“zondag, maandag, dinsdag, woensdag, donderdag, vrijdag, zaterdag”'),
+   p:T3('رتّبتَ الأسبوع. خمسة أيام أسماؤها أعداد: الأحد (واحد)، والاثنين (اثنان)، والثلاثاء (ثلاثة)، والأربعاء (أربعة)، والخميس (خمسة). والجمعة من الاجتماع، لأن المسلمين يجتمعون فيها للصلاة، وفي القرآن سورة باسمها.',
+    'You put the week in order. Five days have numbers for names: al-aḥad (one), al-ithnayn (two), ath-thulāthāʾ (three), al-arbiʿāʾ (four) and al-khamīs (five). Al-jumuʿa comes from “gathering”, because Muslims gather on it for the prayer, and a sūra of the Qur’an carries its name.',
+    'Je zette de week op volgorde. Vijf dagen hebben getallen als naam: al-aḥad (één), al-ithnayn (twee), ath-thulāthāʾ (drie), al-arbiʿāʾ (vier) en al-khamīs (vijf). Al-jumuʿa komt van “samenkomen”, omdat moslims dan samenkomen voor het gebed, en een soera van de Koran draagt die naam.'),
+   src:SRC('مفردات عربية: أيام الأسبوع؛ سورة الجمعة','Arabic vocabulary: the days of the week; Sūrat al-Jumuʿa','Arabische woordenschat: de dagen van de week; Soera al-Jumuʿa')}},
+ {id:'kalima',grid:[3,3],par:6,diff:1,reveal:'كلمة',
+  title:T3('اسم وفعل وحرف','Noun, verb and particle','Naamwoord, werkwoord en partikel'),
+  cards:[{id:'harf',scene:'a_kb_harf0',at:0},{id:'fil',scene:'a_kb_fil0',at:1},{id:'ism',scene:'a_kb_ism0',at:2},
+   {id:'bayt',scene:'a_kl_bayt',at:3},{id:'kataba',scene:'a_kl_kataba',at:4},{id:'fi',scene:'a_kl_fi',at:5},{id:'qalam',scene:'a_kl_qalam',at:6},{id:'min',scene:'a_kl_min',at:7},{id:'jalasa',scene:'a_kl_jalasa',at:8}],
+  goal:{scene:{ism:'a_kb_ism2',fil:'a_kb_fil2',harf:'a_kb_harf2'}},keep:['ism','fil','harf'],
+  sol:[['drop','bayt','ism'],['drop','qalam','ism'],['drop','kataba','fil'],['drop','jalasa','fil'],['drop','fi','harf'],['drop','min','harf']],
+  hint:T3('كل كلمة في العربية واحدة من ثلاث: اسم لشيء أو شخص أو مكان، أو فعل لعمل في زمن، أو حرف يربط الكلمات. اسحب كل كلمة إلى صندوقها.',
+   'Every Arabic word is one of three: a noun for a thing, person or place; a verb for an action in time; or a particle that links words. Drag each word into its box.',
+   'Elk Arabisch woord is een van drie: een naamwoord voor een ding, persoon of plaats; een werkwoord voor een handeling in de tijd; of een partikel dat woorden verbindt. Sleep elk woord naar zijn doos.'),
+  learn:{h:T3('أقسام الكلمة','The three kinds of word','De drie soorten woorden'),
+   ar:'الكَلِمَةُ ثَلَاثَةُ أَقْسَامٍ: اِسْمٌ، وَفِعْلٌ، وَحَرْفٌ',key:'اِسْمٌ · فِعْلٌ · حَرْفٌ',
+   tr:T3('','“The word has three kinds: noun, verb and particle.”','“Het woord heeft drie soorten: naamwoord, werkwoord en partikel.”'),
+   p:T3('بيت وقلم أسماء، لأنها أشياء. كتب وجلس أفعال، لأنها أعمال حدثت في زمن مضى. في ومن حروف، لا يُفهم معناها وحدها، بل تربط بين الكلمات: الكتاب في البيت. وهذا أوّل درس في النحو العربي منذ مئات السنين.',
+    'Bayt and qalam are nouns, because they are things. Kataba and jalasa are verbs, because they are actions that happened in the past. Fī and min are particles: their meaning is not complete alone, they link words, as in al-kitābu fī l-bayt, the book is in the house. This has been the first lesson of Arabic grammar for hundreds of years.',
+    'Bayt en qalam zijn naamwoorden, want het zijn dingen. Kataba en jalasa zijn werkwoorden, want het zijn handelingen die in het verleden gebeurden. Fī en min zijn partikels: hun betekenis is niet compleet op zichzelf, ze verbinden woorden, zoals in al-kitābu fī l-bayt, het boek is in het huis. Dit is al honderden jaren de eerste les van de Arabische grammatica.'),
+   src:SRC('قواعد النحو العربي: أقسام الكلمة','Arabic grammar: the parts of speech','Arabische grammatica: de woordsoorten')}},
+ {id:'mudari',grid:[2,4],par:3,diff:2,reveal:'أنيت',
+  title:T3('أَكْتُبُ نَكْتُبُ تَكْتُبُ يَكْتُبُ','I write, we write, you write, he writes','Ik schrijf, wij schrijven, jij schrijft, hij schrijft'),
+  cards:[{id:'pnahnu',scene:'a_pp2_nahnu',at:0},{id:'phuwa',scene:'a_pp2_huwa',at:1},{id:'panta',scene:'a_pp2_anta',at:2},{id:'pana',scene:'a_pp2_ana',at:3},
+   {id:'vt',scene:'a_mu_t',at:4},{id:'vn',scene:'a_mu_n',at:5},{id:'va',scene:'a_mu_a',at:6},{id:'vy',scene:'a_mu_y',at:7}],
+  goal:{powered:['va','vn','vt','vy']},keep:['pana','panta','phuwa','pnahnu','va','vn','vt','vy'],
+  sol:[['move','va',7],['move','vy',5],['move','vn',4]],
+  hint:T3('الفعل المضارع يبدأ بحرف يدلّ على الفاعل: أ لأنا، ن لنحن، ت لأنتَ، ي لهو. ضع تحت كل صورة الفعل الذي يبدأ بحرفها، أو انقر على الفعل لتغيّر حرفه الأوّل.',
+   'A present-tense verb starts with a letter that tells you who does it: a- for I, n- for we, t- for you, y- for he. Put under each picture the verb that starts with its letter, or tap a verb to change its first letter.',
+   'Een werkwoord in de tegenwoordige tijd begint met een letter die zegt wie het doet: a- voor ik, n- voor wij, t- voor jij, y- voor hij. Zet onder elk plaatje het werkwoord dat met de juiste letter begint, of tik op een werkwoord om de eerste letter te veranderen.'),
+  learn:{h:T3('حروف المضارعة: أنيت','The present-tense letters: a n y t','De letters van de tegenwoordige tijd: a n y t'),
+   ar:'أَنَا أَكْتُبُ، نَحْنُ نَكْتُبُ، أَنْتَ تَكْتُبُ، هُوَ يَكْتُبُ',key:'أَكْتُبُ · نَكْتُبُ · تَكْتُبُ · يَكْتُبُ',
+   tr:T3('','“I write, we write, you write, he writes”','“ik schrijf, wij schrijven, jij schrijft, hij schrijft”'),
+   p:T3('الأصل «كتب» واحد، والحرف الأوّل يتغيّر بحسب من يكتب: أ للمتكلّم، ن للمتكلّمين، ت للمخاطَب، ي للغائب. يحفظها الطلاب في كلمة واحدة: «أَنَيْتُ». وتسمع ذلك في الفاتحة: «إيّاك نَعبد وإيّاك نَستعين»، بحرف النون لأننا نقولها معًا.',
+    'The root k-t-b stays the same, and the first letter changes with who is writing: a- for the speaker, n- for “we”, t- for “you”, y- for “he”. Students remember them in one word: anaytu. You hear it in al-Fātiḥa: iyyāka naʿbudu wa iyyāka nastaʿīn, with n-, because we say it together.',
+    'De wortel k-t-b blijft hetzelfde, en de eerste letter verandert met wie er schrijft: a- voor de spreker, n- voor “wij”, t- voor “jij”, y- voor “hij”. Leerlingen onthouden ze in één woord: anaytu. Je hoort het in al-Fātiḥa: iyyāka naʿbudu wa iyyāka nastaʿīn, met n-, omdat we het samen zeggen.'),
+   src:SRC('قواعد الصرف العربي: الفعل المضارع؛ القرآن 1:5','Arabic word forms: the present tense; Qur’an 1:5','Arabische woordvormen: de tegenwoordige tijd; Koran 1:5')}},
+ {id:'idafa',grid:[3,3],par:7,diff:2,reveal:'لـِ',
+  title:T3('كتابُ الولدِ','The boy’s book','Het boek van de jongen'),
+  cards:[{id:'p1',scene:'a_id_p1',at:0},{id:'i1',scene:'a_id_i1_0',at:1},{id:'m1',scene:'a_id_m1_0',at:2},
+   {id:'p2',scene:'a_id_p2',at:3},{id:'i2',scene:'a_id_i2_0',at:4},{id:'m2',scene:'a_id_m2_1',at:5},
+   {id:'p3',scene:'a_id_p3',at:6},{id:'i3',scene:'a_id_i3_1',at:7},{id:'m3',scene:'a_id_m3_0',at:8}],
+  goal:{scene:{p1:'a_id_p1On',p2:'a_id_p2On',p3:'a_id_p3On'}},keep:['p1','p2','p3','i1','i2','i3','m1','m2','m3'],
+  sol:[['tap','m1'],['tap','m1'],['tap','i1'],['tap','m2'],['tap','i2'],['tap','m3'],['tap','m3']],
+  hint:T3('في كل سطر شيء وصاحبه. الكلمة الأولى (المملوك) بلا «ال» وبلا تنوين، والثانية (المالك) فيها «ال» وتنتهي بكسرة. انقر على الكلمات حتى تصحّ.',
+   'Each row is a thing and its owner. The first word (the thing owned) has no al- and no tanwīn; the second (the owner) has al- and ends in a kasra. Tap the words until they are right.',
+   'Elke rij is een ding en zijn eigenaar. Het eerste woord (het ding) heeft geen al- en geen tanwīn; het tweede (de eigenaar) heeft al- en eindigt op een kasra. Tik op de woorden tot ze goed zijn.'),
+  learn:{h:T3('الإضافة','Possession (al-iḍāfa)','Bezit (al-iḍāfa)'),
+   ar:'كِتَابُ الوَلَدِ، بَابُ البَيْتِ، قَلَمُ المُعَلِّمِ',key:'كِتَابُ الوَلَدِ',
+   tr:T3('','“the boy’s book, the door of the house, the teacher’s pen”','“het boek van de jongen, de deur van het huis, de pen van de leraar”'),
+   p:T3('في العربية لا نقول «كتاب لِ الولد»، بل نضع الكلمتين متجاورتين: كتابُ الولدِ. الأولى تسقط منها «ال» والتنوين لأنها صارت معروفة بصاحبها، والثانية مجرورة بالكسرة. وفي القرآن: «ناقةُ اللهِ» و«رسولُ اللهِ» و«بيتي».',
+    'Arabic does not say “book of the boy” with a separate word: it puts the two words side by side, kitābu l-waladi. The first loses al- and its tanwīn, because its owner already makes it definite, and the second takes a kasra. In the Qur’an: nāqatu llāh (Allah’s she-camel), rasūlu llāh (Allah’s messenger).',
+    'Arabisch zegt niet “boek van de jongen” met een apart woord: het zet de twee woorden naast elkaar, kitābu l-waladi. Het eerste verliest al- en zijn tanwīn, omdat de eigenaar het al bepaald maakt, en het tweede krijgt een kasra. In de Koran: nāqatu llāh (de kamelin van Allah), rasūlu llāh (de boodschapper van Allah).'),
+   src:SRC('قواعد النحو العربي: الإضافة','Arabic grammar: the iḍāfa','Arabische grammatica: de iḍāfa')}}
  ]});
 })();
