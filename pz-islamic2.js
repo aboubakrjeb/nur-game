@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 if(!window.NurPZ||!NurPZ.kit||!NurPZ.kit.person)return;
-const {T3,AR,arch,star8,TE,f1,SRC,stars,person,stream,label,date,glow}=NurPZ.kit;
+const {T3,AR,arch,star8,TE,f1,SRC,stars,person,stream,trail,label,date,glow}=NurPZ.kit;
 const S={};
 
 /* =====================================================================
@@ -76,6 +76,69 @@ S.i_fam={label:T3('عائلة فقيرة','A poor family','Een arm gezin'),art:f
 S.i_famOpen={label:T3('عائلة فقيرة، وقد حان وقت زكاة الفطر','A poor family, and the time of zakat al-fitr has come','Een arm gezin, en de tijd van de zakat al-fitr is gekomen'),art:famArt('open'),ports:[{e:'l',at:150,k:'eidT'}],sink:1,accept:{i_saD:'i_famFed',i_saB:'i_famFed'}};
 S.i_famFed={label:T3('للعائلة طعام يوم العيد','The family has food on the day of ʿEid','Het gezin heeft eten op de dag van het ʿied'),art:famArt('fed')};
 
+/* =====================================================================
+   8 · Say bismillah, eat with your right hand, eat from what is near you (Bukhari 5376)
+   ===================================================================== */
+NurPZ.kinds({bism:'#9fe3c8',sai:'#ffd98a',call:'#7fe0c9',walk:'#e9c98a',spread:'#cfe8a0'});
+const rug=`<rect width="300" height="300" fill="#7a2a2a"/>${[0,1,2,3,4].map(i=>`<rect x="${10+i*60}" y="10" width="40" height="280" fill="#8a3a2a" opacity=".5"/>`).join('')}<rect x="10" y="10" width="280" height="280" fill="none" stroke="#e2ac46" stroke-width="3"/>`;
+const boyArt=said=>`${rug}${person(130,262,1.9,'#147a72',{mood:said?'glad':''})}${said?`<rect x="150" y="40" width="140" height="56" rx="16" fill="#fff6dc"/><path d="M170,96l-14,24l30,-24Z" fill="#fff6dc"/>${AR(220,80,30,'بِسْمِ اللَّهِ','#2a1d14','text-anchor="middle"')}`:''}${stream('M200,150H300',said,6).replace(/#2f7fa8|url\(#pzwater\)/g,'#9fe3c8')}`;
+S.i_e_boy={label:T3('غلام جلس إلى الطعام','A boy sits down to eat','Een jongen gaat zitten om te eten'),art:boyArt(0),tap:[{x:130,y:160,r:90,set:'i_e_boyB'}]};
+S.i_e_boyB={label:T3('الغلام يقول: بسم الله','The boy says: bismillah','De jongen zegt: bismillah'),art:boyArt(1),src:['bism'],ports:[{e:'r',at:150,k:'bism'}]};
+const handArt=(right,on)=>`<rect width="300" height="300" fill="#e7d5ad"/>${AR(150,60,30,right?'اليُمْنَى':'اليُسْرَى','#5a3a10','text-anchor="middle"')}
+ <g transform="translate(150 170) scale(${right?1:-1} 1)"><path d="M-110,30C-60,20 -10,10 20,4" stroke="#c98f62" stroke-width="34" stroke-linecap="round" fill="none"/><path d="M20,-10C40,-14 64,-8 70,4C60,16 40,20 20,18Z" fill="#c98f62" stroke="#9a6440" stroke-width="2"/>${[0,1,2].map(i=>`<path d="M56,${-4+i*8}h22" stroke="#c98f62" stroke-width="7" stroke-linecap="round"/>`).join('')}</g>
+ ${on?`<path d="M0,150H300" stroke="#9fe3c8" stroke-width="3" stroke-dasharray="4 8"/>`:''}`;
+S.i_e_handR={label:T3('اليد اليمنى','The right hand','De rechterhand'),art:(c,x)=>handArt(1,x.on),ports:[{e:'l',at:150,k:'bism'},{e:'r',at:150,k:'bism'}]};
+S.i_e_handL={label:T3('اليد اليسرى','The left hand','De linkerhand'),art:(c,x)=>handArt(0,x.on),ports:[{e:'l',at:220,k:'bism'},{e:'r',at:80,k:'bism'}]};
+const dishArt=k=>`${rug}<ellipse cx="150" cy="170" rx="130" ry="80" fill="#b8892f" stroke="#7a5a1c" stroke-width="4"/><ellipse cx="150" cy="166" rx="108" ry="62" fill="#e8c88a"/>
+ ${[...Array(22)].map((_,i)=>{const a=i*2.4,r=20+(i*13)%70;return `<circle cx="${f1(150+Math.cos(a)*r*1.3)}" cy="${f1(166+Math.sin(a)*r*.7)}" r="8" fill="${i%3?'#c9a040':'#8a5a2a'}"/>`}).join('')}
+ ${k==='eat'?`<rect x="40" y="150" width="56" height="40" rx="10" fill="#7a2a2a" opacity=".6"/><circle cx="68" cy="170" r="40" fill="url(#pzglowS)" opacity=".8"/>`:''}${person(150,96,.9,'#1d3f86',{arms:false})}${person(250,110,.8,'#7a2a4a',{arms:false})}`;
+S.i_e_dish={label:T3('قصعة يأكل منها الجميع','A shared dish everyone eats from','Een gedeelde schaal waar iedereen uit eet'),art:dishArt(''),ports:[{e:'l',at:150,k:'bism'}],sink:1,power:[{k:'bism',to:'i_e_dishOn'}]};
+S.i_e_dishOn={label:T3('يأكل باليمين مما يليه','Eating with the right hand, from the side nearest','Eten met de rechterhand, van de kant die het dichtst bij is'),art:dishArt('eat'),ports:[{e:'l',at:150,k:'bism'}],sink:1};
+
+/* =====================================================================
+   9 · Seven runs between Ṣafā and Marwa, then Zamzam (Bukhari 3364; Qur'an 2:158)
+   Ismāʿīl was a baby here and later a prophet, so he is not drawn: the water-skin stands for him.
+   ===================================================================== */
+const hillArt=(name,side)=>`<rect width="300" height="300" fill="url(#pzday)"/><path d="M${side?'300':'0'},300V120C${side?'220,90 140,140':'80,90 160,140'} ${side?'60':'240'},300Z" fill="#8a7a6a"/><path d="M${side?'300':'0'},300V170C${side?'230,150 170,190':'70,150 130,190'} ${side?'110':'190'},300Z" fill="#6a5a4a"/>${AR(side?210:90,70,36,name,'#0b1430','text-anchor="middle"')}`;
+S.i_safa={label:T3('جبل الصفا','The hill of aṣ-Ṣafā','De heuvel aṣ-Ṣafā'),art:hillArt('الصَّفَا',1),src:['safa'],ports:[{e:'r',at:200,k:'safa',hide:1}]};
+S.i_marwa={label:T3('جبل المروة','The hill of al-Marwa','De heuvel al-Marwa'),art:hillArt('المَرْوَة',0),src:['marwa'],ports:[{e:'l',at:200,k:'marwa',hide:1}]};
+NurPZ.kinds({safa:'#e9c98a',marwa:'#e9c98a'});
+const runner=(x,dir)=>`<g transform="translate(${x} 250) scale(${dir} 1)"><path d="M-22,0L-14,-46C-12,-58 12,-58 14,-46L26,0Z" fill="#3a2a4a"/><circle cx="0" cy="-64" r="12" fill="#3a2a4a"/><path d="M14,-40l22,10M-10,-6l-16,8" stroke="#3a2a4a" stroke-width="7" stroke-linecap="round"/></g>`;
+const valleyArt=n=>`<rect width="300" height="300" fill="url(#pzday)"/><rect y="230" width="300" height="70" fill="url(#pzsand)"/>${trail('M0,262H300',n>0,'#e9c98a')}
+ ${n>0&&n<8?runner(n%2?250:50,n%2?1:-1):''}<g>${[...Array(7)].map((_,i)=>`<circle cx="${60+i*30}" cy="40" r="10" fill="${i<n?'#e2ac46':'#0b143044'}" stroke="#0b1430" stroke-width="1.5"/>`).join('')}</g>
+ ${n>=7?`<path d="M150,262V300" stroke="#ffd98a" stroke-width="5"/>`:''}${AR(150,110,22,n>=7?'سَبْعَ مَرَّاتٍ':'الوَادِي','#0b1430','text-anchor="middle"')}`;
+S.i_v={label:T3('الوادي بين الجبلين','The valley between the two hills','Het dal tussen de twee heuvels'),art:valleyArt(0),ports:[{e:'l',at:200,k:'safa',hide:1},{e:'r',at:200,k:'marwa',hide:1}],power:[{all:[{k:'safa',e:'l'},{k:'marwa',e:'r'}],to:'i_vR'}]};
+S.i_vR={label:T3('هاجر على الصفا تنظر في الوادي: هل ترى أحدًا؟','Hājar on aṣ-Ṣafā looks into the valley: is anyone there?','Hājar staat op aṣ-Ṣafā en kijkt in het dal: is daar iemand?'),art:valleyArt(0)+runner(40,1),ports:S.i_v.ports,tap:[{x:150,y:180,r:140,set:'i_s1'}]};
+for(let n=1;n<=7;n++)S['i_s'+n]={label:T3(`السعي ${n} من 7`,`Run ${n} of 7`,`Loop ${n} van 7`),art:valleyArt(n),ports:n===7?[{e:'b',at:150,k:'sai'}]:[],...(n<7?{tap:[{x:150,y:180,r:140,set:'i_s'+(n+1)}]}:{src:['sai']})};
+const skinArt=k=>`<rect width="300" height="300" fill="url(#pzday)"/><rect y="220" width="300" height="80" fill="url(#pzsand)"/><path d="M220,220V90" stroke="#6a4a2a" stroke-width="14"/><circle cx="220" cy="80" r="56" fill="#4f7a3a"/><circle cx="180" cy="100" r="34" fill="#5f8a4a"/>
+ <path d="M70,220C60,180 80,160 110,160C140,160 150,190 140,220Z" fill="${k==='full'?'#8a5a30':'#a07a50'}" stroke="#5a3420" stroke-width="3"${k==='full'?'':' opacity=".75"'}/><path d="M100,160v-14h20v14" fill="#6a4a2a"/>
+ ${k==='full'?`${stream('M150,0V60C150,120 190,200 190,236',1,10)}<ellipse cx="190" cy="244" rx="54" ry="14" fill="url(#pzwater)"/><circle cx="190" cy="230" r="90" fill="url(#pzglowS)" opacity=".5"/>${AR(190,284,26,'زَمْزَم','#0b1430','text-anchor="middle"')}`:`${AR(110,200,18,'فارغة','#3a2410','text-anchor="middle"')}`}`;
+S.i_z={label:T3('قربة الماء فارغة تحت شجرة','The water-skin under a tree is empty','De waterzak onder een boom is leeg'),art:skinArt(''),ports:[{e:'t',at:150,k:'sai'}],sink:1,power:[{k:'sai',to:'i_zF'}]};
+S.i_zF={label:T3('نبع ماء زمزم','The spring of Zamzam','De bron van Zamzam'),art:skinArt('full'),ports:[{e:'t',at:150,k:'sai'}],sink:1};
+
+/* =====================================================================
+   10 · Jumuʿa: leave trade, hasten to prayer, then spread through the land (Qur'an 62:9–10)
+   ===================================================================== */
+const minArtJ=on=>`<rect width="300" height="300" fill="url(#pzday)"/><rect x="128" y="60" width="44" height="220" fill="#efe2c2" stroke="#b39660" stroke-width="2"/><rect x="118" y="110" width="64" height="12" fill="#b39660"/><path d="M128,60L150,24L172,60Z" fill="#147a72"/><rect x="142" y="70" width="16" height="26" rx="8" fill="${on?'#2a1d14':'#5a3420'}"/>
+ ${on?`${[0,1,2].map(i=>`<path d="M${186+i*18},${82-i*6}a${30+i*18},${30+i*18} 0 0 1 0,${30+i*24}" stroke="#7fe0c9" stroke-width="3" fill="none"/>`).join('')}<path d="M150,280V300" stroke="#7fe0c9" stroke-width="4"/>`:''}${AR(150,170,22,'الجُمُعَة','#0b1430','text-anchor="middle"')}`;
+S.i_f_min={label:T3('مئذنة يوم الجمعة','A minaret on Friday','Een minaret op vrijdag'),art:minArtJ(0),tap:[{x:150,y:120,r:110,set:'i_f_minC'}]};
+S.i_f_minC={label:T3('نودي للصلاة من يوم الجمعة','The call to prayer is made on Friday','De oproep tot het vrijdaggebed klinkt'),art:minArtJ(1),src:['call'],ports:[{e:'b',at:150,k:'call'}]};
+const shopArt=closed=>`<rect width="300" height="300" fill="url(#pzwall)"/><rect y="250" width="300" height="50" fill="#cdb98f"/><rect x="30" y="80" width="200" height="170" fill="#6f4228"/><path d="M20,80L40,50H220L240,80Z" fill="#b8542e"/>
+ ${closed?`${[0,1,2,3,4,5,6].map(i=>`<rect x="40" y="${92+i*22}" width="180" height="18" fill="#8a5a30"/>`).join('')}${person(262,250,.9,'#147a72',{mood:'glad'})}${trail('M262,214V200H300',1,'#e9c98a')}`
+ :`<rect x="40" y="170" width="180" height="40" fill="#a0703a"/>${[60,100,140,180].map(x=>`<circle cx="${x}" cy="164" r="12" fill="${['#e8c25a','#a0402a','#f08a4a','#7a8a3a'][x%4]}"/>`).join('')}${person(130,250,1.1,'#147a72')}${person(250,250,.9,'#7a2a4a')}`}`;
+S.i_f_shop={label:T3('دكّان يبيع فيه التاجر','A shop where the trader is selling','Een winkel waar de handelaar verkoopt'),art:shopArt(0),ports:[{e:'t',at:150,k:'call'}],power:[{k:'call',to:'i_f_shopC'}]};
+S.i_f_shopC={label:T3('ترك البيع وسعى إلى ذكر الله','He left trade and hurried to the remembrance of Allah','Hij liet de handel en haastte zich naar het gedenken van Allah'),art:shopArt(1),ports:[{e:'t',at:150,k:'call'},{e:'r',at:200,k:'walk'}],src:['walk']};
+S.i_f_road={label:T3('طريق إلى المسجد','A road to the mosque','Een weg naar de moskee'),art:(c,x)=>`<rect width="300" height="300" fill="url(#pzday)"/><rect y="170" width="300" height="130" fill="url(#pzsand)"/>${trail('M0,200C100,200 200,200 300,200',x.on,'#e9c98a')}${x.on?[70,150,230].map((p,i)=>person(p,196,.55,['#147a72','#1d3f86','#7a2a4a'][i],{mood:'glad'})).join(''):''}`,ports:[{e:'l',at:200,k:'walk'},{e:'r',at:200,k:'walk'}]};
+const mosqueArt=k=>`<rect width="300" height="300" fill="${k==='done'?'#f2d79a':'url(#pzday)'}"/>${k==='done'?glow(150,150,160,.5):''}<rect y="240" width="300" height="60" fill="#c9b07a"/><rect x="50" y="130" width="200" height="110" fill="#efe2c2"/><path d="M90,130C90,70 210,70 210,130Z" fill="#147a72"/><rect x="230" y="70" width="20" height="170" fill="#efe2c2"/>
+ <path d="${arch(130,180,40,240)}" fill="#5a3420"/>${k==='pray'?[70,100,200,230].map(x=>person(x,236,.5,'#f4f1ea')).join('')+AR(150,40,22,'الصَّلَاة','#0b1430','text-anchor="middle"'):''}${k==='done'?AR(150,40,22,'قُضِيَتِ الصَّلَاةُ','#0b1430','text-anchor="middle"')+`<path d="M150,0V30" stroke="#cfe8a0" stroke-width="4" stroke-dasharray="4 6"/>`:''}`;
+S.i_f_mosque={label:T3('المسجد الجامع','The Friday mosque','De vrijdagmoskee'),art:mosqueArt(''),ports:[{e:'l',at:200,k:'walk'}],sink:1,power:[{k:'walk',to:'i_f_mosqueP'}]};
+S.i_f_mosqueP={label:T3('الناس في صلاة الجمعة','The people at the Friday prayer','De mensen bij het vrijdaggebed'),art:mosqueArt('pray'),ports:[{e:'l',at:200,k:'walk'}],sink:1,tap:[{x:150,y:160,r:130,set:'i_f_mosqueD'}]};
+S.i_f_mosqueD={label:T3('قُضيت الصلاة','The prayer is over','Het gebed is voorbij'),art:mosqueArt('done'),src:['spread'],ports:[{e:'t',at:150,k:'spread'}]};
+const fieldArt=on=>`<rect width="300" height="300" fill="url(#pzday)"/><rect y="150" width="300" height="150" fill="${on?'url(#pzgreen)':'#c9b07a'}"/>${[...Array(9)].map((_,i)=>`<path d="M${20+i*32},290c0,-30 4,-50 10,-60" stroke="${on?'#a8d070':'#9a8a5a'}" stroke-width="4" fill="none"/>`).join('')}
+ ${on?[60,150,240].map((x,i)=>person(x,250,.8,['#147a72','#1d3f86','#7a2a4a'][i],{mood:'glad'})).join('')+trail('M150,300V250',1,'#cfe8a0'):''}`;
+S.i_f_field={label:T3('أرض وسوق','The land and the market','Het land en de markt'),art:fieldArt(0),ports:[{e:'b',at:150,k:'spread'}],sink:1,power:[{k:'spread',to:'i_f_fieldOn'}]};
+S.i_f_fieldOn={label:T3('انتشروا في الأرض يبتغون من فضل الله','They spread through the land, seeking the bounty of Allah','Ze verspreiden zich over het land en zoeken de gunst van Allah'),art:fieldArt(1),ports:[{e:'b',at:150,k:'spread'}],sink:1};
+
 NurPZ.scenes(S);
 NurPZ.add({id:'islamic-worship',subject:'islamic',start:5,
  title:T3('عبادة بين يديك','Worship in your hands','Aanbidding in je handen'),
@@ -109,6 +172,51 @@ NurPZ.add({id:'islamic-worship',subject:'islamic',start:5,
    p:T3('فعلتَ ما في الحديث: ملأتَ صاعًا كاملًا، لا مُدًّا (والمدّ ربع الصاع)، من التمر أو الشعير، ثم أعطيتَه للعائلة قبل أن يخرج الناس إلى صلاة العيد. لهذا لم تقبل العائلة شيئًا قبل ليلة العيد ولا بعد الصلاة. وفي زمن ابن عمر كانوا يعطونها قبل العيد بيوم أو يومين (البخاري 1511). والصاع نحو ثلاثة كيلوغرامات من الطعام، تُخرج عن كل فرد في البيت، صغيرًا كان أو كبيرًا.',
     'You did what the hadith says: you filled a whole saʿ, not a mudd (a mudd is a quarter of a saʿ), with dates or barley, and you gave it to the family before the people went out to the ʿEid prayer. That is why the family took nothing before the night of ʿEid or after the prayer. In the time of Ibn ʿUmar, people gave it a day or two before ʿEid (Bukhari 1511). A saʿ is about three kilograms of food, given for every person in the home, young or old.',
     'Je deed wat de hadith zegt: je vulde een hele saʿ, geen mudd (een mudd is een kwart saʿ), met dadels of gerst, en gaf die aan het gezin voordat de mensen naar het ʿied-gebed gingen. Daarom nam het gezin niets aan vóór de nacht van het ʿied of na het gebed. In de tijd van Ibn ʿUmar gaven de mensen haar een of twee dagen voor het ʿied (Bukhari 1511). Een saʿ is ongeveer drie kilo voedsel, voor iedere persoon in huis, jong of oud.'),
-   src:SRC('صحيح البخاري 1503، عن ابن عمر','Sahih al-Bukhari 1503, narrated by Ibn ʿUmar','Sahih al-Bukhari 1503, overgeleverd door Ibn ʿUmar')}}
+   src:SRC('صحيح البخاري 1503، عن ابن عمر','Sahih al-Bukhari 1503, narrated by Ibn ʿUmar','Sahih al-Bukhari 1503, overgeleverd door Ibn ʿUmar')}},
+{id:'adab',grid:[2,3],par:4,diff:0,reveal:'يمين',
+  title:T3('سمِّ الله وكُل بيمينك','Say bismillah and eat with your right hand','Zeg bismillah en eet met je rechterhand'),
+  cards:[{id:'dish',scene:'i_e_dish',at:0},{id:'handR',scene:'i_e_handR',at:2},{id:'boy',scene:'i_e_boy',at:3},{id:'handL',scene:'i_e_handL',at:4}],
+  goal:{scene:{dish:'i_e_dishOn'}},keep:['boy','handR','dish'],
+  sol:[['tap','boy'],['move','handR',4],['move','dish',5]],
+  hint:T3('في الحديث ثلاثة آداب: انقر على الغلام ليقول «بسم الله»، ثم ضع بعده يده اليمنى لا اليسرى، ثم ضع القصعة قريبة من يده، ليأكل مما يليه.',
+   'The hadith teaches three manners. Tap the boy so he says “bismillah”, then put his right hand next to him, not his left, then put the dish close to his hand so he eats from what is near him.',
+   'De hadith leert drie manieren. Tik op de jongen zodat hij “bismillah” zegt, zet dan zijn rechterhand naast hem, niet zijn linker, en zet de schaal dicht bij zijn hand zodat hij eet van wat dichtbij is.'),
+  learn:{h:T3('آداب الطعام','The manners of eating','De manieren van eten'),
+   ar:'يَا غُلاَمُ سَمِّ اللَّهَ، وَكُلْ بِيَمِينِكَ، وَكُلْ مِمَّا يَلِيكَ',key:'سَمِّ اللَّهَ، وَكُلْ بِيَمِينِكَ، وَكُلْ مِمَّا يَلِيكَ',
+   tr:T3('','“Young boy, say the name of Allah, eat with your right hand, and eat from what is near you.”','“Jongen, noem de naam van Allah, eet met je rechterhand, en eet van wat dicht bij je is.”'),
+   p:T3('فعلتَ الآداب الثلاثة بالترتيب: قال الغلام «بسم الله»، ثم أكل بيده اليمنى، ثم أكل من الجهة التي تليه من القصعة. قال عمر بن أبي سلمة: كنت غلامًا في حِجر رسول الله ﷺ، وكانت يدي تطيش في الصحفة، فقال لي هذا. ثم قال: «فما زالت تلك طِعمتي بعد»، أي بقي يأكل هكذا طول حياته.',
+    'You did the three manners in order: the boy said “bismillah”, then he ate with his right hand, then he ate from the side of the dish nearest him. ʿUmar ibn Abī Salama said: I was a boy in the care of the Messenger of Allah ﷺ, and my hand used to wander all over the dish, so he said this to me. He added: “That remained my way of eating ever after.”',
+    'Je deed de drie manieren op volgorde: de jongen zei “bismillah”, at met zijn rechterhand, en at van de kant van de schaal die het dichtst bij hem was. ʿUmar ibn Abī Salama vertelde: ik was een jongen onder de zorg van de Boodschapper van Allah ﷺ, en mijn hand ging overal in de schaal, toen zei hij dit tegen mij. Hij voegde toe: “Zo ben ik daarna altijd blijven eten.”'),
+   src:SRC('صحيح البخاري 5376، عن عمر بن أبي سلمة','Sahih al-Bukhari 5376, narrated by ʿUmar ibn Abī Salama','Sahih al-Bukhari 5376, overgeleverd door ʿUmar ibn Abī Salama')}},
+ {id:'sai',grid:[2,3],par:10,diff:0,reveal:'سعي',
+  title:T3('سبع مرات بين الصفا والمروة','Seven times between Ṣafā and Marwa','Zeven keer tussen Ṣafā en Marwa'),
+  cards:[{id:'marwa',scene:'i_marwa',at:0},{id:'valley',scene:'i_v',at:1},{id:'safa',scene:'i_safa',at:2},{id:'skin',scene:'i_z',at:3}],
+  goal:{scene:{skin:'i_zF'}},keep:['safa','valley','marwa','skin'],
+  sol:[['move','safa',0],['move','skin',4],['tap','valley'],['tap','valley'],['tap','valley'],['tap','valley'],['tap','valley'],['tap','valley'],['tap','valley']],
+  hint:T3('ضع الصفا على يسار الوادي، والمروة على يمينه. ثم انقر على الوادي لتسعى هاجر بين الجبلين، سبع مرات، والقربة الفارغة تحت الوادي.',
+   'Put aṣ-Ṣafā on the left of the valley and al-Marwa on its right. Then tap the valley so Hājar runs between the two hills, seven times, with the empty water-skin below the valley.',
+   'Zet aṣ-Ṣafā links van het dal en al-Marwa rechts ervan. Tik dan op het dal zodat Hājar tussen de twee heuvels rent, zeven keer, met de lege waterzak onder het dal.'),
+  learn:{h:T3('أصل السعي','Where the saʿy comes from','Waar de saʿy vandaan komt'),
+   ar:'ثُمَّ أَتَتِ الْمَرْوَةَ، فَقَامَتْ عَلَيْهَا وَنَظَرَتْ هَلْ تَرَى أَحَدًا، فَلَمْ تَرَ أَحَدًا، فَفَعَلَتْ ذَلِكَ سَبْعَ مَرَّاتٍ. قَالَ النَّبِيُّ ﷺ: «فَذَلِكَ سَعْيُ النَّاسِ بَيْنَهُمَا»',key:'فَذَلِكَ سَعْيُ النَّاسِ بَيْنَهُمَا',
+   tr:T3('','“Then she came to al-Marwa, stood on it and looked to see whether she could see anyone, and she saw no one. She did that seven times.” The Prophet ﷺ said: “That is the running of the people between them.”','“Toen kwam ze bij al-Marwa, ging erop staan en keek of ze iemand zag, maar ze zag niemand. Dat deed ze zeven keer.” De Profeet ﷺ zei: “Dat is het lopen van de mensen tussen die twee.”'),
+   p:T3('سعيتَ مع هاجر سبع مرات بين الصفا والمروة، تبحث عمّن يعينها وقد نفد الماء. فلمّا بلغت المروة في المرة السابعة سمعت صوتًا، فإذا الملَك عند موضع زمزم، فنبع الماء. ولهذا يسعى الحجّاج والمعتمرون اليوم سبعة أشواط بين الجبلين. قال الله تعالى: «إِنَّ ٱلصَّفَا وَٱلْمَرْوَةَ مِن شَعَآئِرِ ٱللَّهِ» (2:158).',
+    'You ran with Hājar seven times between aṣ-Ṣafā and al-Marwa, looking for help after the water had run out. When she reached al-Marwa the seventh time she heard a voice, and there was the angel at the place of Zamzam, and the water sprang up. That is why pilgrims today walk seven rounds between the two hills. Allah says: “Indeed aṣ-Ṣafā and al-Marwa are among the symbols of Allah” (2:158).',
+    'Je rende met Hājar zeven keer tussen aṣ-Ṣafā en al-Marwa, op zoek naar hulp toen het water op was. Toen ze voor de zevende keer al-Marwa bereikte, hoorde ze een stem, en daar was de engel bij de plek van Zamzam, en het water sprong op. Daarom lopen pelgrims vandaag zeven rondes tussen de twee heuvels. Allah zegt: “Voorwaar, aṣ-Ṣafā en al-Marwa behoren tot de tekenen van Allah” (2:158).'),
+   src:SRC('صحيح البخاري 3364، عن ابن عباس؛ القرآن 2:158','Sahih al-Bukhari 3364, narrated by Ibn ʿAbbās; Qur’an 2:158','Sahih al-Bukhari 3364, overgeleverd door Ibn ʿAbbās; Koran 2:158')}},
+ {id:'jumua',grid:[2,3],par:8,diff:1,reveal:'جمعة',
+  title:T3('فاسعوا إلى ذكر الله','Hasten to the remembrance of Allah','Haast je naar het gedenken van Allah'),
+  cards:[{id:'mosque',scene:'i_f_mosque',at:0},{id:'shop',scene:'i_f_shop',at:1},{id:'min',scene:'i_f_min',at:2},{id:'field',scene:'i_f_field',at:3},{id:'road',scene:'i_f_road',at:4}],
+  goal:{scene:{field:'i_f_fieldOn'}},
+  sol:[['move','min',0],['move','mosque',5],['move','field',2],['move','shop',3],['tap','min'],['tap','mosque']],
+  hint:T3('ضع الدكّان تحت المئذنة، والطريق بعده، ثم المسجد. انقر على المئذنة ليُنادى للصلاة، فيترك التاجر البيع ويمشي إلى المسجد. وبعد الصلاة انقر على المسجد، ليخرج الناس إلى الأرض فوقه.',
+   'Put the shop under the minaret, then the road, then the mosque. Tap the minaret for the call to prayer, and the trader leaves his selling and walks to the mosque. After the prayer, tap the mosque so the people go out into the land above it.',
+   'Zet de winkel onder de minaret, dan de weg, dan de moskee. Tik op de minaret voor de oproep tot het gebed, dan laat de handelaar zijn verkoop liggen en loopt naar de moskee. Tik na het gebed op de moskee, zodat de mensen het land erboven in gaan.'),
+  learn:{h:T3('يوم الجمعة','The day of Jumuʿa','De dag van Jumuʿa'),
+   ar:'إِذَا نُودِيَ لِلصَّلَوٰةِ مِن يَوْمِ ٱلْجُمُعَةِ فَٱسْعَوْاْ إِلَىٰ ذِكْرِ ٱللَّهِ وَذَرُواْ ٱلْبَيْعَ ۚ ... فَإِذَا قُضِيَتِ ٱلصَّلَوٰةُ فَٱنتَشِرُواْ فِي ٱلْأَرْضِ وَٱبْتَغُواْ مِن فَضْلِ ٱللَّهِ',key:'فَٱسْعَوْاْ إِلَىٰ ذِكْرِ ٱللَّهِ وَذَرُواْ ٱلْبَيْعَ',
+   tr:T3('','“When the call is made for the prayer on the day of Jumuʿa, hasten to the remembrance of Allah and leave trade … And when the prayer is over, spread through the land and seek the bounty of Allah.” (Qur’an 62:9–10)','“Wanneer er op de dag van Jumuʿa tot het gebed wordt opgeroepen, haast je dan naar het gedenken van Allah en laat de handel … En wanneer het gebed voorbij is, verspreid je dan over het land en zoek de gunst van Allah.” (Koran 62:9–10)'),
+   p:T3('فعلتَ ما في الآيتين بالترتيب: نودي للصلاة، فترك التاجر البيع وأغلق دكّانه وسعى إلى المسجد. ولمّا قُضيت الصلاة انتشر الناس في الأرض يطلبون رزقهم. فالآية لا تمنع التجارة، بل تجعل لها وقتًا: تُترك عند النداء، وتعود بعد الصلاة.',
+    'You did what the two verses say, in order: the call was made, so the trader left his selling, closed his shop and hurried to the mosque. When the prayer was over, the people spread through the land to seek their living. The verse does not forbid trade; it gives it a time: it stops at the call and starts again after the prayer.',
+    'Je deed wat de twee verzen zeggen, op volgorde: de oproep klonk, dus de handelaar liet zijn verkoop liggen, sloot zijn winkel en haastte zich naar de moskee. Toen het gebed voorbij was, verspreidden de mensen zich over het land om hun brood te verdienen. Het vers verbiedt handel niet, het geeft er een tijd aan: ze stopt bij de oproep en begint weer na het gebed.'),
+   src:SRC('القرآن 62:9 و62:10','Qur’an 62:9–10','Koran 62:9–10')}}
  ]});
 })();

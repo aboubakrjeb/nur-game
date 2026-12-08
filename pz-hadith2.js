@@ -59,6 +59,61 @@ for(const [k,e] of Object.entries(EAT)){const art=on=>`<rect width="300" height=
  S['h2_e_'+k]={label:e.lab,art:art(0),ports:ps,sink:1,power:[{k:'fruit',to:'h2_e_'+k+'On'}]};
  S['h2_e_'+k+'On']={label:T3('أكل من الشجرة: لك به صدقة','It ate from the tree: a charity for you','Hij at van de boom: een liefdadigheid voor jou'),art:art(1),ports:ps,sink:1}}
 
+/* =====================================================================
+   8 · The upper hand is better than the lower hand (Bukhari 1429)
+   ===================================================================== */
+NurPZ.kinds({give:'#e2ac46',quran:'#fff1c4',teach:'#ffd98a',love:'#ffd0e0'});
+/* a hand seen from the side: giving (palm down, from above) or asking (palm up, from below), centred on x */
+const hand=(x,give,c)=>give?`<path d="M${x},0V96" stroke="${c}" stroke-width="44"/><rect x="${x-26}" y="90" width="52" height="14" rx="4" fill="#efe2c2"/><path d="M${x-30},104C${x-34},150 ${x+34},150 ${x+30},104Z" fill="#c98f62" stroke="#9a6440" stroke-width="2"/>${[-15,-5,5,15].map(f=>`<path d="M${x+f},132v18" stroke="#c98f62" stroke-width="9" stroke-linecap="round"/>`).join('')}`
+ :`<path d="M${x},300V200" stroke="${c}" stroke-width="44"/><rect x="${x-26}" y="192" width="52" height="14" rx="4" fill="#efe2c2"/><path d="M${x-44},150C${x-40},196 ${x+40},196 ${x+44},150C${x+20},170 ${x-20},170 ${x-44},150Z" fill="#c98f62" stroke="#9a6440" stroke-width="2"/>`;
+const GA=[{at:80,c:'#147a72'},{at:150,c:'#1d3f86'},{at:220,c:'#b8542e'}];
+GA.forEach((g,i)=>{
+ S['h2_g'+i]={label:T3('اليد العليا: يد تعطي','The upper hand: a hand that gives','De hogere hand: een hand die geeft'),src:['give'],ports:[{e:'b',at:g.at,k:'give'}],
+  art:`<rect width="300" height="300" fill="#efe2c2"/>${hand(g.at,1,g.c)}${[0,1,2].map(j=>coin(g.at,190+j*36,12)).join('')}`};
+ const recv=on=>`<rect width="300" height="300" fill="#e7d5ad"/>${on?glow(g.at,150,120,.5):''}${hand(g.at,0,'#6a5a4a')}${on?coin(g.at-12,160,12)+coin(g.at+10,154,12):''}${on?`<path d="M${g.at},0V130" stroke="#e2ac46" stroke-width="3" stroke-dasharray="4 6"/>`:''}`;
+ S['h2_r'+i]={label:T3('اليد السفلى: يد تسأل','The lower hand: a hand that asks','De lagere hand: een hand die vraagt'),art:recv(0),ports:[{e:'t',at:g.at,k:'give'}],sink:1,power:[{k:'give',to:'h2_r'+i+'On'}]};
+ S['h2_r'+i+'On']={label:T3('أخذت اليد السفلى العطاء','The lower hand received the gift','De lagere hand kreeg de gave'),art:recv(1),ports:[{e:'t',at:g.at,k:'give'}],sink:1}});
+
+/* =====================================================================
+   9 · Love for your brother what you love for yourself (Bukhari 13)
+   ===================================================================== */
+const lampI=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-14,-30H14L10,-20H-10Z" fill="#b8892f"/><path d="M-10,-20C-24,-6 -24,20 -10,30H10C24,20 24,-6 10,-20Z" fill="#fff6dc" opacity=".85"/><path d="M-4,6C-4,-2 0,-6 0,-10C0,-6 4,-2 4,6C4,12 -4,12 -4,6Z" fill="#ffd98a"/></g>`;
+const loaf=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="30" ry="14" fill="#d8a45a" stroke="#8a5a2a" stroke-width="2"/><path d="M-16,-4c6,-4 12,-4 18,0" stroke="#8a5a2a" stroke-width="2" fill="none"/></g>`;
+const blanket=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-34" y="-24" width="68" height="48" rx="6" fill="#7a2a4a"/>${[-20,0,20].map(v=>`<path d="M${v},-24V24" stroke="#e2ac46" stroke-width="3"/>`).join('')}</g>`;
+const potC=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-22,-24H22L28,20C20,32 -20,32 -28,20Z" fill="#a0603a"/><path d="M0,-24l-6,16l8,10l-6,20" stroke="#2a160c" stroke-width="3" fill="none"/></g>`;
+S.h2_you={label:T3('بيتك','Your home','Jouw huis'),zoom:[{x:150,y:170,r:90,to:'h2_room'}],art:`<rect width="300" height="300" fill="url(#pznight)"/>${stars(16,120,2)}<rect y="240" width="300" height="60" fill="#3a3048"/><rect x="70" y="120" width="160" height="120" fill="#e7d5ad"/><path d="M60,120L150,60L240,120Z" fill="#b8542e"/><rect x="120" y="150" width="60" height="50" fill="#ffd98a"/>${glow(150,175,80,.7)}${AR(150,40,22,'أَنْتَ','#f6e7b8','text-anchor="middle"')}`};
+S.h2_room={label:T3('في بيتك أشياء تحبّها، وشيء لا تحبّه','In your home: things you love, and one you do not','In jouw huis: dingen waar je van houdt, en één ding niet'),up:'h2_you',
+ art:`<rect width="300" height="300" fill="#f2d79a"/>${glow(150,150,150,.5)}<rect y="240" width="300" height="60" fill="#cdb98f"/>${lampI(60,120,1.6)}${loaf(150,140,1.4)}${blanket(240,130,1.2)}${potC(150,230,1.2)}<path d="M120,262h60" stroke="#7a3a1a" stroke-width="2"/>`,
+ peels:[{x:20,y:60,w:80,h:110,make:'h2_lamp',keep:1},{x:105,y:100,w:90,h:80,make:'h2_loaf',keep:1},{x:195,y:90,w:90,h:90,make:'h2_blanket',keep:1},{x:110,y:190,w:80,h:70,make:'h2_pot',keep:1}]};
+S.h2_lamp={label:T3('قنديل','A lantern','Een lantaarn'),art:`<rect width="300" height="300" fill="#2a1a12"/>${glow(150,150,120,.7)}${lampI(150,150,3.6)}`};
+S.h2_loaf={label:T3('خبز طيّب','Good bread','Goed brood'),art:`<rect width="300" height="300" fill="#3b2418"/>${loaf(150,150,3)}`};
+S.h2_blanket={label:T3('غطاء دافئ','A warm blanket','Een warme deken'),art:`<rect width="300" height="300" fill="#3b2418"/>${blanket(150,150,2.6)}`};
+S.h2_pot={label:T3('جرّة مكسورة لا تحبّها','A cracked jar you would not want','Een gebarsten kruik die je zelf niet zou willen'),art:`<rect width="300" height="300" fill="#3b2418"/>${potC(150,150,3)}`};
+const nbr=(k,on)=>{const dark=k==='dark'&&!on;return `<rect width="300" height="300" fill="${dark?'#0a0e1c':'url(#pznight)'}"/>${stars(12,120,3)}<rect y="240" width="300" height="60" fill="#3a3048"/>
+ <rect x="40" y="110" width="220" height="130" fill="${on?'#e7d5ad':'#8a7a6a'}"/>${on?glow(150,180,110,.5):''}
+ ${person(150,236,1.3,'#6a5a4a',{mood:on?'glad':'sad'})}${k==='dark'&&on?lampI(220,170,1.2):''}${k==='hungry'&&on?loaf(214,214,.9):''}${k==='cold'?(on?blanket(150,206,1.4):`${[0,1,2].map(i=>`<path d="M${70+i*16},${60+i*10}c6,8 -6,16 0,24" stroke="#cfe0ff" stroke-width="2" fill="none"/>`).join('')}`):''}
+ ${AR(150,40,22,'أَخُوك','#f6e7b8','text-anchor="middle"')}`};
+const NB={dark:{lab:T3('أخوك في بيت مظلم','Your brother in a dark home','Je broer in een donker huis'),acc:'h2_lamp',lit:T3('أحببتَ له النور كما تحبّه لنفسك','You loved light for him as you love it for yourself','Je gunde hem licht zoals je het jezelf gunt')},
+ hungry:{lab:T3('أخوك جائع','Your brother is hungry','Je broer heeft honger'),acc:'h2_loaf',lit:T3('أحببتَ له الطعام كما تحبّه لنفسك','You loved food for him as you love it for yourself','Je gunde hem eten zoals je het jezelf gunt')},
+ cold:{lab:T3('أخوك يرتجف من البرد','Your brother is shivering with cold','Je broer rilt van de kou'),acc:'h2_blanket',lit:T3('أحببتَ له الدفء كما تحبّه لنفسك','You loved warmth for him as you love it for yourself','Je gunde hem warmte zoals je het jezelf gunt')}};
+for(const [k,n] of Object.entries(NB)){S['h2_n_'+k]={label:n.lab,art:nbr(k,0),accept:{[n.acc]:'h2_n_'+k+'On'}};S['h2_n_'+k+'On']={label:n.lit,art:nbr(k,1)}}
+
+/* =====================================================================
+   10 · The best of you learn the Qur'an and teach it (Bukhari 5027)
+   ===================================================================== */
+const mushaf=`<rect width="300" height="300" fill="#2a1a12"/>${glow(150,140,140,.8)}<rect x="110" y="200" width="80" height="20" fill="#6f4228"/><path d="M70,200L150,160L230,200L150,190Z" fill="#6f4228"/><path d="M80,190L150,120L150,186Z" fill="#f6ecd2"/><path d="M220,190L150,120L150,186Z" fill="#efe2c2"/><path d="M150,120V186" stroke="#8a6a2a" stroke-width="2"/><path d="M150,150H300" stroke="#fff1c4" stroke-width="3" stroke-dasharray="4 7"/>${AR(150,70,26,'القُرْآن','#ffe3a0','text-anchor="middle"')}`;
+S.h2_mushaf={label:T3('مصحف','A copy of the Qur’an','Een exemplaar van de Koran'),art:mushaf,src:['quran'],ports:[{e:'r',at:150,k:'quran'}]};
+const book=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-20,0L0,-8L20,0V18L0,10L-20,18Z" fill="#f6ecd2" stroke="#8a6a2a"/></g>`;
+const learner=(robe,s,on,teaches,child)=>`<rect width="300" height="300" fill="${on?'#f2d79a':'url(#pzwall)'}"/>${on?glow(150,140,130,.6):''}<rect y="250" width="300" height="50" fill="#cdb98f"/>${person(150,252,s,robe,{mood:on?'glad':''})}${book(150,252-s*28,s*.9)}
+ ${on&&teaches?`<circle cx="150" cy="${252-s*70}" r="${s*30}" fill="none" stroke="#e2ac46" stroke-width="3"/>`:''}${on&&!teaches&&!child?AR(150,40,18,'تعلّم ولم يعلّم','#7a3a1a','text-anchor="middle"'):''}`;
+const ST=[{n:'s1',robe:'#147a72',s:1.4,in:{e:'l',at:150,k:'quran'},out:{e:'r',at:100}},{n:'s2',robe:'#1d3f86',s:1.3,in:{e:'l',at:100,k:'teach'},out:{e:'b',at:150}},
+ {n:'s3',robe:'#7a2a4a',s:1.2,in:{e:'t',at:150,k:'teach'},out:{e:'l',at:200}},{n:'s4',robe:'#b8542e',s:.9,in:{e:'r',at:200,k:'teach'}}];
+for(const t of ST){const ps=[t.in,...(t.out?[{...t.out,k:'teach'}]:[])];
+ S['h2_'+t.n]={label:t.n==='s4'?T3('طفل يريد أن يتعلّم','A child who wants to learn','Een kind dat wil leren'):T3('متعلّم','A learner','Een leerling'),art:learner(t.robe,t.s,0),ports:ps,power:[{k:t.in.k,to:'h2_'+t.n+'L'}],...(t.out?{}:{sink:1})};
+ S['h2_'+t.n+'L']={label:t.out?T3('تعلّم القرآن ثم علّمه','Learned the Qur’an, then taught it','Leerde de Koran en gaf hem door'):T3('تعلّم الطفل القرآن','The child learned the Qur’an','Het kind leerde de Koran'),art:learner(t.robe,t.s,1,!!t.out,!t.out),ports:ps,...(t.out?{src:['teach']}:{sink:1})}}
+S.h2_keep={label:T3('متعلّم','A learner','Een leerling'),art:learner('#5a5a3a',1.3,0),ports:[{e:'l',at:100,k:'teach'},{e:'t',at:150,k:'teach'}],sink:1,power:[{k:'teach',to:'h2_keepL'}]};
+S.h2_keepL={label:T3('تعلّم ولم يعلّم أحدًا','Learned, but taught no one','Leerde, maar gaf het aan niemand door'),art:learner('#5a5a3a',1.3,1,0),ports:S.h2_keep.ports,sink:1};
+
 NurPZ.scenes(S);
 NurPZ.add({id:'hadith-hands',subject:'hadith',start:5,
  title:T3('خير تصنعه بيدك','Good you do with your hands','Goed dat je met je handen doet'),
@@ -91,6 +146,51 @@ NurPZ.add({id:'hadith-hands',subject:'hadith',start:5,
    p:T3('زرعتَ البذرة، وسقاها المطر فصارت شجرة، ثم أكل منها طائر وإنسان وعنزة: الثلاثة الذين ذكرهم الحديث. وكل لقمة أكلوها صدقة لمن زرع، وإن لم يعرف من أكل منها. لذلك جعل البخاري هذا الحديث أول باب في كتاب المزارعة: «فضل الزرع والغرس إذا أُكل منه».',
     'You sowed the seed, the rain watered it and it became a tree, and then a bird, a person and a goat ate from it: the three the hadith names. Every bite they took is a charity for the one who planted, even if he never knows who ate. That is why al-Bukhārī placed this hadith in the first chapter of his Book of Agriculture: “The virtue of sowing and planting when something is eaten from it”.',
     'Je zaaide het zaadje, de regen gaf het water en het werd een boom, en toen aten een vogel, een mens en een geit ervan: de drie die de hadith noemt. Elke hap die ze namen is een liefdadigheid voor wie plantte, ook als hij nooit weet wie ervan at. Daarom zette al-Bukhārī deze hadith in het eerste hoofdstuk van zijn Boek van de landbouw: “De verdienste van zaaien en planten als ervan gegeten wordt”.'),
-   src:SRC('صحيح البخاري 2320، عن أنس بن مالك','Sahih al-Bukhari 2320, narrated by Anas ibn Mālik','Sahih al-Bukhari 2320, overgeleverd door Anas ibn Mālik')}}
+   src:SRC('صحيح البخاري 2320، عن أنس بن مالك','Sahih al-Bukhari 2320, narrated by Anas ibn Mālik','Sahih al-Bukhari 2320, overgeleverd door Anas ibn Mālik')}},
+{id:'ulya',grid:[2,3],par:5,diff:0,reveal:'عطاء',
+  title:T3('اليد العليا خير من اليد السفلى','The upper hand is better than the lower hand','De hogere hand is beter dan de lagere hand'),
+  cards:[{id:'r2',scene:'h2_r1',at:0},{id:'g3',scene:'h2_g2',at:1},{id:'r1',scene:'h2_r0',at:2},{id:'g1',scene:'h2_g0',at:3},{id:'g2',scene:'h2_g1',at:4},{id:'r3',scene:'h2_r2',at:5}],
+  goal:{powered:['r1','r2','r3']},
+  sol:[['move','g1',0],['move','g2',1],['move','g3',2],['move','r1',3]],
+  hint:T3('ضع كل يد تعطي فوق يد تسأل، حيث تسقط النقود تمامًا في الكفّ.',
+   'Put each giving hand above an asking hand, exactly where its coins fall into the palm.',
+   'Zet elke gevende hand boven een vragende hand, precies waar de munten in de handpalm vallen.'),
+  learn:{h:T3('اليد العليا','The upper hand','De hogere hand'),
+   ar:'الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى، فَالْيَدُ الْعُلْيَا هِيَ الْمُنْفِقَةُ، وَالسُّفْلَى هِيَ السَّائِلَةُ',key:'الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى',
+   tr:T3('','“The upper hand is better than the lower hand. The upper hand is the one that spends, and the lower is the one that asks.”','“De hogere hand is beter dan de lagere hand. De hogere hand is die welke geeft, en de lagere is die welke vraagt.”'),
+   p:T3('وضعتَ اليد التي تعطي فوق اليد التي تسأل، فنزل العطاء من الأعلى إلى الأسفل. قال النبي ﷺ هذا وهو على المنبر يتكلّم عن الصدقة وعن التعفّف عن السؤال. فالحديث يدعو إلى أمرين: أن تعطي ما استطعت، وألّا تسأل الناس إلا لحاجة.',
+    'You put each giving hand above an asking hand, so the gift came down from above. The Prophet ﷺ said this on the pulpit while speaking about charity and about not asking others. The hadith calls to two things: give what you can, and do not ask people unless you are in need.',
+    'Je zette elke gevende hand boven een vragende hand, zodat de gave van boven naar beneden kwam. De Profeet ﷺ zei dit op de preekstoel, terwijl hij sprak over liefdadigheid en over niet vragen aan anderen. De hadith roept op tot twee dingen: geef wat je kunt, en vraag mensen niets tenzij je het nodig hebt.'),
+   src:SRC('صحيح البخاري 1429، عن ابن عمر','Sahih al-Bukhari 1429, narrated by Ibn ʿUmar','Sahih al-Bukhari 1429, overgeleverd door Ibn ʿUmar')}},
+ {id:'yuhibb',grid:[2,3],par:5,diff:0,reveal:'حبّ',
+  title:T3('حتى يحبّ لأخيه','Until he loves for his brother','Tot hij voor zijn broer liefheeft'),
+  cards:[{id:'you',scene:'h2_you',at:0},{id:'dark',scene:'h2_n_dark',at:1},{id:'hungry',scene:'h2_n_hungry',at:3},{id:'cold',scene:'h2_n_cold',at:5}],
+  goal:{scene:{dark:'h2_n_darkOn',hungry:'h2_n_hungryOn',cold:'h2_n_coldOn'}},keep:['you','dark','hungry','cold'],
+  sol:[['zoom','you'],['peel','you','h2_lamp','dark'],['peel','you','h2_loaf','hungry'],['peel','you','h2_blanket','cold']],
+  hint:T3('ادخل بيتك وانظر ما فيه. أعطِ كل أخ ما تحبّه أنت لنفسك ويحتاجه هو: النور، والخبز، والدفء. أمّا الجرّة المكسورة فلا تحبّها لنفسك.',
+   'Go into your home and see what is there. Give each brother something you love for yourself and he needs: light, bread, warmth. The cracked jar you would not want for yourself.',
+   'Ga je huis binnen en kijk wat er is. Geef elke broer iets wat je jezelf gunt en wat hij nodig heeft: licht, brood, warmte. De gebarsten kruik zou je zelf niet willen.'),
+  learn:{h:T3('من الإيمان','Part of faith','Een deel van het geloof'),
+   ar:'لاَ يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ',key:'حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ',
+   tr:T3('','“None of you truly believes until he loves for his brother what he loves for himself.”','“Niemand van jullie gelooft echt totdat hij voor zijn broer liefheeft wat hij voor zichzelf liefheeft.”'),
+   p:T3('أعطيتَ إخوتك ما تحبّه لنفسك: النور لمن كان في الظلمة، والخبز للجائع، والدفء لمن يرتجف. ولم تُعطِ أحدًا الجرّة المكسورة، لأنك لا تحبّها لنفسك. وقد جعل البخاري هذا الحديث في كتاب الإيمان، تحت باب: «من الإيمان أن يحبّ لأخيه ما يحبّ لنفسه».',
+    'You gave your brothers what you love for yourself: light for the one in the dark, bread for the hungry one, warmth for the one shivering. You gave no one the cracked jar, because you would not want it for yourself. Al-Bukhārī placed this hadith in his Book of Faith, under the chapter: “It is part of faith to love for your brother what you love for yourself.”',
+    'Je gaf je broers wat je jezelf gunt: licht voor wie in het donker zat, brood voor wie honger had, warmte voor wie rilde. Niemand kreeg de gebarsten kruik, want die zou je zelf niet willen. Al-Bukhārī zette deze hadith in zijn Boek van het geloof, onder het hoofdstuk: “Het hoort bij het geloof dat je voor je broer liefhebt wat je voor jezelf liefhebt.”'),
+   src:SRC('صحيح البخاري 13، عن أنس بن مالك','Sahih al-Bukhari 13, narrated by Anas ibn Mālik','Sahih al-Bukhari 13, overgeleverd door Anas ibn Mālik')}},
+ {id:'allama',grid:[2,3],par:6,diff:1,reveal:'علّم',
+  title:T3('من تعلّم القرآن وعلّمه','Whoever learns the Qur’an and teaches it','Wie de Koran leert en hem onderwijst'),
+  cards:[{id:'keep',scene:'h2_keep',at:0},{id:'mushaf',scene:'h2_mushaf',at:1},{id:'s3',scene:'h2_s3',at:2},{id:'s2',scene:'h2_s2',at:3},{id:'s1',scene:'h2_s1',at:4},{id:'s4',scene:'h2_s4',at:5}],
+  goal:{powered:['s4']},
+  sol:[['move','mushaf',0],['move','s1',1],['move','s2',2],['move','s3',5],['move','s4',4]],
+  hint:T3('يتعلّم الأول من المصحف، ثم يعلّم الذي بعده، وهكذا حتى يصل القرآن إلى الطفل. انتبه إلى المتعلّم الذي يأخذ ولا يعطي أحدًا: إن وضعته في الطريق انقطع.',
+   'The first learns from the mushaf, then teaches the next, and so on until the Qur’an reaches the child. Watch out for the learner who takes but gives to no one: put him in the chain and it stops.',
+   'De eerste leert uit de mushaf en onderwijst dan de volgende, en zo verder tot de Koran het kind bereikt. Let op de leerling die neemt maar aan niemand geeft: zet je hem in de keten, dan stopt die.'),
+  learn:{h:T3('خيركم','The best of you','De besten onder jullie'),
+   ar:'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ',key:'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ',
+   tr:T3('','“The best of you are those who learn the Qur’an and teach it.”','“De besten onder jullie zijn zij die de Koran leren en hem onderwijzen.”'),
+   p:T3('أوصلتَ القرآن من المصحف إلى الطفل: كل من تعلّمه علّمه لمن بعده، فصار خيرًا ممن تعلّم فقط. وروى البخاري أن أبا عبد الرحمن السلمي، راوي هذا الحديث عن عثمان، جلس يُقرئ الناس القرآن سنين طويلة، وقال: «وذاك الذي أقعدني مقعدي هذا».',
+    'You carried the Qur’an from the mushaf to the child: everyone who learned it taught it to the next, and so was better than one who only learned. Al-Bukhārī reports that Abū ʿAbd ar-Raḥmān as-Sulamī, who narrated this hadith from ʿUthmān, sat teaching people the Qur’an for many years, and said: “That is what has kept me sitting in this seat of mine.”',
+    'Je bracht de Koran van de mushaf naar het kind: ieder die hem leerde gaf hem door aan de volgende, en was daarmee beter dan wie alleen leerde. Al-Bukhārī vertelt dat Abū ʿAbd ar-Raḥmān as-Sulamī, die deze hadith van ʿUthmān overleverde, jarenlang mensen de Koran leerde, en zei: “Dat is wat mij op deze plek heeft laten zitten.”'),
+   src:SRC('صحيح البخاري 5027، عن عثمان بن عفان','Sahih al-Bukhari 5027, narrated by ʿUthmān ibn ʿAffān','Sahih al-Bukhari 5027, overgeleverd door ʿUthmān ibn ʿAffān')}}
  ]});
 })();
