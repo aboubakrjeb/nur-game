@@ -104,7 +104,7 @@ const css=document.createElement('style');css.textContent=`
 .xrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .xcats{display:flex;flex-wrap:wrap;gap:6px}.xcats button{min-height:38px;padding:0 12px;font-size:14px;border-color:#c08f3a88;color:var(--ink)}.xcats button.on{background:var(--gold);color:#1a1206;border-color:var(--gold)}
 .xstars{display:flex;gap:2px;direction:ltr}.xstars button{width:40px;min-height:40px;padding:0;border:0;font-size:26px;color:#c08f3a77;background:none}.xstars button.on{color:var(--gold)}
-textarea{font:16px 'Reem Kufi',sans-serif;min-height:110px;padding:10px 12px;border-radius:8px;border:1px solid #c08f3a99;background:#070d22;color:var(--ink);resize:vertical;width:100%}
+textarea{font:16px 'Nur Arabic','Reem Kufi',sans-serif;min-height:110px;padding:10px 12px;border-radius:8px;border:1px solid #c08f3a99;background:#070d22;color:var(--ink);resize:vertical;width:100%}
 textarea:focus-visible{outline:3px solid #fff1c4;outline-offset:1px}
 .xfrm{display:grid;gap:12px}.xfrm label{display:grid;gap:4px;font-size:14px;color:var(--mut)}.xfrm .small{margin:0}
 .xfab{position:fixed;z-index:90;bottom:max(16px,env(safe-area-inset-bottom));inset-inline-end:16px;min-height:44px;padding:0 16px;border-radius:22px;background:#0b1430f2;box-shadow:0 8px 24px #0008}

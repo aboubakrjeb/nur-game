@@ -128,12 +128,12 @@ const WP=[...BP('shams'),...BP('qamar')].map(p=>({...p,hide:1}));
 function wordArt(w,st){const bg=st==='ok'?(w.sun?'#fbe7b0':'#dfe6f6'):st==='x'?'#e9d2c8':'url(#pzpaper)';
  const lamCol=st==='ok'?(w.sun?'#b8a27a':'#1d3f86'):INK;
  let o=`<rect width="300" height="300" fill="${bg}"/><rect x="14" y="14" width="272" height="272" rx="10" fill="none" stroke="${st==='ok'?G:'#c9b48a'}" stroke-width="2"/>`;
- if(st==='ok'){o+=AR(150,168,84,w.ok,INK,'text-anchor="middle"')+`<text x="150" y="226" text-anchor="middle" font-family="Reem Kufi,sans-serif" font-size="26" fill="#5a3a10">${w.tr}</text>`+
-  `<text x="150" y="262" text-anchor="middle" font-family="Reem Kufi,sans-serif" font-size="16" fill="#7a5a1c">${w.sun?'لا تُنطق اللام':'تُنطق اللام'}</text>`}
- else if(st==='x'){o+=AR(150,168,84,w.w,'#7a4a3a','text-anchor="middle"')+`<text x="150" y="226" text-anchor="middle" font-family="Reem Kufi,sans-serif" font-size="26" fill="#9a3a2a" text-decoration="line-through">${w.bad}</text>`+
+ if(st==='ok'){o+=AR(150,168,84,w.ok,INK,'text-anchor="middle"')+`<text x="150" y="226" text-anchor="middle" font-family="'Nur Arabic','Reem Kufi',sans-serif" font-size="26" fill="#5a3a10">${w.tr}</text>`+
+  `<text x="150" y="262" text-anchor="middle" font-family="'Nur Arabic','Reem Kufi',sans-serif" font-size="16" fill="#7a5a1c">${w.sun?'لا تُنطق اللام':'تُنطق اللام'}</text>`}
+ else if(st==='x'){o+=AR(150,168,84,w.w,'#7a4a3a','text-anchor="middle"')+`<text x="150" y="226" text-anchor="middle" font-family="'Nur Arabic','Reem Kufi',sans-serif" font-size="26" fill="#9a3a2a" text-decoration="line-through">${w.bad}</text>`+
   `<path d="M110,216L190,236" stroke="#9a3a2a" stroke-width="3"/>`}
- else o+=AR(150,178,84,w.w,INK,'text-anchor="middle"')+`<text x="150" y="240" text-anchor="middle" font-family="Reem Kufi,sans-serif" font-size="24" fill="#8a7a5a">? ? ?</text>`;
- return o+`<text x="150" y="58" text-anchor="middle" font-family="Reem Kufi,sans-serif" font-size="17" fill="#7a5a1c">${w.m.en}</text>`}
+ else o+=AR(150,178,84,w.w,INK,'text-anchor="middle"')+`<text x="150" y="240" text-anchor="middle" font-family="'Nur Arabic','Reem Kufi',sans-serif" font-size="24" fill="#8a7a5a">? ? ?</text>`;
+ return o+`<text x="150" y="58" text-anchor="middle" font-family="'Nur Arabic','Reem Kufi',sans-serif" font-size="17" fill="#7a5a1c">${w.m.en}</text>`}
 for(const w of WORDS){const right=w.sun?'shams':'qamar',wrong=w.sun?'qamar':'shams';
  A['w_'+w.n]={label:T3(`كلمة «${w.w}»: كيف تُنطق؟`,`The word ${w.w}: how is it said?`,`Het woord ${w.w}: hoe spreek je het uit?`),art:wordArt(w),ports:WP,sink:1,power:[{k:wrong,to:'w_'+w.n+'_x'},{k:right,to:'w_'+w.n+'_ok'}]};
  A['w_'+w.n+'_ok']={label:T3(`«${w.ok}» تُنطق ${w.tr}`,`${w.ok} is said ${w.tr}`,`${w.ok} spreek je uit als ${w.tr}`),art:wordArt(w,'ok'),ports:WP,sink:1};
@@ -143,14 +143,14 @@ for(const w of WORDS){const right=w.sun?'shams':'qamar',wrong=w.sun?'qamar':'sha
 const ROOT='ك ت ب';
 A.rootScroll={label:T3('لفافة عليها الجذر: ك ت ب','A scroll with the root k-t-b','Een rol met de wortel k-t-b'),peels:[{x:60,y:96,w:180,h:110,make:'root',keep:true}],
  art:`<rect width="300" height="300" fill="#3b2418"/><rect x="30" y="70" width="240" height="160" fill="url(#pzpaper)"/><rect x="22" y="62" width="256" height="18" rx="9" fill="#8a6a2a"/><rect x="22" y="220" width="256" height="18" rx="9" fill="#8a6a2a"/>
- <rect x="60" y="96" width="180" height="110" rx="10" fill="#f6ecd2" stroke="${G}" stroke-width="3"/>${AR(150,176,66,ROOT,INK,'text-anchor="middle"')}<text x="150" y="268" text-anchor="middle" font-family="Reem Kufi,sans-serif" font-size="18" fill="#e7d5ad">k · t · b</text>`};
+ <rect x="60" y="96" width="180" height="110" rx="10" fill="#f6ecd2" stroke="${G}" stroke-width="3"/>${AR(150,176,66,ROOT,INK,'text-anchor="middle"')}<text x="150" y="268" text-anchor="middle" font-family="'Nur Arabic','Reem Kufi',sans-serif" font-size="18" fill="#e7d5ad">k · t · b</text>`};
 A.root={label:T3('الجذر ك ت ب: فكرة الكتابة','The root k-t-b: the idea of writing','De wortel k-t-b: het idee van schrijven'),
  art:`<rect width="300" height="300" fill="#f6ecd2"/><rect x="20" y="70" width="260" height="160" rx="14" fill="#fff6dc" stroke="${G}" stroke-width="4"/>${AR(150,182,90,ROOT,INK,'text-anchor="middle"')}`};
 const PAT={fa3il:{w:'فاعِل',m:T3('مَن يفعل','the one who does it','wie het doet'),to:'katib'},maf3al:{w:'مَفْعَل',m:T3('المكان الذي يُفعل فيه','the place where it is done','de plek waar het gebeurt'),to:'maktab'},fi3al:{w:'فِعَال',m:T3('ما يُفعل به','the thing made by it','het ding dat ermee gemaakt wordt'),to:'kitab'}};
 const patArt=p=>`<rect width="300" height="300" fill="url(#pzpaper)"/><rect x="16" y="16" width="268" height="268" rx="10" fill="none" stroke="#c9b48a" stroke-width="2" stroke-dasharray="6 6"/>
- ${AR(150,160,82,p.w,'#b8a27a','text-anchor="middle"')}<text x="150" y="230" text-anchor="middle" font-family="Reem Kufi,sans-serif" font-size="20" fill="#7a5a1c">${p.m.ar}</text><text x="150" y="258" text-anchor="middle" font-family="Reem Kufi,sans-serif" font-size="16" fill="#8a7a5a">${p.m.en}</text>`;
+ ${AR(150,160,82,p.w,'#b8a27a','text-anchor="middle"')}<text x="150" y="230" text-anchor="middle" font-family="'Nur Arabic','Reem Kufi',sans-serif" font-size="20" fill="#7a5a1c">${p.m.ar}</text><text x="150" y="258" text-anchor="middle" font-family="'Nur Arabic','Reem Kufi',sans-serif" font-size="16" fill="#8a7a5a">${p.m.en}</text>`;
 for(const [k,p] of Object.entries(PAT))A['pat_'+k]={label:T3(`وزن «${p.w}»: ${p.m.ar}`,`The pattern ${p.w}: ${p.m.en}`,`Het patroon ${p.w}: ${p.m.nl}`),art:patArt(p),accept:{root:p.to}};
-const lbl=(w,tr)=>`<rect x="30" y="226" width="240" height="56" rx="10" fill="#fff6dcee" stroke="${G}" stroke-width="2"/>${AR(150,266,38,w,INK,'text-anchor="middle"')}<text x="262" y="246" text-anchor="end" font-family="Reem Kufi,sans-serif" font-size="13" fill="#7a5a1c">${tr}</text>`;
+const lbl=(w,tr)=>`<rect x="30" y="226" width="240" height="56" rx="10" fill="#fff6dcee" stroke="${G}" stroke-width="2"/>${AR(150,266,38,w,INK,'text-anchor="middle"')}<text x="262" y="246" text-anchor="end" font-family="'Nur Arabic','Reem Kufi',sans-serif" font-size="13" fill="#7a5a1c">${tr}</text>`;
 const katibArt=ink=>`<rect width="300" height="300" fill="url(#pzwall)"/><path d="${arch(70,40,160,230)}" fill="#e3d1a8"/>
  <circle cx="196" cy="88" r="22" fill="#c98f62"/><path d="M172,80C172,58 220,58 220,80C214,70 178,70 172,80Z" fill="#f4f1ea"/><path d="M160,216C160,140 232,130 236,216Z" fill="#1d3f86"/>
  <path d="M178,150L120,${ink?188:180}" stroke="#c98f62" stroke-width="12" stroke-linecap="round"/><line x1="122" y1="186" x2="86" y2="206" stroke="#c9a467" stroke-width="5" stroke-linecap="round"/>

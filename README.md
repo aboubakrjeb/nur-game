@@ -14,6 +14,7 @@ Until you fill in `config.js`, the game runs in **demo mode**. In demo mode, eve
 - `nur-fbimg.js`: pictures with feedback (screenshots and photos). Upload it together with `index.html`.
 - `config.js`: your Supabase keys go here
 - `schema.sql`: the database tables, the security rules and the server checks. It's safe to run again after every update.
+- `fonts/`: Baloo Bhaijaan 2 (Arabic letters only) for Arabic text, under the SIL Open Font License in `fonts/OFL.txt`. Upload the folder with the rest. Latin text uses Reem Kufi, and Qur'an and hadith quotations keep Amiri.
 - `icon.svg`, `icon-180.png`, `icon-192.png`, `icon-512.png` and `manifest.webmanifest`: the game icon
 
 ## Set up accounts (free Supabase plan, about 15 minutes)
