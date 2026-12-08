@@ -5,8 +5,8 @@
 create table if not exists public.settings (
   id int primary key default 1 check (id = 1),
   game_code text not null default 'NUR123',
-  max_level int not null default 20 check (max_level between 1 and 20),
-  unverified_max int not null default 6 check (unverified_max between 1 and 20)
+  max_level int not null default 100 check (max_level between 1 and 100),
+  unverified_max int not null default 6 check (unverified_max between 1 and 100)
 );
 insert into public.settings (id) values (1) on conflict do nothing;
 alter table public.settings add column if not exists in_order boolean not null default true;
@@ -20,7 +20,7 @@ create table if not exists public.players (
   nickname text not null check (char_length(nickname) between 2 and 20),
   verified boolean not null default false,
   blocked boolean not null default false,
-  best int not null default 0 check (best between 0 and 20),
+  best int not null default 0,
   stars int not null default 0,
   play_seconds int not null default 0,
   stats jsonb not null default '{}'::jsonb,
@@ -33,6 +33,8 @@ create table if not exists public.players (
 -- Added in update 2: avatars and subjects (no effect on new installs).
 alter table public.players add column if not exists avatar text not null default 'b1';
 alter table public.players add column if not exists subject text not null default 'islamic';
+-- Added in update 8: story chapters, for example {"yusuf": {"0": 3, "1": 2}}.
+alter table public.players add column if not exists story jsonb not null default '{}'::jsonb;
 alter table public.players drop constraint if exists players_avatar_check;
 alter table public.players add constraint players_avatar_check check (avatar ~ '^[bg][1-6]$');
 alter table public.players drop constraint if exists players_subject_check;
@@ -97,7 +99,7 @@ begin
     order by (p.id is not null) desc, coalesce(p.best, 0) desc, u.created_at desc;
 end $$;
 
--- The admin changes a player: verify, block, rename or reset progress (added in update 4).
+-- The admin changes a player: verify, block, rename or reset progress, stories included (added in update 4, story in update 8).
 create or replace function public.admin_update_player(p_id uuid, p_patch jsonb) returns public.players
 language plpgsql security definer set search_path = public as $$
 declare p players;
@@ -110,7 +112,8 @@ begin
     best = coalesce((p_patch->>'best')::int, best),
     stars = coalesce((p_patch->>'stars')::int, stars),
     play_seconds = coalesce((p_patch->>'play_seconds')::int, play_seconds),
-    stats = coalesce(p_patch->'stats', stats)
+    stats = coalesce(p_patch->'stats', stats),
+    story = coalesce(p_patch->'story', story)
   where id = p_id
   returning * into p;
   if p.id is null then raise exception 'player_not_found'; end if;
@@ -137,33 +140,39 @@ language sql stable security definer set search_path = public as $$
   select max_level, unverified_max, in_order from settings where id = 1
 $$;
 
--- Saves a finished level. The server checks order, the cap, verification and blocking.
-create or replace function public.record_level(p_level int, p_secs int, p_moves int, p_stars int) returns public.players
+drop function if exists public.record_level(int, int, int, int);
+-- Saves a finished level of one subject. The server checks order (inside that subject), the cap, verification and blocking.
+create or replace function public.record_level(p_subject text, p_level int, p_secs int, p_moves int, p_stars int) returns public.players
 language plpgsql security definer set search_path = public as $$
-declare p players; s settings; cap int; old int; st int;
+declare p players; s settings; cap int; old int; st int; k text;
 begin
   select * into p from players where id = auth.uid() for update;
   if not found then raise exception 'not_joined'; end if;
   if p.blocked then raise exception 'blocked'; end if;
+  if p_subject not in ('islamic','quran','arabic','hadith') then raise exception 'bad_subject'; end if;
   select * into s from settings where id = 1;
-  cap := least(s.max_level, case when p.verified or public.is_admin() then 20 else s.unverified_max end);
-  if p_level < 1 or p_level > cap or (s.in_order and p_level > p.best + 1) then raise exception 'level_locked'; end if;
-  old := coalesce((p.stats -> (p_level::text) ->> 'st')::int, 0);
+  cap := least(s.max_level, case when p.verified or public.is_admin() then 100 else s.unverified_max end);
+  if p_level < 1 or p_level > cap then raise exception 'level_locked'; end if;
+  if s.in_order and p_level > 1 and not (p.stats ? (p_subject || ':' || (p_level - 1))) then raise exception 'level_locked'; end if;
+  k := p_subject || ':' || p_level;
+  old := coalesce((p.stats -> k ->> 'st')::int, 0);
   st := greatest(old, least(3, greatest(1, p_stars)));
   update players set
-    best = greatest(best, p_level),
-    stars = stars - old + st,
+    stats = stats || jsonb_build_object(k, jsonb_build_object('s', p_secs, 'm', p_moves, 'st', st)),
     play_seconds = play_seconds + least(greatest(p_secs, 0), 7200),
-    stats = stats || jsonb_build_object(p_level::text, jsonb_build_object('s', p_secs, 'm', p_moves, 'st', st)),
     last_active = now()
+  where id = auth.uid();
+  update players set
+    best = (select count(*) from jsonb_object_keys(stats)),
+    stars = coalesce((select sum(least(3, greatest(0, coalesce((v ->> 'st')::int, 0)))) from jsonb_each(stats) as e(k2, v)), 0)
   where id = auth.uid()
   returning * into p;
   return p;
 end $$;
 
-revoke all on function public.join_game(text, text, text, text), public.set_profile(text, text), public.get_rules(), public.record_level(int, int, int, int),
+revoke all on function public.join_game(text, text, text, text), public.set_profile(text, text), public.get_rules(), public.record_level(text, int, int, int, int),
   public.is_admin(), public.admin_players(), public.admin_delete_user(uuid), public.check_code(text) from public, anon;
-grant execute on function public.join_game(text, text, text, text), public.set_profile(text, text), public.get_rules(), public.record_level(int, int, int, int),
+grant execute on function public.join_game(text, text, text, text), public.set_profile(text, text), public.get_rules(), public.record_level(text, int, int, int, int),
   public.is_admin(), public.admin_players(), public.admin_delete_user(uuid), public.admin_update_player(uuid, jsonb) to authenticated;
 revoke execute on function public.admin_update_player(uuid, jsonb) from public, anon;
 -- Newer Supabase projects do not give tables to signed-in users by default, so grant what the game reads.
@@ -298,6 +307,51 @@ create policy "nur players read own feedback images" on storage.objects for sele
 drop policy if exists "nur players delete own feedback images" on storage.objects;
 create policy "nur players delete own feedback images" on storage.objects for delete to authenticated
   using (bucket_id = 'feedback-images' and ((storage.foldername(name))[1] = (select auth.uid())::text or public.is_admin()));
+
+-- Added in update 8: fair progress. Each level is saved under its own id, "subject:number" (for example "quran:3"),
+-- so a level finished in one subject no longer counts for the others. There is no cap at 20: up to 100 levels per subject.
+-- players.best is now the NUMBER OF LEVELS FINISHED, and stars is the sum of the best stars of each level.
+-- Story chapters are saved in players.story (record_story below).
+alter table public.players drop constraint if exists players_best_check;
+alter table public.settings drop constraint if exists settings_max_level_check;
+alter table public.settings drop constraint if exists settings_unverified_max_check;
+alter table public.settings add constraint settings_max_level_check check (max_level between 1 and 100);
+alter table public.settings add constraint settings_unverified_max_check check (unverified_max between 1 and 100);
+alter table public.settings alter column max_level set default 100;
+-- Before this update, 20 meant "every level". Keep that meaning now that subjects have more levels.
+update public.settings set max_level = 100 where id = 1 and max_level = 20;
+
+-- Old saves used only a number ("3"). Give each one the subject the player had chosen, then count again.
+update public.players p set stats = coalesce((
+    select jsonb_object_agg(case when k ~ '^[0-9]+$' then p.subject || ':' || k else k end, v)
+    from jsonb_each(p.stats) as e(k, v)), '{}'::jsonb)
+  where exists (select 1 from jsonb_object_keys(p.stats) k where k ~ '^[0-9]+$');
+update public.players p set
+  best = (select count(*) from jsonb_object_keys(p.stats)),
+  stars = coalesce((select sum(least(3, greatest(0, coalesce((v ->> 'st')::int, 0)))) from jsonb_each(p.stats) as e(k, v)), 0);
+
+
+-- Saves a finished story chapter (chapters count from 0).
+create or replace function public.record_story(p_story text, p_chapter int, p_stars int) returns public.players
+language plpgsql security definer set search_path = public as $$
+declare p players; old int;
+begin
+  select * into p from players where id = auth.uid() for update;
+  if not found then raise exception 'not_joined'; end if;
+  if p.blocked then raise exception 'blocked'; end if;
+  if p_story !~ '^[a-z0-9-]{1,30}$' or p_chapter not between 0 and 99 then raise exception 'bad_story'; end if;
+  old := coalesce((p.story -> p_story ->> p_chapter::text)::int, 0);
+  update players set
+    story = jsonb_set(story, array[p_story], coalesce(story -> p_story, '{}'::jsonb) || jsonb_build_object(p_chapter::text, greatest(old, least(3, greatest(1, p_stars))))),
+    last_active = now()
+  where id = auth.uid()
+  returning * into p;
+  return p;
+end $$;
+
+
+revoke all on function public.record_story(text, int, int) from public, anon;
+grant execute on function public.record_story(text, int, int) to authenticated;
 
 -- Last step: make yourself an admin. First create your admin user in
 -- Authentication > Users > Add user (email and password), then run this with your email:

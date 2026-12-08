@@ -65,5 +65,14 @@ The server checks every finished level. A player can't skip ahead, play past the
 - Every subject now plays its own panel puzzles, five per subject. The old ink-pipe tile board and the random fact cards are gone.
 - In each level the player acts out the ayah or hadith (for example: lay the threads on the dawn horizon, carry water to the thirsty dog, put the lamp in the glass and the glass in the niche). The text on the result card is what they just did.
 - When a puzzle is solved, the unused panels leave the board, the answer glows, and the key line of the text is written across the board.
-- Levels open to players: the admin cap (1 to 20) still works. A subject with five levels simply ends after level 5 with an end screen.
+- Levels open to players: the admin cap still works (per subject since update 8). A subject with five levels simply ends after level 5 with an end screen.
 - The interface uses one design system (colours, spacing, buttons, panels, dialogs and lists), written as plain CSS variables at the end of the `<style>` block in `index.html`.
+
+## Fair progress for every subject (update 8)
+- **How progress counts:** every level has its own id, the subject and its number (for example Quran 3). Finishing Quran 3 no longer counts for Hadith 3.
+- **The level dots:** a filled dot is a level you finished, an empty dot is open, and a faded dot is locked. Levels open in order inside each subject. The dots come from your saved progress, so they are the same on every device you log in on.
+- **Your progress** (side panel, account menu, leaderboard, admin panel) is the number of levels finished out of all levels (for example ✓ 23/60), plus stars: 1 to 3 per level, keeping your best result. The leaderboard ranks by levels finished, then by stars, and refreshes every 10 seconds and right after each level.
+- **Finishing:** a subject is done when all its dots are filled. The whole game is done when every level of every subject is filled: the end screen says so and a 🏆 appears next to your progress.
+- **Stories** are saved per chapter, separate from the quick levels, and show as "story chapters" in the side panel.
+- **Admin caps** ("levels open" and "levels before verification") now count per subject, from 1 to 100.
+- **With accounts on (Supabase):** run `schema.sql` again once. It adds the `story` column and the new `record_level` (subject and number) and `record_story` functions, and lifts the cap of 20. It also converts old saves: a level saved as only a number goes to the subject the player had chosen. Then it counts every player's levels and stars again. Until you run it, the game keeps saving the old way.

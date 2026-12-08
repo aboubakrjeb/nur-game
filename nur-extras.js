@@ -192,7 +192,7 @@ const isGuest=()=>{const p=N.player;if(!p)return false;if(B.mode==='demo')return
 const opt=(a,icon,label,desc,cls='')=>`<button type="button" class="mopt ${cls}" data-x="${a}">${ic(icon)}<span><b>${esc(label)}</b>${desc?`<small>${esc(desc)}</small>`:''}</span></button>`;
 function accountMenu(){const p=N.player;if(!p){N.setMode('login');$('join').hidden=false;return}const T=N.T[N.L];
  openModal(t('acct'),null,null,null,box=>{
-  box.innerHTML=`<div class="xacc">${avatarSvg(p.avatar,60)}<div><b>${esc(p.nickname||'')}</b><div class="small">${esc(isGuest()?t('guestAcc'):t('mailAcc'))}</div><div class="small">${esc(T.lvlShort)} ${esc(p.best||0)}/20 · ★ ${esc(p.stars||0)} · <span class="badge ${p.verified?'ok':'wait'}">${esc(p.verified?T.verified:T.pending)}</span></div></div></div>
+  box.innerHTML=`<div class="xacc">${avatarSvg(p.avatar,60)}<div><b>${esc(p.nickname||'')}</b><div class="small">${esc(isGuest()?t('guestAcc'):t('mailAcc'))}</div><div class="small">✓ ${esc(N.doneAll?N.doneAll():p.best||0)}/${esc(N.gTot?N.gTot():'')} · ★ ${esc(p.stars||0)} · <span class="badge ${p.verified?'ok':'wait'}">${esc(p.verified?T.verified:T.pending)}</span></div></div></div>
   <div class="xmenu">${opt('av','user',t('chAv'))}${SV.fbButton||true?opt('fb','chat',t('fbMenu'),t('fbMenuD')):''}${N.isAdm?opt('adm','shield',t('admMenu'),t('admMenuD')):''}${opt('sw','users',t('sw'),t('swD'))}${opt('lo','out',t('lo'),t('loD'),'danger')}</div>`;
   box.onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const a=b.dataset.x;
    if(a==='av'){closeModal();$('avme').click()}else if(a==='fb'){closeModal();feedbackForm()}else if(a==='adm'){closeModal();location.hash='#admin'}

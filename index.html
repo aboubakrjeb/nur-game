@@ -457,7 +457,7 @@ main.noside #side{display:none!important}
 </main>
 <section id="admin" hidden>
  <nav class="anav" data-ta="admT">
-  <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><b data-t="admT"></b><span id="admMode" class="badge ok"></span><span class="ver small">v14 · 2026-12-08</span></div>
+  <div class="brand"><img src="icon.svg" alt="" width="34" height="34"><b data-t="admT"></b><span id="admMode" class="badge ok"></span><span class="ver small">v15 · 2026-12-08</span></div>
   <div class="tabs" id="atabs" hidden><button data-v="ov"><i data-ic="chart"></i><span data-t="navOv"></span></button><button data-v="pl"><i data-ic="users"></i><span data-t="plT"></span></button><button data-v="st"><i data-ic="gear"></i><span data-t="setT"></span></button><button data-v="ac"><i data-ic="user"></i><span data-t="myAcc"></span></button></div>
   <div class="aright"><button type="button" class="langb"><i data-ic="globe"></i><span class="ln"></span></button>
    <a href="#" class="nbtn"><i data-ic="back"></i><span data-t="toGame"></span></a><button id="admOut" hidden><i data-ic="out"></i><span data-t="logout"></span></button></div>
@@ -471,13 +471,13 @@ main.noside #side{display:none!important}
    <div id="vPl" hidden><div class="card"><div class="row"><h3><i data-ic="users"></i><span data-t="plT"></span></h3><div class="row"><button type="button" id="fsubB"><i data-ic="book"></i><span id="fsubT"></span></button><input id="q" type="search" data-tp="search" data-ta="search"></div></div>
     <div class="scroll"><table class="stack"><thead><tr><th data-t="nick"></th><th data-t="acct"></th><th data-t="subjH"></th><th data-t="lvl"></th><th data-t="timeH"></th><th data-t="lastH"></th><th data-t="statusH"></th><th data-t="actH"></th></tr></thead><tbody id="pbody"></tbody></table></div></div></div>
    <form id="acF" class="card frm" hidden><h3><i data-ic="user"></i><span data-t="myAcc"></span></h3><label><span data-t="dispN"></span><input id="acN" maxlength="40" autocomplete="name"></label><label><span data-t="email"></span><input id="acE" type="email" autocomplete="email"></label><label><span data-t="newPw"></span><input id="acP" type="password" minlength="6" autocomplete="new-password"></label><label><span data-t="newPw2"></span><input id="acP2" type="password" autocomplete="new-password"></label><div class="row"><button class="pri"><i data-ic="save"></i><span data-t="save"></span></button><span id="acMsg" class="small" aria-live="polite"></span></div></form>
-   <form id="setF" class="card frm" hidden><h3><i data-ic="gear"></i><span data-t="setT"></span></h3><label><span data-t="gcode"></span><input id="sCode" maxlength="12" required></label><label><span data-t="maxL"></span><input id="sMax" type="number" min="1" max="20" required></label><label><span data-t="unvM"></span><input id="sUnv" type="number" min="1" max="20" required></label><label class="chk"><input id="sOrd" type="checkbox" checked><span data-t="inOrder"></span></label><div class="row"><button class="pri"><i data-ic="save"></i><span data-t="save"></span></button><span id="setMsg" class="small" aria-live="polite"></span></div></form>
+   <form id="setF" class="card frm" hidden><h3><i data-ic="gear"></i><span data-t="setT"></span></h3><label><span data-t="gcode"></span><input id="sCode" maxlength="12" required></label><label><span data-t="maxL"></span><input id="sMax" type="number" min="1" max="100" required></label><label><span data-t="unvM"></span><input id="sUnv" type="number" min="1" max="100" required></label><label class="chk"><input id="sOrd" type="checkbox" checked><span data-t="inOrder"></span></label><div class="row"><button class="pri"><i data-ic="save"></i><span data-t="save"></span></button><span id="setMsg" class="small" aria-live="polite"></span></div></form>
   </div>
  </div>
 </section>
-<footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v14 · 2026-12-08</span></footer>
-<script src="config.js?v=14"></script>
-<script src="pz-engine.js?v=14"></script><script src="pz-chapters.js?v=14"></script><script src="pz-extra.js?v=14"></script><script src="pz-quran.js?v=14"></script><script src="pz-hadith.js?v=14"></script><script src="pz-kit2.js?v=14"></script><script src="pz-islamic2.js?v=14"></script><script src="pz-quran2.js?v=14"></script><script src="pz-arabic2.js?v=14"></script><script src="pz-hadith2.js?v=14"></script><script src="pz-yusuf.js?v=14"></script><script src="stories.js?v=14"></script>
+<footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v15 · 2026-12-08</span></footer>
+<script src="config.js?v=15"></script>
+<script src="pz-engine.js?v=15"></script><script src="pz-chapters.js?v=15"></script><script src="pz-extra.js?v=15"></script><script src="pz-quran.js?v=15"></script><script src="pz-hadith.js?v=15"></script><script src="pz-kit2.js?v=15"></script><script src="pz-islamic2.js?v=15"></script><script src="pz-quran2.js?v=15"></script><script src="pz-arabic2.js?v=15"></script><script src="pz-hadith2.js?v=15"></script><script src="pz-yusuf.js?v=15"></script><script src="stories.js?v=15"></script>
 <script>
 {
 const G='#e2ac46',IV='#f1e6c9',TE='#b8542e',TL='#147a72',LA='#1d3f86',NV='#0c1633';
@@ -679,7 +679,7 @@ function turn(i,c){busy=true;SFX.play('rot');const done=()=>{c.rot=((c.rot||0)+1
 function check(){if(st.done)return;const ch=CH[st.ch];if(!ch.check(st))return;st.done=true;SFX.play('flow');markDone(st.ch,(performance.now()-st.t0)/1000,0,3);render();
  setTimeout(()=>{wonText();SFX.play('win');$('won').hidden=false;$('next').focus()},reduce?300:2000)}
 function wonText(){if(pzOn())return NurPZ.wonText();$('lesson').innerHTML=lessonHtml(cur);if(!storyLvl(cur)){const k=cur-6,w=genReveal(cur);$('wonL').textContent=w;$('wonT').textContent=curSubj()==='arabic'?(k<0?tr3(`انكشف حرف ${CH[cur].lname.ar}`,`${CH[cur].lname.en} is revealed`,`${CH[cur].lname.en} is onthuld`):tr3(`انكشف حرف ${GN.ar[k]}`,`${GN.en[k]} is revealed`,`${GN.en[k]} is onthuld`)):tr3(`انكشفت كلمة «${w}»`,`The word ${w} is revealed`,`Het woord ${w} is onthuld`);$('wonP').textContent=`${T[L].moves}: ${gs.moves} · ${T[L].time}: ${mmss(gs.secs)} · ${'★'.repeat(gs.stars)}${'☆'.repeat(3-gs.stars)}`;return}const ch=CH[st.ch],w=chReveal(st.ch);$('wonL').textContent=w;$('wonT').textContent=curSubj()==='arabic'?tr3(`انكشف حرف ${ch.lname.ar}`,`${ch.lname.en} is revealed`,`${ch.lname.en} is onthuld`):tr3(`انكشفت كلمة «${w}»`,`The word ${w} is revealed`,`Het woord ${w} is onthuld`);$('wonP').textContent=T[L][st.ch%3<2?'more':'all']}
-function finText(){if(MODE==='story'){const x=stInfo(PSID);$('finW').textContent=tr3('تمّت القصة','The story is complete','Het verhaal is af');$('finV').textContent='لَقَدۡ كَانَ فِي قَصَصِهِمۡ عِبۡرَةٞ لِّأُوْلِي ٱلۡأَلۡبَٰبِ';$('finT').textContent=tr3(`أكملتَ «${tx3(x?.title)}». «لقد كان في قصصهم عبرة لأولي الألباب» (يوسف 12:111). اختر قصة أخرى من قائمة القصص.`,`You have finished “${tx3(x?.title)}”. “In their stories there is truly a lesson for people of understanding” (Qur’an 12:111). Choose another story from the list.`,`Je hebt “${tx3(x?.title)}” uitgespeeld. “In hun verhalen is werkelijk een les voor mensen met verstand” (Koran 12:111). Kies een ander verhaal uit de lijst.`);$('again').textContent=tr3('إلى القصص','To the stories','Naar de verhalen');return}if(window.NurPZ?.count(curSubj())){const n=NLV(),lv=NurPZ.level(curSubj(),n-1)?.lv;$('finW').textContent=T[L].doneWord;$('finV').textContent=lv?.learn?.key||'';$('finT').textContent=T[L].subDone.replace('{n}',n).replace('{s}',T[L]['s_'+curSubj()]);$('again').textContent=T[L].again;return}if(cur>=19){$('finW').textContent=T[L].doneWord;$('finV').textContent=GL;$('finT').textContent=T[L].allDone;$('again').textContent=T[L].again;return}const p=Math.floor(st.ch/3);$('finW').textContent=p?'قلم':'نور';$('finV').textContent=p?'نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ':'ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ';$('finT').textContent=T[L]['v'+p];$('again').textContent=T[L][p?'cont3':'cont2']}
+function finText(){if(MODE==='story'){const x=stInfo(PSID);$('finW').textContent=tr3('تمّت القصة','The story is complete','Het verhaal is af');$('finV').textContent='لَقَدۡ كَانَ فِي قَصَصِهِمۡ عِبۡرَةٞ لِّأُوْلِي ٱلۡأَلۡبَٰبِ';$('finT').textContent=tr3(`أكملتَ «${tx3(x?.title)}». «لقد كان في قصصهم عبرة لأولي الألباب» (يوسف 12:111). اختر قصة أخرى من قائمة القصص.`,`You have finished “${tx3(x?.title)}”. “In their stories there is truly a lesson for people of understanding” (Qur’an 12:111). Choose another story from the list.`,`Je hebt “${tx3(x?.title)}” uitgespeeld. “In hun verhalen is werkelijk een les voor mensen met verstand” (Koran 12:111). Kies een ander verhaal uit de lijst.`);$('again').textContent=tr3('إلى القصص','To the stories','Naar de verhalen');return}if(window.NurPZ?.count(curSubj())){const n=NLV(),lv=NurPZ.level(curSubj(),n-1)?.lv;$('finW').textContent=T[L].doneWord;$('finV').textContent=lv?.learn?.key||'';$('finT').textContent=gameDone()?tr3(`أكملتَ اللعبة كلّها: ${gTot()} مستوى في كل المواد. أحسنت!`,`You have finished the whole game: all ${gTot()} levels of every subject. Well done!`,`Je hebt het hele spel uitgespeeld: alle ${gTot()} niveaus van elk onderwerp. Goed gedaan!`):T[L].subDone.replace('{n}',n).replace('{s}',T[L]['s_'+curSubj()])+' '+tr3(`في اللعبة كلّها: ${doneAll()} من ${gTot()}.`,`Whole game: ${doneAll()} of ${gTot()} done.`,`Hele spel: ${doneAll()} van ${gTot()} af.`);if(gameDone())$('finW').textContent='🏆 '+T[L].doneWord;$('again').textContent=T[L].again;return}if(cur>=19){$('finW').textContent=T[L].doneWord;$('finV').textContent=GL;$('finT').textContent=T[L].allDone;$('again').textContent=T[L].again;return}const p=Math.floor(st.ch/3);$('finW').textContent=p?'قلم':'نور';$('finV').textContent=p?'نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ':'ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ';$('finT').textContent=T[L]['v'+p];$('again').textContent=T[L][p?'cont3':'cont2']}
 /* level dots: lvSel is the level shown in the card; tap a dot to choose it, tap it again (or Begin) to play */
 let lvSel=-1,lvSub=null;
 /* ---------- Story mode ----------
@@ -690,7 +690,7 @@ try{const v=localStorage.getItem('nur-view');if(v==='story')VIEW='story'}catch(e
 const pzSubj=()=>MODE==='story'&&PSID?'story-'+PSID:curSubj();
 const qc=()=>MODE==='quick'?cur:qCur;
 const spKey=()=>'nur-story-'+(player?.id||'anon');
-const spAll=()=>{try{return JSON.parse(localStorage.getItem(spKey()))||{}}catch(e){return {}}};
+const spAll=()=>{let a={};try{a=JSON.parse(localStorage.getItem(spKey()))||{}}catch(e){}const s=player?.story||{};for(const k in s)a[k]={...(a[k]||{}),...s[k]};return a};
 const spDone=(sid,i)=>!!((spAll()[sid]||{})[i]);
 /* has this player ever played? any finished level or chapter, or a move in the puzzle on screen */
 const everPlayed=()=>{try{if((player?.best||0)>0||best>0)return true;if(Object.values(qGet()).some(o=>o&&Object.keys(o).length))return true;if(Object.values(spAll()).some(o=>o&&Object.keys(o).length))return true;return pzOn()&&NurPZ.moves()>0}catch(e){return false}};
@@ -732,7 +732,14 @@ function stPlay(i){if(spGate(SID,i)){SFX.play('nope');return}if(MODE==='quick')q
 const qKey=()=>'nur-qdone-'+(player?.id||'anon');
 const qGet=()=>{try{return JSON.parse(localStorage.getItem(qKey()))||{}}catch(e){return {}}};
 const qSet=(sub,i)=>{const q=qGet();(q[sub]=q[sub]||{})[i]=1;try{localStorage.setItem(qKey(),JSON.stringify(q))}catch(e){}};
-const qDone=(sub,i)=>!!(qGet()[sub]||{})[i];
+/* a level is finished when the server has "subject:number" (or, before update 8, a bare number in the player's subject), or this browser saved it */
+const srvDone=(sub,i)=>{const st=player?.stats||{};return !!(st[sub+':'+(i+1)]||(sub===player?.subject&&st[String(i+1)]))};
+const qDone=(sub,i)=>srvDone(sub,i)||!!(qGet()[sub]||{})[i];
+const doneIn=sub=>{let n=0;for(let i=0;i<nIn(sub);i++)if(qDone(sub,i))n++;return n};
+const doneAll=()=>allSubs().reduce((a,k)=>a+doneIn(k),0);
+const gameDone=()=>gTot()>0&&doneAll()>=gTot();
+const chDone=()=>Object.values(spAll()).reduce((a,o)=>a+Object.keys(o||{}).length,0);
+const lvWord=()=>tr3('مستوى مكتمل','levels done','niveaus af');
 const allSubs=()=>{const on=window.NUR_SETTINGS?.subjects;return SUBJ.filter(k=>!Array.isArray(on)||on.includes(k)||k===curSubj())};
 /* the subjects the player has ticked above the grid; at least one always stays ticked */
 const qPick=()=>{let v=null;try{v=JSON.parse(localStorage.getItem('nur-qsubs'))}catch(e){}return Array.isArray(v)?v:null};
@@ -741,9 +748,9 @@ const nIn=sub=>window.NurPZ?.count(sub)||0;
 /* every level gets one number across all subjects, row by row; each subject starts on a new row of the grid */
 const gNum=(sub,i)=>{let n=0;for(const k of allSubs()){if(k===sub)return n+i+1;n+=nIn(k)}return i+1};const gTot=()=>allSubs().reduce((a,k)=>a+nIn(k),0);
 const lvName=(sub,i)=>window.NurPZ?.level(sub,i)?NurPZ.name(sub,i):sub===curSubj()?(storyLvl(i)?CH[i].name[L]:genLabel(i)):'';
-const lvState=(i,sub=curSubj())=>gateReason(i)?'lock':qDone(sub,i)?'done':'open';
+const lvState=(i,sub=curSubj())=>gateReason(i,sub)?'lock':qDone(sub,i)?'done':'open';
 function levels(){drawMode();const t=T[L],cs=curSubj(),cur=qc();if(!lvSub||!qSubs().includes(lvSub))lvSub=cs;const n=nIn(lvSub)||NLV();
- if(lvSel<0||lvSel>=n){lvSub=cs;lvSel=(gateReason(cur)||found[cur])?Math.max(0,allowedMax()):cur}
+ if(lvSel<0||lvSel>=n){lvSub=cs;lvSel=(gateReason(cur)||qDone(cs,cur))?Math.max(0,allowedMax()):cur}
  const g=$('lv');g.setAttribute('aria-label',tr3('المستويات','Levels','Niveaus'));
  const ps=qSubs();$('lvSubs').innerHTML=allSubs().map(k=>{const on=ps.includes(k);return `<button type="button" class="sub chk${on?' on':''}" data-sub="${k}" aria-pressed="${on}">${ic(on?'check':SUBIC[k])}<span>${esc(t['s_'+k])}</span></button>`}).join('');
  g.innerHTML=ps.flatMap(sub=>[...Array(nIn(sub))].map((_,i)=>{const s=lvState(i,sub),on=sub===lvSub&&i===lvSel,now=sub===cs&&i===cur,
@@ -753,7 +760,7 @@ function levels(){drawMode();const t=T[L],cs=curSubj(),cur=qc();if(!lvSub||!qSub
 const lvTx=k=>({done:tr3('مكتمل ✓','Completed ✓','Voltooid ✓'),now:tr3('تلعبه الآن','Playing now','Nu bezig'),prev:tr3('المستوى السابق','Previous level','Vorig niveau'),next:tr3('المستوى التالي','Next level','Volgend niveau'),play:tr3('العب','Play','Spelen'),again:tr3('العب مرة أخرى','Play again','Opnieuw spelen')})[k];
 /* the order the arrows walk through: every level of every subject shown, row by row */
 const lvSeq=()=>qSubs().flatMap(sub=>[...Array(nIn(sub))].map((_,i)=>[sub,i]));
-function lvCard(dir){const cur=qc(),i=lvSel,sub=lvSub||curSubj(),n=nIn(sub)||NLV(),t=T[L],s=lvState(i,sub),gr=gateReason(i),nm=lvName(sub,i),el=$('lvinfo'),now=sub===curSubj()&&i===cur;
+function lvCard(dir){const cur=qc(),i=lvSel,sub=lvSub||curSubj(),n=nIn(sub)||NLV(),t=T[L],s=lvState(i,sub),gr=gateReason(i,sub),nm=lvName(sub,i),el=$('lvinfo'),now=sub===curSubj()&&i===cur;
  const gn=gNum(sub,i),gt=gTot();el.innerHTML=`<span class="k">${esc(tr3(`المستوى ${gn} من ${gt}`,`Level ${gn} of ${gt}`,`Niveau ${gn} van ${gt}`))} · ${esc(t['s_'+sub])} ${i+1}/${n}</span><span class="dpip" data-d="${LVD(i,sub)}">${esc(t.diff[LVD(i,sub)])}</span><b>${esc(nm)}</b><span class="s ${s}">${s==='lock'?'🔒 '+esc(t.locked+' · '+t[gr]):s==='done'?esc(lvTx('done')):now?esc(lvTx('now')):'&nbsp;'}</span>`;
  if(dir){el.style.setProperty('--dir',dir);el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide')}
  const q=lvSeq(),k=q.findIndex(([a,b])=>a===sub&&b===i),[a,b2]=document.querySelectorAll('#lvnav .lvarr');a.disabled=k<=0;b2.disabled=k>=q.length-1;a.setAttribute('aria-label',lvTx('prev'));b2.setAttribute('aria-label',lvTx('next'));
@@ -768,7 +775,7 @@ const lvStep=d=>{const q=lvSeq(),k=q.findIndex(([a,b])=>a===lvSub&&b===lvSel),n=
 async function useSubj(sub){if(sub===curSubj())return;SFX.play('reveal');if(player){player.subject=sub;refreshSide()}else freeSubj=sub;
 
  if(player)try{player=await B.setProfile({subject:sub})||player;refreshSide()}catch(x){showErr(x)}}
-function lvPlay(i,sub=lvSub||curSubj()){if(MODE!=='quick'){MODE='quick';cur=qCur}if(gateReason(i)){SFX.play('nope');return}
+function lvPlay(i,sub=lvSub||curSubj()){if(MODE!=='quick'){MODE='quick';cur=qCur}if(gateReason(i,sub)){SFX.play('nope');return}
  if(sub!==curSubj()){useSubj(sub).then(()=>{lvSub=sub;startLevel(i)});return}
  const done=pzOn()?NurPZ.done():gs?gs.done:st?.done;if(i!==cur||(pzLvl(i)&&!pzOn())||done)startLevel(i);else $('intro').hidden=true}
 function setChap(){if(MODE==='story'){const x=stInfo(PSID),n=NLV();$('chap').textContent=`${tx3(x?.title)} · ${tr3(`الفصل ${cur+1} من ${n}`,`Chapter ${cur+1} of ${n}`,`Hoofdstuk ${cur+1} van ${n}`)} · ${NurPZ.name(pzSubj(),cur)}`;return}const nm=storyLvl(cur)?CH[cur].name[L]:genLabel(cur),n=gTot(),g=gNum(curSubj(),cur);$('chap').textContent=tr3(`المستوى ${g} من ${n} · ${nm} · ${T.ar.diff[LVD(cur)]}`,`Level ${g} of ${n} · ${nm} · ${T.en.diff[LVD(cur)]}`,`Niveau ${g} van ${n} · ${nm} · ${T.nl.diff[LVD(cur)]}`)}
@@ -851,10 +858,10 @@ Object.assign(T.en,{diff:['Easy','Medium','Hard','Expert','Master'],chapters:'Le
  blkT:'Your account is paused',blkP:'Ask your teacher to unblock you.',gateS:'Finish the chapter before this one first.',gateV:'Ask your teacher to verify your account to unlock this level.',gateC:'Your teacher has not opened this level yet.',gateO:'Finish the levels before it first.',locked:'Locked',
  lbT:'Leaderboard',lvlShort:'Level',verified:'Verified',pending:'Waiting for verification',you:'you',
  admin:'Teacher and admin panel',admT:'Admin panel',toGame:'Back to the game',logout:'Sign out',email:'Email',pw:'Password',login:'Sign in',notAdmin:'This account is not an admin.',
- setT:'Game settings',gcode:'Game code',maxL:'Levels open to players (1 to 20)',unvM:'Levels allowed before verification',save:'Save',saved:'Saved',
+ setT:'Game settings',gcode:'Game code',maxL:'Levels open in each subject (1 to 100)',unvM:'Levels open in each subject before verification',save:'Save',saved:'Saved',
  plT:'Players',search:'Search players',lvl:'Level',starsH:'Stars',timeH:'Time played',lastH:'Last active',statusH:'Status',actH:'Actions',
  verify:'Verify',unverify:'Unverify',block:'Block',unblock:'Unblock',resetP:'Reset progress',del:'Delete',sure:'Confirm?',details:'Details',blockedS:'Blocked',activeS:'Active',
- tP:'Players',tV:'Verified',tB:'Blocked',tA:'Average level',tT:'Active today',demoMode:'Demo mode: data stays in this browser, and the sample players are made up.',onlineMode:'Live',none:'No players yet.',levelStats:'Level',secs:'s',never:'never',ago:'ago'});
+ tP:'Players',tV:'Verified',tB:'Blocked',tA:'Average levels done',tT:'Active today',demoMode:'Demo mode: data stays in this browser, and the sample players are made up.',onlineMode:'Live',none:'No players yet.',levelStats:'Level',secs:'s',never:'never',ago:'ago'});
 Object.assign(T.ar,{diff:['سهل','متوسط','صعب','خبير','أستاذ'],chapters:'المستويات',reset:'أعد المستوى',cont3:'تابع إلى المستوى 7',
  l5:'من المستوى 7 تكبر سواقي الحبر: انقر على البلاطة لتُديرها، واسحبها لتبادلها. البلاطات ذات الإطار الذهبي ثابتة، والقماش يُخفي البلاطة حتى تنقر عليه.',
  genName:'حرف',genHint:'ابدأ من المحبرة ومن الورقة واعمل نحو الوسط. البلاطات ذات الإطار الذهبي في مكانها الصحيح. انقر على القماش لترى ما تحته.',
@@ -864,10 +871,10 @@ Object.assign(T.ar,{diff:['سهل','متوسط','صعب','خبير','أستاذ'
  blkT:'حسابك موقوف',blkP:'اطلب من معلّمك أن يرفع الإيقاف.',gateS:'أكمل الفصل الذي قبله أولًا.',gateV:'اطلب من معلّمك توثيق حسابك لفتح هذا المستوى.',gateC:'لم يفتح معلّمك هذا المستوى بعد.',gateO:'أكمل المستويات التي قبله أولًا.',locked:'مُقفل',
  lbT:'لوحة المتصدّرين',lvlShort:'المستوى',verified:'موثّق',pending:'بانتظار التوثيق',you:'أنت',
  admin:'لوحة المعلّم والمشرف',admT:'لوحة الإشراف',toGame:'العودة إلى اللعبة',logout:'تسجيل الخروج',email:'البريد الإلكتروني',pw:'كلمة المرور',login:'دخول',notAdmin:'هذا الحساب ليس مشرفًا.',
- setT:'إعدادات اللعبة',gcode:'رمز اللعبة',maxL:'المستويات المفتوحة للاعبين (1 إلى 20)',unvM:'المستويات المسموحة قبل التوثيق',save:'حفظ',saved:'تمّ الحفظ',
+ setT:'إعدادات اللعبة',gcode:'رمز اللعبة',maxL:'المستويات المفتوحة في كل مادة (1 إلى 100)',unvM:'المستويات المفتوحة في كل مادة قبل التوثيق',save:'حفظ',saved:'تمّ الحفظ',
  plT:'اللاعبون',search:'ابحث عن لاعب',lvl:'المستوى',starsH:'النجوم',timeH:'مدّة اللعب',lastH:'آخر نشاط',statusH:'الحالة',actH:'الإجراءات',
  verify:'وثّق',unverify:'ألغِ التوثيق',block:'أوقف',unblock:'ارفع الإيقاف',resetP:'صفّر التقدّم',del:'احذف',sure:'متأكّد؟',details:'التفاصيل',blockedS:'موقوف',activeS:'نشِط',
- tP:'اللاعبون',tV:'موثّقون',tB:'موقوفون',tA:'متوسّط المستوى',tT:'نشِطون اليوم',demoMode:'وضع العرض: البيانات تبقى في هذا المتصفّح، واللاعبون النموذجيون غير حقيقيين.',onlineMode:'مباشر',none:'لا يوجد لاعبون بعد.',levelStats:'المستوى',secs:'ث',never:'أبدًا',ago:'مضت'});
+ tP:'اللاعبون',tV:'موثّقون',tB:'موقوفون',tA:'متوسّط المستويات المكتملة',tT:'نشِطون اليوم',demoMode:'وضع العرض: البيانات تبقى في هذا المتصفّح، واللاعبون النموذجيون غير حقيقيين.',onlineMode:'مباشر',none:'لا يوجد لاعبون بعد.',levelStats:'المستوى',secs:'ث',never:'أبدًا',ago:'مضت'});
 const tr3=(a,e,n)=>L==='ar'?a:L==='nl'?n:e;
 T.nl={title:'Nūr: panelen van licht',sub:'Een puzzel van panelen, licht en letters',t2:'Nūr, het verborgen licht',ip:'Elke reeks panelen verbergt een letter. Vind ze alle drie, en het woord dat ze vormen laat de koepel stralen.',
  l1:'Tik op iets om beter te kijken. De knop ⤺ zoomt weer uit.',l2:'Sleep een paneel om het te verplaatsen.',l3:'Sleep wat je door een lijst ziet om het los te halen.',l4:'Panelen praten met hun buren: wat aan de ene rand naar buiten gaat, kan de volgende binnenkomen.',
@@ -881,10 +888,10 @@ T.nl={title:'Nūr: panelen van licht',sub:'Een puzzel van panelen, licht en lett
  blkT:'Je account is gepauzeerd',blkP:'Vraag je leraar om je te deblokkeren.',gateS:'Maak eerst het hoofdstuk hiervoor af.',gateV:'Vraag je leraar om je account te verifiëren om dit niveau te openen.',gateC:'Je leraar heeft dit niveau nog niet geopend.',gateO:'Maak eerst de niveaus ervoor af.',locked:'Op slot',
  lbT:'Ranglijst',lvlShort:'Niveau',verified:'Geverifieerd',pending:'Wacht op verificatie',you:'jij',
  admin:'Paneel voor leraren en beheerders',admT:'Beheerpaneel',toGame:'Terug naar het spel',logout:'Uitloggen',email:'E-mail',pw:'Wachtwoord',login:'Inloggen',notAdmin:'Dit account is geen beheerder.',
- setT:'Spelinstellingen',gcode:'Spelcode',maxL:'Niveaus open voor spelers (1 tot 20)',unvM:'Niveaus toegestaan vóór verificatie',save:'Opslaan',saved:'Opgeslagen',
+ setT:'Spelinstellingen',gcode:'Spelcode',maxL:'Niveaus open per onderwerp (1 tot 100)',unvM:'Niveaus open per onderwerp vóór verificatie',save:'Opslaan',saved:'Opgeslagen',
  plT:'Spelers',search:'Spelers zoeken',lvl:'Niveau',starsH:'Sterren',timeH:'Speeltijd',lastH:'Laatst actief',statusH:'Status',actH:'Acties',
  verify:'Verifiëren',unverify:'Verificatie intrekken',block:'Blokkeren',unblock:'Deblokkeren',resetP:'Voortgang wissen',del:'Verwijderen',sure:'Zeker?',details:'Details',blockedS:'Geblokkeerd',activeS:'Actief',
- tP:'Spelers',tV:'Geverifieerd',tB:'Geblokkeerd',tA:'Gemiddeld niveau',tT:'Vandaag actief',demoMode:'Demomodus: gegevens blijven in deze browser, en de voorbeeldspelers zijn verzonnen.',onlineMode:'Live',none:'Nog geen spelers.',levelStats:'Niveau',secs:'s',never:'nooit',ago:'geleden'};
+ tP:'Spelers',tV:'Geverifieerd',tB:'Geblokkeerd',tA:'Gemiddeld aantal niveaus af',tT:'Vandaag actief',demoMode:'Demomodus: gegevens blijven in deze browser, en de voorbeeldspelers zijn verzonnen.',onlineMode:'Live',none:'Nog geen spelers.',levelStats:'Niveau',secs:'s',never:'nooit',ago:'geleden'};
 const NEWK={
  mGuest:['ضيف','Guest','Gast'],mReg:['حساب جديد','New account','Nieuw account'],mLogin:['دخول','Sign in','Inloggen'],
  pGuest:['العب فورًا باسم مستعار. يبقى تقدّمك على هذا الجهاز.','Play right away with a nickname. Your progress stays on this device.','Speel meteen met een bijnaam. Je voortgang blijft op dit apparaat.'],
@@ -1010,17 +1017,21 @@ const CFG=window.NUR_CONFIG||{};
 const B=(()=>{
  const ss={get:(k,d)=>{try{const v=JSON.parse(sessionStorage.getItem(k));return v??d}catch(e){return d}},set:(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
 const ls={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
- const recordLogic=(p,s,level,secs,moves,stars)=>{
-  if(p.blocked)throw new Error('blocked');const cap=Math.min(s.max_level,p.verified?20:s.unverified_max);
-  if(level<1||level>cap||(s.in_order!==false&&level>p.best+1))throw new Error('level_locked');
-  const old=p.stats?.[level]?.st||0,st=Math.max(old,Math.min(3,Math.max(1,stars)));
-  return {...p,best:Math.max(p.best,level),stars:p.stars-old+st,play_seconds:p.play_seconds+Math.min(Math.max(secs,0),7200),stats:{...p.stats,[level]:{s:secs,m:moves,st}},last_active:new Date().toISOString()}};
+ /* each level is saved as "subject:number"; best = levels finished, stars = sum of each level's best stars (same rules as record_level in schema.sql) */
+ const tally=p=>({...p,best:Object.keys(p.stats||{}).length,stars:Object.values(p.stats||{}).reduce((a,x)=>a+Math.max(0,Math.min(3,+x.st||0)),0)});
+ const recordLogic=(p,s,sub,level,secs,moves,stars)=>{
+  if(p.blocked)throw new Error('blocked');const cap=Math.min(s.max_level,p.verified?100:s.unverified_max);
+  if(level<1||level>cap||(s.in_order!==false&&level>1&&!(p.stats||{})[sub+':'+(level-1)]))throw new Error('level_locked');
+  const k=sub+':'+level,old=p.stats?.[k]?.st||0,st=Math.max(old,Math.min(3,Math.max(1,stars)));
+  return tally({...p,play_seconds:p.play_seconds+Math.min(Math.max(secs,0),7200),stats:{...p.stats,[k]:{s:secs,m:moves,st}},last_active:new Date().toISOString()})};
+ /* saves from before the subject:number ids belonged to the subject the player had chosen */
+ const upg=p=>Object.keys(p.stats||{}).some(k=>/^\d+$/.test(k))?tally({...p,stats:Object.fromEntries(Object.entries(p.stats).map(([k,v])=>[/^\d+$/.test(k)?p.subject+':'+k:k,v]))}):p;
  const okNick=n=>{if(n.length<2||n.length>20)throw new Error('bad_nick')};
  if(!(CFG.supabaseUrl&&CFG.supabaseAnonKey)){
-  const seed=()=>{const p=[['Yasmine',14,1,0,'g1','quran','yasmine@example.com'],['Adam',11,1,0,'b3','arabic',''],['Imran',9,0,0,'b1','hadith','imran@example.com'],['Salma',7,1,0,'g4','islamic',''],['Hamza',4,0,1,'b5','quran',''],['Nour',2,0,0,'g2','arabic','']].map(([n,b,v,bl,av,su,em],i)=>({id:'s'+i,nickname:n,avatar:av,subject:su,email:em,is_anonymous:!em,joined:true,best:b,verified:!!v,blocked:!!bl,stars:b*2+i%3,play_seconds:b*150+i*41,stats:Object.fromEntries([...Array(b)].map((_,k)=>[k+1,{s:60+k*25+i*7,m:k<6?0:12+k*3,st:1+(k+i)%3}])),created_at:new Date(Date.now()-864e5*(i+3)).toISOString(),last_active:new Date(Date.now()-36e5*(i*5+1)).toISOString()}));
+  const seed=()=>{const p=[['Yasmine',14,1,0,'g1','quran','yasmine@example.com'],['Adam',11,1,0,'b3','arabic',''],['Imran',9,0,0,'b1','hadith','imran@example.com'],['Salma',7,1,0,'g4','islamic',''],['Hamza',4,0,1,'b5','quran',''],['Nour',2,0,0,'g2','arabic','']].map(([n,b,v,bl,av,su,em],i)=>({id:'s'+i,nickname:n,avatar:av,subject:su,email:em,is_anonymous:!em,joined:true,best:b,verified:!!v,blocked:!!bl,stars:b*2+i%3,play_seconds:b*150+i*41,stats:Object.fromEntries([...Array(b)].map((_,k)=>[su+':'+(k+1),{s:60+k*25+i*7,m:k<6?0:12+k*3,st:1+(k+i)%3}])),created_at:new Date(Date.now()-864e5*(i+3)).toISOString(),last_active:new Date(Date.now()-36e5*(i*5+1)).toISOString()}));
    p.push({id:'s9',nickname:'',avatar:'b1',subject:'islamic',email:'',is_anonymous:true,joined:false,best:0,verified:false,blocked:false,stars:0,play_seconds:0,stats:{},created_at:new Date(Date.now()-72e5).toISOString(),last_active:new Date(Date.now()-72e5).toISOString()});ls.set('nur-demo-players',p);return p};
-  const all=()=>ls.get('nur-demo-players',null)||seed(),save=p=>ls.set('nur-demo-players',p);
-  const settings=()=>({in_order:true,...ls.get('nur-demo-settings',{game_code:'NUR123',max_level:20,unverified_max:6})});
+  const all=()=>(ls.get('nur-demo-players',null)||seed()).map(upg),save=p=>ls.set('nur-demo-players',p);
+  const settings=()=>{const s={in_order:true,...ls.get('nur-demo-settings',{game_code:'NUR123',max_level:100,unverified_max:6})};if(s.max_level===20)s.max_level=100;return s};
   const me=()=>{const id=ss.get('nur-demo-me',null);return id&&all().find(p=>p.id===id&&p.joined)||null};
   const okCode=c=>{if(c.trim().toUpperCase()!==settings().game_code.toUpperCase())throw new Error('bad_code')};
   const make=(nick,av,sub,email)=>{const now=new Date().toISOString(),p={id:'me'+Date.now(),nickname:nick.trim(),avatar:av,subject:sub,email:email||'',is_anonymous:!email,joined:true,best:0,verified:false,blocked:false,stars:0,play_seconds:0,stats:{},created_at:now,last_active:now};save([...all(),p]);ss.set('nur-demo-me',p.id);return p};
@@ -1032,7 +1043,8 @@ const ls={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??
    async join(code,nick,av,sub){okCode(code);okNick(nick.trim());return make(nick,av,sub,'')},
    async setProfile(patch){const p=me();if(!p)return null;const n={...p,...patch};save(all().map(x=>x.id===n.id?n:x));return n},
    async rules(){const s=settings();return {max_level:s.max_level,unverified_max:s.unverified_max,in_order:s.in_order}},
-   async record(level,secs,moves,stars){const p=me();if(!p)throw new Error('not_joined');const n=recordLogic(p,settings(),level,secs,moves,stars);save(all().map(x=>x.id===n.id?n:x));return n},
+   async record(sub,level,secs,moves,stars){const p=me();if(!p)throw new Error('not_joined');const n=recordLogic(p,settings(),sub,level,secs,moves,stars);save(all().map(x=>x.id===n.id?n:x));return n},
+   async recordStory(sid,ch,stars){const p=me();if(!p)return null;const st={...(p.story||{})};st[sid]={...(st[sid]||{}),[ch]:Math.max((st[sid]||{})[ch]||0,Math.min(3,Math.max(1,stars)))};const n={...p,story:st,last_active:new Date().toISOString()};save(all().map(x=>x.id===n.id?n:x));return n},
    async leaderboard(){return all().filter(p=>p.joined&&!p.blocked).sort((a,b)=>b.best-a.best||b.stars-a.stars).slice(0,10)},
    async isAdmin(){return true},async adminLogin(){return true},
    async settings(){return settings()},async saveSettings(s){ls.set('nur-demo-settings',s)},
@@ -1055,7 +1067,10 @@ const ls={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??
    let p=await api.init();const pend=ls.get('nur-pending',null);if(!p&&pend){try{p=await api.join(pend.code,pend.nick,pend.av,pend.sub);ls.del('nur-pending')}catch(e){}}return p},
   async setProfile(patch){await ready;return ok(await sb.rpc('set_profile',{p_avatar:patch.avatar??null,p_subject:patch.subject??null}))},
   async rules(){await ready;const d=ok(await sb.rpc('get_rules'));return Array.isArray(d)?d[0]:d},
-  async record(level,secs,moves,stars){await ready;return ok(await sb.rpc('record_level',{p_level:level,p_secs:Math.round(secs),p_moves:moves,p_stars:stars}))},
+  async record(sub,level,secs,moves,stars){await ready;const a={p_secs:Math.round(secs),p_moves:moves,p_stars:stars};const r=await sb.rpc('record_level',{p_subject:sub,p_level:level,...a});if(!r.error)return r.data;
+   if(!/record_level|function|schema cache/i.test(r.error.message||''))throw new Error(r.error.message||'error');
+   /* schema.sql of update 8 not run yet: save the old way so nothing is lost */const o=await sb.rpc('record_level',{p_level:level,...a});if(o.error)throw new Error('dbOld');return o.data},
+  async recordStory(sid,ch,stars){await ready;const r=await sb.rpc('record_story',{p_story:sid,p_chapter:ch,p_stars:stars});return r.error?null:r.data},
   async leaderboard(){await ready;return ok(await sb.from('players').select('id,nickname,avatar,best,stars').eq('blocked',false).order('best',{ascending:false}).order('stars',{ascending:false}).limit(10))},
   async isAdmin(){if(!await uid())return false;return !!ok(await sb.rpc('is_admin'))},
   async adminLogin(email,pw){await ready;ok(await sb.auth.signInWithPassword({email,password:pw}));return api.isAdmin()},
@@ -1070,23 +1085,27 @@ const ls={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??
  return api})();
 
 /* ---------- player state and level gating ---------- */
-let player=null,rules={max_level:20,unverified_max:20},cur=0,gs=null;
-let isAdm=false;const allowedMax=()=>Math.min(best,rules.max_level-1,player&&!player.verified&&!isAdm?rules.unverified_max-1:19,NLV()-1);
-const gateReason=i=>MODE==='story'?(spGate(PSID,i)?'gateS':null):(rules.in_order!==false&&i>best)?'gateO':i>rules.max_level-1?'gateC':(player&&!player.verified&&!isAdm&&i>rules.unverified_max-1)?'gateV':null;
+let player=null,rules={max_level:100,unverified_max:100},cur=0,gs=null;
+let isAdm=false;
+/* the first level of this subject still to play (or the last one, when all are finished) */
+const allowedMax=()=>{const sub=curSubj(),n=nIn(sub)||NLV();for(let i=0;i<n;i++){if(gateReason(i,sub))return Math.max(0,i-1);if(!qDone(sub,i))return i}return n-1};
+/* levels open in order inside each subject; the admin caps count per subject */
+const gateReason=(i,sub=curSubj())=>MODE==='story'?(spGate(PSID,i)?'gateS':null):(rules.in_order!==false&&i>0&&!qDone(sub,i-1))?'gateO':i>rules.max_level-1?'gateC':(player&&!player.verified&&!isAdm&&i>rules.unverified_max-1)?'gateV':null;
 function showGate(i){SFX.play('nope');pollMe();$('gateT').textContent=`${T[L].lvlShort} ${i+1} · ${T[L].locked}`;const gr=gateReason(i);$('gateP').textContent=T[L][gr]+(gr==='gateV'?' '+T[L].gateV2:'');$('gate').hidden=false}
 function startLevel(i,go){i=Math.max(0,Math.min(NLV()-1,i));if(gateReason(i)){showGate(i);return}lvSel=-1;
  if(MODE==='story'&&!go){showBeat(i);return}$('beat').hidden=true;
  cur=i;for(const id of ['won','fin','intro','gate'])$(id).hidden=true;
  window.NurPZ?.stop();if(pzLvl(i)){board.hidden=true;$('gboard').hidden=true;gs=null;NurPZ.start(pzSubj(),i);setChap();$('hinttxt').textContent=''}else if(storyLvl(i)){$('gboard').hidden=true;board.hidden=false;gs=null;load(i)}else{board.hidden=true;$('gboard').hidden=false;gLoad(i)}}
-async function markDone(i,secs,moves,stars){if(MODE==='story'){spSet(PSID,i,stars);if(VIEW==='story')drawStories();return}found[i]=1;qSet(curSubj(),i);if(i+1>best)best=i+1;
- if(player){try{player=await B.record(i+1,secs,moves,stars);best=player.best||0}catch(e){showErr(e)}refreshSide()}levels()}
+async function markDone(i,secs,moves,stars){if(MODE==='story'){const sid=PSID;spSet(sid,i,stars);if(VIEW==='story')drawStories();if(player){try{player=await B.recordStory(sid,i,stars)||player}catch(e){}refreshSide()}return}
+ const sub=curSubj();found[i]=1;qSet(sub,i);best=doneAll();
+ if(player){try{player=await B.record(sub,i+1,secs,moves,stars)||player;best=doneAll()}catch(e){showErr(e)}refreshSide()}levels()}
 function drawHU(){const t=T[L],h=$('hu');if(!h)return;if(player){h.innerHTML=`<button type="button" id="huAcc" class="huacc" aria-haspopup="dialog" title="${esc(t.myAcc)}" aria-label="${esc(t.myAcc+': '+(player.nickname||''))}"><span class="huav">${avatarSvg(player.avatar,30)}</span><b class="hun">${esc(player.nickname||'')}</b>${ic('down')}</button>`;$('huAcc').onclick=()=>window.NURX?window.NURX.accountMenu():$('outP').click()}
  else{h.innerHTML=`<button type="button" data-hm="login">${ic('out')}<span>${esc(t.mLogin)}</span></button><button type="button" class="pri" data-hm="register">${ic('user')}<span>${esc(t.mReg)}</span></button>`;h.querySelectorAll('[data-hm]').forEach(b=>b.onclick=()=>{setMode(b.dataset.hm);$('join').hidden=false})}}
 async function refreshSide(){drawHU();drawSideT();$('board').dataset.s=curSubj();$('gboard').dataset.s=curSubj();if(!player){$('side').hidden=true;return}$('side').hidden=false;
  $('avme').innerHTML=avatarSvg(player.avatar,56);$('avme').setAttribute('aria-label',T[L].changeAv);$('avme').title=T[L].changeAv;
  $('meNick').textContent=player.nickname;$('meBadge').textContent=player.verified?T[L].verified:T[L].pending;$('meBadge').className='badge '+(player.verified?'ok':'wait');
- $('meLvl').textContent=`${T[L].lvlShort} ${Math.min(player.best||0,gTot())}/${gTot()} · ★ ${player.stars}`;drawSubs($('subs2'),player.subject||'islamic');
- try{const rows=await B.leaderboard();$('lb').innerHTML=rows.map(r=>`<li class="${r.id===player.id?'me':''}">${avatarSvg(r.avatar,26)}<span class="lbn">${esc(r.nickname)}${r.id===player.id?` (${T[L].you})`:''}</span><span class="small">${T[L].lvlShort} ${esc(r.best)} · ★ ${esc(r.stars)}</span></li>`).join('')}catch(e){}}
+ {const c=chDone();$('meLvl').textContent=`${gameDone()?'🏆 ':''}✓ ${doneAll()}/${gTot()} ${lvWord()} · ★ ${player.stars||0}`+(c?` · ${tr3('فصول القصص','story chapters','verhaalhoofdstukken')} ${c}`:'')}drawSubs($('subs2'),player.subject||'islamic');
+ try{const rows=await B.leaderboard();$('lb').innerHTML=rows.map(r=>`<li class="${r.id===player.id?'me':''}">${avatarSvg(r.avatar,26)}<span class="lbn">${esc(r.nickname)}${r.id===player.id?` (${T[L].you})`:''}</span><span class="small" title="${esc(lvWord())}">✓ ${esc(r.best||0)} · ★ ${esc(r.stars||0)}</span></li>`).join('')}catch(e){}}
 
 /* ---------- generated ink-channel levels 7 to 20 ---------- */
 const gb=$('gboard');
@@ -1169,8 +1188,8 @@ $('joinF').onsubmit=async e=>{e.preventDefault();const t=T[L],code=$('jcode').va
   player=p;rules=await B.rules();$('join').hidden=true;afterPlayer()}
  catch(x){const m=String(x.message||'');err(friendlyErr(m,t)||(m.includes('check_mail')?t.checkMail:m.includes('bad_code')?t.badCode:m.includes('bad_nick')?t.badNick:(m.includes('taken')||/already/i.test(m))?t.taken:m.includes('not confirmed')?t.unconf:m.includes('bad_login')?t.badLogin:/password/i.test(m)?t.pwShort:`${t.netErr} (${m})`))}
  finally{$('jgo').disabled=false}};
-function afterPlayer(){if(player.blocked){$('blocked').hidden=false;return}B.isAdmin().then(a=>{if(a&&B.mode==='online'){isAdm=true;levels()}}).catch(()=>{});best=player.best||0;found=[];for(const k of Object.keys(player.stats||{})){found[k-1]=1;qSet(curSubj(),k-1)}levels();refreshSide()}
-async function pollMe(){if(!player||document.hidden)return;try{const p=await B.init();if(!p)return;const was=player.verified;rules=await B.rules();player={...player,...p};best=p.best||0;found=[];for(const k of Object.keys(p.stats||{}))found[k-1]=1;
+function afterPlayer(){if(player.blocked){$('blocked').hidden=false;return}B.isAdmin().then(a=>{if(a&&B.mode==='online'){isAdm=true;levels()}}).catch(()=>{});best=doneAll();found=[];for(let i=0;i<NLV();i++)if(qDone(curSubj(),i))found[i]=1;levels();refreshSide()}
+async function pollMe(){if(!player||document.hidden)return;try{const p=await B.init();if(!p)return;const was=player.verified;rules=await B.rules();player={...player,...p};best=doneAll();found=[];for(let i=0;i<NLV();i++)if(qDone(curSubj(),i))found[i]=1;
  if(p.blocked){$('blocked').hidden=false;return}if(p.verified&&!was){SFX.play('win');showMsg(T[L].nowVer);if(!$('gate').hidden&&!gateReason(cur))$('gate').hidden=true}levels();refreshSide()}catch(e){}}
 setInterval(pollMe,15000);addEventListener('focus',pollMe);
 function showMsg(m){const el=$('toast');el.textContent=m;el.classList.add('good');el.hidden=false;clearTimeout(showErr.h);showErr.h=setTimeout(()=>{el.hidden=true;el.classList.remove('good')},7000)}
@@ -1179,9 +1198,14 @@ $('avme').onclick=()=>{openModal(T[L].changeAv,null,null,null,box=>{drawAvs(box,
 
 $('subs2').onclick=async e=>{const b=e.target.closest('.sub');if(!b)return;if(MODE!=='quick'){MODE='quick';cur=qCur}SFX.play('reveal');player.subject=b.dataset.sub;lvSub=null;lvSel=-1;refreshSide();levels();if(!gateReason(cur))startLevel(cur);try{player=await B.setProfile({subject:b.dataset.sub})||player}catch(x){showErr(x)}};
 $('outP').onclick=async()=>{try{await B.logout()}catch(e){}player=null;$('side').hidden=true;best=0;found=[];levels();drawHU();setMode('guest');$('join').hidden=false};
-setInterval(()=>{if(player&&!document.hidden&&location.hash!=='#admin')B.init().then(p=>{if(p){player=p;if(p.blocked)$('blocked').hidden=false;else{$('blocked').hidden=true;B.rules().then(r=>{rules=r;levels()})}refreshSide()}}).catch(()=>{})},20000);
+setInterval(()=>{if(player&&!document.hidden&&location.hash!=='#admin')B.init().then(p=>{if(p){player=p;if(p.blocked)$('blocked').hidden=false;else{$('blocked').hidden=true;B.rules().then(r=>{rules=r;levels()})}refreshSide()}}).catch(()=>{})},10000);
 
 /* ---------- admin: navbar with three views ---------- */
+/* "quran:3" reads as "Quran 3"; bare numbers are saves from before update 8 */
+const gTotAll=()=>SUBJ.reduce((a,k)=>a+nIn(k),0);
+const lvSplit=(k,p)=>{const m=/^([a-z]+):(\d+)$/.exec(k);return m?[m[1],+m[2]]:[p?.subject||'islamic',+k||0]};
+const lvLabel=(k,p)=>{const [sb,n]=lvSplit(k,p);return `${T[L]['s_'+sb]||sb} ${n}`};
+const sortStats=st=>Object.entries(st||{}).sort((a,b)=>{const [s1,n1]=lvSplit(a[0]),[s2,n2]=lvSplit(b[0]);return SUBJ.indexOf(s1)-SUBJ.indexOf(s2)||n1-n2});
 let fsub='',adminOn=false,plist=[],openRow=null,aview='ov';
 async function route(){const a=location.hash==='#admin';$('admin').hidden=!a;document.querySelector('main').hidden=a;document.querySelector('header').hidden=a;document.querySelector('footer').hidden=a;if(!a)return;
  $('admMode').textContent=B.mode==='demo'?T[L].modeDemo:T[L].onlineMode;$('admMode').title=B.mode==='demo'?T[L].demoMode:'';$('demoNote').textContent=B.mode==='demo'?T[L].demoMode:'';
@@ -1197,7 +1221,7 @@ $('atabs').onclick=e=>{const b=e.target.closest('button');if(b)showView(b.datase
 $('admLogin').onsubmit=async e=>{e.preventDefault();$('aerr').textContent='';try{const ok=await B.adminLogin($('aemail').value,$('apw').value);if(!ok){$('aerr').textContent=T[L].notAdmin;return}route()}catch(err){$('aerr').textContent=/invalid/i.test(err.message)?T[L].badLogin:String(err.message||T[L].netErr)}};
 $('admOut').onclick=async()=>{await B.logout();player=null;route()};
 async function loadAdmin(){try{const s=await B.settings();$('sCode').value=s.game_code;$('sMax').value=s.max_level;$('sUnv').value=s.unverified_max;$('sOrd').checked=s.in_order!==false}catch(e){}refreshPlayers()}
-$('setF').onsubmit=async e=>{e.preventDefault();const s={game_code:$('sCode').value.trim().toUpperCase(),max_level:Math.min(20,Math.max(1,+$('sMax').value)),unverified_max:Math.min(20,Math.max(1,+$('sUnv').value)),in_order:$('sOrd').checked};
+$('setF').onsubmit=async e=>{e.preventDefault();const s={game_code:$('sCode').value.trim().toUpperCase(),max_level:Math.min(100,Math.max(1,+$('sMax').value)),unverified_max:Math.min(100,Math.max(1,+$('sUnv').value)),in_order:$('sOrd').checked};
  try{await B.saveSettings(s);$('setMsg').textContent=T[L].saved;rules={max_level:s.max_level,unverified_max:s.unverified_max,in_order:s.in_order};levels()}catch(err){$('setMsg').textContent=String(err.message)}setTimeout(()=>$('setMsg').textContent='',2500)};
 async function refreshPlayers(){try{plist=(await B.players())||[];$('admErr').hidden=true}catch(e){plist=[];const m=String(e.message||e);$('admErr').textContent=(friendlyErr(m,T[L])||'')+' '+m;$('admErr').hidden=false}drawPlayers()}
 const ago=t=>{if(!t)return T[L].never;const m=Math.max(0,Math.round((Date.now()-new Date(t))/60000));const v=m<60?m+tr3(' د',' min',' min'):m<1440?Math.round(m/60)+tr3(' س',' h',' u'):Math.round(m/1440)+tr3(' ي',' d',' d');return L==='ar'?'منذ '+v:v+' '+T[L].ago};
@@ -1206,27 +1230,27 @@ function drawPlayers(){const t=T[L],q=$('q').value.trim().toLowerCase(),fs=fsub,
  const n=joined.length,avg=n?(joined.reduce((a,p)=>a+(p.best||0),0)/n).toFixed(1):'0';
  $('tiles').innerHTML=[['users',t.tP,n],['check',t.tV,joined.filter(p=>p.verified).length],['ban',t.tB,joined.filter(p=>p.blocked).length],['chart',t.tA,avg],['clock',t.tT,joined.filter(p=>new Date(p.last_active)>day).length]].map(([i,k,v])=>`<div class="tile">${ic(i)}<b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('');
  $('subTiles').innerHTML=SUBJ.map(k=>{const c=joined.filter(p=>p.subject===k).length;return `<div class="srow">${ic(SUBIC[k])}<span>${esc(t['s_'+k])}</span><div class="bar"><i style="width:${n?Math.round(c/n*100):0}%"></i></div><b>${c}</b></div>`}).join('');
- $('recent').innerHTML=[...joined].sort((a,b)=>new Date(b.last_active)-new Date(a.last_active)).slice(0,6).map(p=>`<li>${avatarSvg(p.avatar,28)}<span>${esc(p.nickname)}</span><span class="small">${t.lvlShort} ${esc(p.best)} · ${esc(ago(p.last_active))}</span></li>`).join('')||`<li>${esc(t.none)}</li>`;
+ $('recent').innerHTML=[...joined].sort((a,b)=>new Date(b.last_active)-new Date(a.last_active)).slice(0,6).map(p=>`<li>${avatarSvg(p.avatar,28)}<span>${esc(p.nickname)}</span><span class="small">✓ ${esc(p.best||0)} · ${esc(ago(p.last_active))}</span></li>`).join('')||`<li>${esc(t.none)}</li>`;
  $('pbody').innerHTML=rows.length?rows.map(p=>{const id=esc(p.id),jn=p.joined!==false,acct=p.is_anonymous?t.guestS:(p.email||'');
   return `<tr data-id="${id}"><td data-l="${esc(t.nick)}"><div class="pn">${avatarSvg(jn?p.avatar:'b1',34)}${jn?`<input class="nk" value="${esc(p.nickname)}" maxlength="20" aria-label="${esc(t.nick)}">`:'<span class="small">—</span>'}</div></td>
   <td data-l="${esc(t.acct)}" class="small">${ic(p.is_anonymous?'user':'mail')} ${esc(acct)}</td><td data-l="${esc(t.subjH)}">${jn?`${ic(SUBIC[p.subject]||'moon')} ${esc(t['s_'+p.subject]||'')}`:''}</td>
-  <td data-l="${esc(t.lvl)}"><div class="bar"><i style="width:${Math.min(100,(p.best||0)*5)}%"></i></div>${esc(p.best||0)}/20 · ★ ${esc(p.stars||0)}</td><td data-l="${esc(t.timeH)}" class="num">${mmss(p.play_seconds)}</td><td data-l="${esc(t.lastH)}">${esc(ago(p.last_active))}</td>
+  <td data-l="${esc(t.lvl)}"><div class="bar"><i style="width:${Math.min(100,Math.round((p.best||0)/Math.max(1,gTotAll())*100))}%"></i></div>✓ ${esc(p.best||0)}/${gTotAll()} · ★ ${esc(p.stars||0)}</td><td data-l="${esc(t.timeH)}" class="num">${mmss(p.play_seconds)}</td><td data-l="${esc(t.lastH)}">${esc(ago(p.last_active))}</td>
   <td data-l="${esc(t.statusH)}">${jn?`<span class="badge ${p.verified?'ok':'wait'}">${esc(p.verified?t.verified:t.pending)}</span>${p.blocked?` <span class="badge bad">${esc(t.blockedS)}</span>`:''}`:`<span class="badge wait">${esc(t.notJoined)}</span>`}</td>
   <td data-l="${esc(t.actH)}" class="acts">${jn?`<button data-a="ver" title="${esc(p.verified?t.unverify:t.verify)}">${ic(p.verified?'undo':'check')}<span>${esc(p.verified?t.unverify:t.verify)}</span></button><button data-a="blk">${ic(p.blocked?'check':'ban')}<span>${esc(p.blocked?t.unblock:t.block)}</span></button><button data-a="det">${ic('eye')}<span>${esc(t.details)}</span></button><button data-a="rst">${ic('refresh')}<span>${esc(t.resetP)}</span></button>`:''}<button data-a="del">${ic('trash')}<span>${esc(t.del)}</span></button></td></tr>`+
-  (openRow===p.id?`<tr class="det"><td colspan="8">${Object.keys(p.stats||{}).length?Object.entries(p.stats).sort((a,b)=>a[0]-b[0]).map(([lv,s])=>`<span class="chip">${esc(t.levelStats)} ${esc(lv)}: ${mmss(s.s)} · ${esc(s.m)} ${esc(t.moves)} · ${'★'.repeat(Math.max(0,Math.min(3,+s.st||0)))}</span>`).join(''):esc(t.none)}</td></tr>`:'')}).join(''):`<tr><td colspan="8">${esc(t.none)}</td></tr>`}
+  (openRow===p.id?`<tr class="det"><td colspan="8">${Object.keys(p.stats||{}).length?sortStats(p.stats).map(([lv,s])=>`<span class="chip">${esc(lvLabel(lv,p))}: ${mmss(s.s)} · ${esc(s.m)} ${esc(t.moves)} · ${'★'.repeat(Math.max(0,Math.min(3,+s.st||0)))}</span>`).join(''):esc(t.none)}</td></tr>`:'')}).join(''):`<tr><td colspan="8">${esc(t.none)}</td></tr>`}
 $('q').oninput=drawPlayers;
 $('fsubB').onclick=()=>openModal(T[L].subjH,[['',ic('grid'),T[L].allSubj],...SUBJ.map(k=>[k,ic(SUBIC[k]),T[L]['s_'+k]])],fsub,v=>{fsub=v;$('fsubT').textContent=v?T[L]['s_'+v]:T[L].allSubj;drawPlayers()});
 $('pbody').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('tr').dataset.id,p=plist.find(x=>String(x.id)===id);if(!p)return;const a=b.dataset.a;
  if(a==='det'){showDet(p);return}
  if((a==='del'||a==='rst')&&!b.dataset.sure){b.dataset.sure=1;b.querySelector('span').textContent=T[L].sure;b.classList.add('warn');return}
- try{if(a==='ver')await B.updatePlayer(p.id,{verified:!p.verified});if(a==='blk')await B.updatePlayer(p.id,{blocked:!p.blocked});if(a==='rst')await B.updatePlayer(p.id,{best:0,stars:0,play_seconds:0,stats:{}});if(a==='del')await B.deletePlayer(p.id)}catch(err){alertMsg(err)}refreshPlayers()});
+ try{if(a==='ver')await B.updatePlayer(p.id,{verified:!p.verified});if(a==='blk')await B.updatePlayer(p.id,{blocked:!p.blocked});if(a==='rst')await B.updatePlayer(p.id,{best:0,stars:0,play_seconds:0,stats:{},story:{}});if(a==='del')await B.deletePlayer(p.id)}catch(err){alertMsg(err)}refreshPlayers()});
 const alertMsg=err=>showErr(err);
-function showDet(p){const t=T[L];openModal(p.nickname||t.notJoined,null,null,null,b=>{const st=Object.entries(p.stats||{}).sort((a,b)=>a[0]-b[0]);
+function showDet(p){const t=T[L];openModal(p.nickname||t.notJoined,null,null,null,b=>{const st=sortStats(p.stats||{});
  const row=(k,v)=>`<div class="dr"><span>${esc(k)}</span><b>${v}</b></div>`;
  b.innerHTML=`<div class="dhead">${avatarSvg(p.avatar,64)}<div><b class="dn">${esc(p.nickname||'')}</b><div class="small">${esc(p.email||t.mGuest||'')}</div></div></div>`+
- row(t.subjH,esc(t['s_'+p.subject]||''))+row(t.lvl,`${p.best||0}/20 · ★ ${p.stars||0}`)+row(t.timeH,mmss(p.play_seconds))+row(t.statusH,`<span class="badge ${p.verified?'ok':'wait'}">${esc(p.verified?t.verified:t.pending)}</span>${p.blocked?` <span class="badge bad">${esc(t.blockedS)}</span>`:''}`)+
+ row(t.subjH,esc(t['s_'+p.subject]||''))+row(t.lvl,`✓ ${p.best||0}/${gTotAll()} ${lvWord()} · ★ ${p.stars||0}`)+row(t.timeH,mmss(p.play_seconds))+row(t.statusH,`<span class="badge ${p.verified?'ok':'wait'}">${esc(p.verified?t.verified:t.pending)}</span>${p.blocked?` <span class="badge bad">${esc(t.blockedS)}</span>`:''}`)+
  row(t.lastH,esc(new Date(p.last_active).toLocaleString(L)))+row(t.joinedH,esc(new Date(p.created_at).toLocaleDateString(L)))+
- `<h4>${esc(t.perLvl)}</h4>`+(st.length?`<table class="dt"><thead><tr><th>${esc(t.lvlShort)}</th><th>${esc(t.time)}</th><th>${esc(t.moves)}</th><th>★</th></tr></thead><tbody>${st.map(([lv,x])=>`<tr><td>${esc(lv)}</td><td>${mmss(x.s)}</td><td>${esc(x.m)}</td><td>${'★'.repeat(Math.max(0,Math.min(3,+x.st||0)))}</td></tr>`).join('')}</tbody></table>`:`<p class="small">${esc(t.none)}</p>`)+
+ `<h4>${esc(t.perLvl)}</h4>`+(st.length?`<table class="dt"><thead><tr><th>${esc(t.lvlShort)}</th><th>${esc(t.time)}</th><th>${esc(t.moves)}</th><th>★</th></tr></thead><tbody>${st.map(([lv,x])=>`<tr><td>${esc(lvLabel(lv,p))}</td><td>${mmss(x.s)}</td><td>${esc(x.m)}</td><td>${'★'.repeat(Math.max(0,Math.min(3,+x.st||0)))}</td></tr>`).join('')}</tbody></table>`:`<p class="small">${esc(t.none)}</p>`)+
  `<div class="dacts"><button type="button" data-d="ver">${ic(p.verified?'undo':'check')}<span>${esc(p.verified?t.unverify:t.verify)}</span></button><button type="button" data-d="blk">${ic(p.blocked?'check':'ban')}<span>${esc(p.blocked?t.unblock:t.block)}</span></button></div>`;
  b.onclick=async e=>{const x=e.target.closest('[data-d]');if(!x)return;const patch=x.dataset.d==='ver'?{verified:!p.verified}:{blocked:!p.blocked};try{await B.updatePlayer(p.id,patch);Object.assign(p,patch);showDet(p)}catch(err){showErr(err)}refreshPlayers()}})}
 for(const [k,a,e,n] of [['mailRej','رفض Supabase هذا البريد. بدون خادم بريد خاص، لا يرسل Supabase إلا إلى بريد أعضاء الفريق، ويرفض نطاقات تجريبية مثل example.com.','Supabase refused this email. Without your own email server, Supabase only sends to your team members’ addresses, and it refuses test domains such as example.com.','Supabase weigert dit e-mailadres. Zonder eigen mailserver stuurt Supabase alleen naar adressen van teamleden, en testdomeinen zoals example.com worden geweigerd.'],
@@ -1282,10 +1306,10 @@ $('spAudio').onclick=()=>{try{spAudio.currentTime=0;spAudio.play().catch(()=>{})
 const closeSplash=()=>{$('splash').hidden=true;try{spAudio.pause()}catch(e){}try{sessionStorage.setItem('nur-splash','1')}catch(e){}};
 $('spGo').onclick=closeSplash;$('spSkip').onclick=closeSplash;
 try{if(sessionStorage.getItem('nur-splash')||location.hash==='#admin')$('splash').hidden=true}catch(e){}
-console.log('Nūr v14 · 2026-12-08');
+console.log('Nūr v15 · 2026-12-08');
 /* a phone can keep an old copy of this page for a while; if the site has a newer version, reload once to get it */
 (async()=>{try{const r=await fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/Nūr v(\d+) · /);
- if(m&&+m[1]>14&&sessionStorage.getItem('nur-upd')!==m[1]){sessionStorage.setItem('nur-upd',m[1]);location.reload()}}catch(e){}})();
+ if(m&&+m[1]>15&&sessionStorage.getItem('nur-upd')!==m[1]){sessionStorage.setItem('nur-upd',m[1]);location.reload()}}catch(e){}})();
 /* show or hide the player panel (player card, subjects, leaderboard) */
 const sideOn=()=>{try{return localStorage.getItem('nur-side')!=='off'}catch(e){return true}};
 function drawSideT(){const on=sideOn(),b=$('sideT');document.querySelector('main').classList.toggle('noside',!on);if(!b)return;b.innerHTML=ic('users')+`<span>${esc(on?tr3('إخفاء اللوحة','Hide panel','Paneel verbergen'):tr3('إظهار اللوحة','Show panel','Paneel tonen'))}</span>`;b.setAttribute('aria-expanded',on);b.hidden=!player}
@@ -1304,11 +1328,11 @@ fillIcons();
 setLang(L);
 document.addEventListener('click',e=>{if(e.target.closest('.langb'))openLang()});
 
-window.NUR={B,T,IC,ic,esc,avatarSvg,openModal,closeModal,showErr,showMsg,setMode,setLang,drawHU,refreshSide,levels,SFX,sndIcon,SUBJ,SUBIC,storyLvl,get L(){return L},get player(){return player},get cur(){return cur},get best(){return best},get isAdm(){return isAdm},get gs(){return gs}};
+window.NUR={doneAll:()=>doneAll(),gTot:()=>gTot(),B,T,IC,ic,esc,avatarSvg,openModal,closeModal,showErr,showMsg,setMode,setLang,drawHU,refreshSide,levels,SFX,sndIcon,SUBJ,SUBIC,storyLvl,get L(){return L},get player(){return player},get cur(){return cur},get best(){return best},get isAdm(){return isAdm},get gs(){return gs}};
 window.NUR_PZHOST={SFX,markDone,get L(){return L}};
 load(0);route();initPlayer();
 }
 </script>
-<script src="nur-fbimg.js?v=14"></script>
-<script src="nur-extras.js?v=14"></script>
+<script src="nur-fbimg.js?v=15"></script>
+<script src="nur-extras.js?v=15"></script>
 </body></html>
