@@ -261,8 +261,8 @@ const NurPZ={
  stop(){if(pb){pb.hidden=true;pb.classList.remove('solving');pb.querySelector('.pzres')?.remove()}resT.forEach(clearTimeout);resT=[];G=null;drag=null;busy=false},
  render(){if(G){evaluate();render()}},
  wonText,
+ moves(){return G?G.moves:0},
  hint(){if(!G)return '';const s=setg();if(s.hints==='off')return tx({ar:'التلميحات مُعطّلة في هذه اللعبة.',en:'Hints are turned off for this game.',nl:'Hints staan uit voor dit spel.'});
-  const wait=s.hints==='delay'?(+s.hintDelay||60):diffNow()==='hard'?90:0;if(wait){const left=Math.ceil(wait-(performance.now()-G.t0)/1000);if(left>0)return tx({ar:`يظهر التلميح بعد ${left} ثانية. تأمّل اللوحات أولًا.`,en:`The hint opens in ${left} seconds. Look at the panels first.`,nl:`De hint opent over ${left} seconden. Kijk eerst goed naar de panelen.`})}
   return tx(G.lv.hint)},
  /* tests: play one step of a written solution without pointer input.
     ['move',id,toSlot] ['drop',id,ontoId] ['zoom',id,n] ['tap',id,n] ['up',id] ['peel',id,make,toSlotOrId] */

@@ -147,7 +147,7 @@ const DEF={subjects:['islamic','quran','arabic','hadith'],defSubject:'islamic',l
 const clean=v=>{const o={...DEF,...(v&&typeof v==='object'?v:{})};
  o.subjects=(Array.isArray(o.subjects)?o.subjects:DEF.subjects).filter(s=>N.SUBJ.includes(s));if(!o.subjects.length)o.subjects=[...DEF.subjects];if(!o.subjects.includes(o.defSubject))o.defSubject=o.subjects[0];
  o.langs=(Array.isArray(o.langs)?o.langs:DEF.langs).filter(s=>s in LI);if(!o.langs.length)o.langs=[...DEF.langs];if(o.defLang&&!o.langs.includes(o.defLang))o.defLang='';
- if(!['easy','normal','hard'].includes(o.difficulty))o.difficulty='normal';if(!['on','off','delay'].includes(o.hints))o.hints='on';o.hintDelay=Math.max(5,Math.min(900,+o.hintDelay||60));
+ if(!['easy','normal','hard'].includes(o.difficulty))o.difficulty='normal';if(!['on','off'].includes(o.hints))o.hints='on';o.hintDelay=Math.max(5,Math.min(900,+o.hintDelay||60));
  if(!['every','every3','off'].includes(o.fbAsk))o.fbAsk='every';for(const k of ['announce','maintMsg','fbEmail'])o[k]=String(o[k]||'').slice(0,400);return o};
 let SV=clean(ls.get('nur-app-cache',null));
 const client=async()=>B.mode==='online'&&B.client?B.client():null;
@@ -182,7 +182,7 @@ watch($('join'),fixJoin);watch($('subs'),fixJoin,{childList:true});watch($('side
 let hLvl=-1,hT0=Date.now();
 ['reset','next','again','begin'].forEach(id=>$(id)?.addEventListener('click',()=>{hT0=Date.now()}));$('lv')?.addEventListener('click',()=>{hT0=Date.now()});
 function hintTick(){const b=$('hint');if(!b)return;if(N.cur!==hLvl){hLvl=N.cur;hT0=Date.now()}let cd=b.querySelector('.xcd');
- const left=SV.hints==='delay'?Math.ceil(SV.hintDelay-(Date.now()-hT0)/1000):0;
+ const left=0;/* no hint timer: hints open straight away */
  if(left>0){b.disabled=true;if(!cd){cd=document.createElement('small');cd.className='xcd';b.appendChild(cd)}cd.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;b.title=`${t('hintIn')} ${left}s`}
  else if(b.disabled||cd){b.disabled=false;cd?.remove();b.removeAttribute('title')}}
 setInterval(hintTick,1000);
@@ -354,8 +354,8 @@ function drawSettings(){const v=draft||SV,T=N.T[N.L];draft={...v,subjects:[...v.
   <label><span>${esc(t('sDefSubj'))}</span><select data-s="defSubject">${d.subjects.map(s=>`<option value="${s}"${s===d.defSubject?' selected':''}>${esc(T['s_'+s])}</option>`).join('')}</select></label></div>
  <div class="card"><h3>${ic('grid')}<span>${esc(t('sPlay'))}</span></h3>
   <div><div class="small">${esc(t('sDiff'))}</div>${seg('difficulty',[['easy','dEasy'],['normal','dNorm'],['hard','dHard']])}<p class="small" style="margin:4px 0 0">${esc(t('sDiffP'))}</p></div>
-  <div><div class="small">${esc(t('sHints'))}</div>${seg('hints',[['on','hOn'],['delay','hDelay'],['off','hOff']])}</div>
-  <label${d.hints==='delay'?'':' hidden'}><span>${esc(t('sHintDelay'))}</span><input type="number" min="5" max="900" step="5" data-s="hintDelay" value="${esc(d.hintDelay)}"></label>
+  <div><div class="small">${esc(t('sHints'))}</div>${seg('hints',[['on','hOn'],['off','hOff']])}</div>
+  
   ${ck('leaderboard','sLb')}</div>
  <div class="card"><h3>${ic('globe')}<span>${esc(t('sLang'))}</span></h3>
   <div><div class="small">${esc(t('sLangs'))}</div><div class="xgrid">${Object.keys(LI).map(l=>`<label class="chk"><input type="checkbox" data-lang="${l}"${d.langs.includes(l)?' checked':''}><span lang="${l}">${LN[l]}</span></label>`).join('')}</div></div>
