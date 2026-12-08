@@ -1,5 +1,8 @@
 # Nūr (نور): a panel puzzle game with player accounts and an admin panel
 
+**Play:** https://aboubakrjeb.github.io/nur-game/
+**Code:** https://github.com/aboubakrjeb/nur-game
+
 The game is one web page (`index.html`). Each subject has five panel puzzles, in Arabic, English and Dutch. Players join with a game code, as a **guest** (nickname only) or with an **email account** (keeps progress on any device). They choose an avatar and a subject: Islamic studies, Quran, Arabic or Hadith. Teachers and admins use `yoursite/#admin`.
 
 Until you fill in `config.js`, the game runs in **demo mode**. In demo mode, everything is saved only in the browser, and the admin panel shows sample players that are made up.
@@ -26,7 +29,7 @@ Until you fill in `config.js`, the game runs in **demo mode**. In demo mode, eve
 You can use any static host. These are free:
 - **Netlify Drop** (https://app.netlify.com/drop): drag this folder onto the page and you get a link straight away.
 - **Cloudflare Pages** or **Vercel**: upload the folder or connect a Git repository.
-- **GitHub Pages**: push the folder to a public repository and turn on Pages.
+- **GitHub Pages**: push the folder to a public repository and turn on Pages. This game is published that way at https://aboubakrjeb.github.io/nur-game/, from https://github.com/aboubakrjeb/nur-game.
 
 Share the link with your players. Give them the game code shown in your admin panel.
 
