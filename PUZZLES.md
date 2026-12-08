@@ -48,4 +48,4 @@ The panels that took no part in the answer fade and sink away, the answer glows,
 Every level carries `sol`, the author's solution. `NurPZ.step(step)` plays one step, and `NurPZ.isSolved()` checks the goal. The test run plays every solution in a browser and checks that no level starts already solved.
 
 ## Admin settings the engine reads
-`window.NUR_SETTINGS.hints` ('on', 'off' or 'delay' with `hintDelay` seconds) and `difficulty` ('easy' always shows hotspot glints, 'hard' hides them).
+`window.NUR_SETTINGS.hints` ('on' or 'off'; there is no hint timer, a hint is open straight away) and `difficulty` ('easy' always shows hotspot glints, 'hard' hides them).
