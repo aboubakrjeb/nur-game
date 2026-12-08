@@ -4,7 +4,7 @@
 (function(){
 'use strict';
 if(!window.NurPZ||!NurPZ.kit||!NurPZ.kit.person)return;
-const {T3,AR,arch,f1,SRC,stars,person,trail,coin,glow,stream}=NurPZ.kit;
+const {T3,AR,arch,f1,SRC,stars,person,trail,coin,glow,stream,hills}=NurPZ.kit;
 const S={};
 const room=(warm)=>`<rect width="300" height="300" fill="${warm?'#f2d79a':'url(#pzwall)'}"/>${warm?glow(150,140,170,.6):''}<rect y="240" width="300" height="60" fill="#cdb98f"/>`;
 
@@ -114,6 +114,113 @@ for(const t of ST){const ps=[t.in,...(t.out?[{...t.out,k:'teach'}]:[])];
 S.h2_keep={label:T3('متعلّم','A learner','Een leerling'),art:learner('#5a5a3a',1.3,0),ports:[{e:'l',at:100,k:'teach'},{e:'t',at:150,k:'teach'}],sink:1,power:[{k:'teach',to:'h2_keepL'}]};
 S.h2_keepL={label:T3('تعلّم ولم يعلّم أحدًا','Learned, but taught no one','Leerde, maar gaf het aan niemand door'),art:learner('#5a5a3a',1.3,1,0),ports:S.h2_keep.ports,sink:1};
 
+/* =====================================================================
+   11 · Seven whom Allah shades on the Day when there is no shade but His (Bukhari 660)
+   Each of the seven is accepted into the shade; the two others are not.
+   ===================================================================== */
+const svBg=`<rect width="300" height="300" fill="url(#pzwall)"/><rect y="250" width="300" height="50" fill="#cdb98f"/>`;
+const tag=(t,c='#5a3a10')=>AR(150,46,20,t,c,'text-anchor="middle"');
+const SV={
+ imam:{lab:T3('إمام عادل','A just ruler','Een rechtvaardige leider'),d:`${person(150,250,1.4,'#1d3f86',{mood:'glad'})}<path d="M70,140H230M150,120V140M80,140l-14,40h28ZM220,140l-14,40h28Z" stroke="#8a6a2a" stroke-width="4" fill="#e2ac46"/>${tag('إِمَامٌ عَادِلٌ')}`},
+ shab:{lab:T3('شابّ نشأ في عبادة ربّه','A young man who grew up worshipping his Lord','Een jongeman die opgroeide met het aanbidden van zijn Heer'),d:`<path d="M80,262L100,190H200L220,262Z" fill="#147a72"/>${person(150,250,1.1,'#f4f1ea',{mood:'glad'})}${tag('شَابٌّ نَشَأَ فِي عِبَادَةِ رَبِّهِ')}`},
+ masjid:{lab:T3('رجل قلبه معلّق في المساجد','A man whose heart is attached to the mosques','Een man wiens hart aan de moskeeën hangt'),d:`<rect x="150" y="130" width="120" height="120" fill="#efe2c2"/><path d="M170,130C170,90 250,90 250,130Z" fill="#147a72"/>${person(90,250,1.2,'#7a4a2a',{mood:'glad'})}<path d="M100,170C130,150 150,160 170,180" stroke="#b8542e" stroke-width="3" fill="none" stroke-dasharray="4 5"/><path d="M96,176c-6,-8 4,-14 8,-6c4,-8 14,-2 8,6l-8,8Z" fill="#b8542e"/>${tag('قَلْبُهُ مُعَلَّقٌ فِي المَسَاجِدِ')}`},
+ tahab:{lab:T3('رجلان تحابّا في الله','Two men who loved each other for the sake of Allah','Twee mannen die elkaar liefhadden om Allah'),d:`${person(110,250,1.2,'#1d3f86',{mood:'glad'})}${person(190,250,1.2,'#147a72',{mood:'glad'})}<path d="M144,150c-8,-12 6,-20 12,-10c6,-10 20,-2 12,10l-12,12Z" fill="#e05a6a"/>${tag('تَحَابَّا فِي اللَّهِ')}`},
+ khaf:{lab:T3('رجل دُعي إلى الحرام فقال: إني أخاف الله','A man called to wrongdoing who said: I fear Allah','Een man die tot het verbodene werd geroepen en zei: ik vrees Allah'),d:`${person(150,250,1.3,'#5a4a7a')}<path d="M60,170h50M60,170l12,-10M60,170l12,10" stroke="#5a3a10" stroke-width="4" fill="none"/>${AR(230,150,22,'لَا','#b8542e','text-anchor="middle"')}${tag('إِنِّي أَخَافُ اللَّهَ')}`},
+ sirr:{lab:T3('رجل تصدّق فأخفى صدقته','A man who gave charity in secret','Een man die in het geheim liefdadigheid gaf'),d:`${person(110,250,1.2,'#147a72')}<path d="M140,206h40" stroke="#c98f62" stroke-width="10" stroke-linecap="round"/>${coin(196,206,12)}${person(230,256,.8,'#8a6a5a',{mood:'glad'})}<path d="M70,196C60,190 60,220 76,214" stroke="#5a3a10" stroke-width="3" fill="none" opacity=".5"/>${tag('أَخْفَى صَدَقَتَهُ')}`},
+ dhikr:{lab:T3('رجل ذكر الله خاليًا ففاضت عيناه','A man who remembered Allah alone and his eyes overflowed','Een man die Allah alleen gedacht en wiens ogen overliepen'),d:`<rect width="300" height="250" fill="#1d2a50" opacity=".85"/>${stars(14,200,4)}${person(150,250,1.4,'#f4f1ea')}<path d="M144,152v8M156,152v8" stroke="#9fd3ff" stroke-width="3"/>${tag('ذَكَرَ اللَّهَ خَالِيًا','#fff1c4')}`},
+ riya:{lab:T3('رجل تصدّق ليراه الناس','A man who gave charity to be seen by people','Een man die liefdadigheid gaf om door mensen gezien te worden'),d:`${person(150,250,1.3,'#b8542e')}${coin(110,150,16)}${coin(190,140,16)}${[60,240].map(x=>person(x,256,.7,'#8a8a8a')).join('')}<path d="M120,110l-20,-20M180,110l20,-20M150,104V80" stroke="#e2ac46" stroke-width="3"/>${tag('لِيَرَاهُ النَّاسُ','#8a3a1a')}`},
+ zalim:{lab:T3('حاكم ظالم','An unjust ruler','Een onrechtvaardige leider'),d:`${person(150,250,1.4,'#3a2a2a')}<path d="M70,160H230M80,160l-6,40h28ZM220,160l-34,30h28Z" stroke="#5a3a10" stroke-width="4" fill="#7a6a5a"/>${tag('حَاكِمٌ ظَالِمٌ','#8a3a1a')}`}};
+const SEVEN=['imam','shab','masjid','tahab','khaf','sirr','dhikr'];
+for(const k in SV)S['h_sv_'+k]={label:SV[k].lab,art:`${svBg}${SV[k].d}`};
+const shadeArt=n=>`<rect width="300" height="300" fill="${n>=7?'#f2d79a':'#f0b060'}"/>${n>=7?glow(150,150,170,.7):''}${n<7?`<circle cx="260" cy="40" r="60" fill="#fff1c4" opacity=".8"/>`:''}
+ <path d="M10,110C60,40 240,40 290,110Z" fill="#147a72" opacity="${.35+n*.09}"/><rect x="10" y="110" width="280" height="150" fill="#0b4a44" opacity="${.08+n*.04}"/>
+ ${[...Array(7)].map((_,i)=>`<g opacity="${i<n?1:.25}">${person(40+i*37,230,.62,['#1d3f86','#f4f1ea','#7a4a2a','#147a72','#5a4a7a','#147a72','#f4f1ea'][i],{mood:i<n?'glad':''})}</g>`).join('')}
+ ${AR(150,286,20,n>=7?'سَبْعَةٌ يُظِلُّهُمُ اللَّهُ':`${n} مِنْ 7`,'#0b1430','text-anchor="middle"')}`;
+for(let n=0;n<=7;n++)S['h_sv_s'+n]={label:n<7?T3('ظلّ يوم لا ظلّ إلا ظلّه','Shade on the Day when there is no shade but His','Schaduw op de Dag waarop er geen schaduw is dan de Zijne'):T3('سبعة في الظلّ','Seven in the shade','Zeven in de schaduw'),art:shadeArt(n),...(n<7?{accept:Object.fromEntries(SEVEN.map(k=>['h_sv_'+k,'h_sv_s'+(n+1)]))}:{})};
+
+/* =====================================================================
+   12 · Every joint owes a charity each day the sun rises (Bukhari 2989)
+   A deed passes the day's light on only once it is done.
+   ===================================================================== */
+NurPZ.kinds({sadaqa:'#ffd98a'});
+const D4=[{e:'l',at:150,k:'sadaqa'},{e:'r',at:150,k:'sadaqa'},{e:'t',at:150,k:'sadaqa'},{e:'b',at:150,k:'sadaqa'}];
+const dayBg=done=>`<rect width="300" height="300" fill="${done?'#f6e0a0':'url(#pzday)'}"/>${done?glow(150,150,150,.5):''}<rect y="240" width="300" height="60" fill="url(#pzsand)"/>`;
+const DEED={
+ adl:{lab:[T3('رجلان يختصمان','Two men quarrelling','Twee mannen die ruziën'),T3('عدل بين اثنين','He judged fairly between two','Hij oordeelde eerlijk tussen twee')],w:'يَعْدِلُ بَيْنَ الاثْنَيْنِ',
+  a:d=>`${person(70,250,1,'#1d3f86',{mood:d?'glad':'sad'})}${person(230,250,1,'#b8542e',{mood:d?'glad':'sad'})}${person(150,250,1.2,'#147a72')}${d?`<path d="M110,120H190M150,100V120M116,120l-10,24h20ZM184,120l-10,24h20Z" stroke="#8a6a2a" stroke-width="3" fill="#e2ac46"/>`:`<path d="M96,160l20,-10M204,160l-20,-10" stroke="#8a3a1a" stroke-width="4"/>`}`},
+ daba:{lab:[T3('رجل لا يقدر على رفع متاعه','A man who cannot lift his load','Een man die zijn last niet kan optillen'),T3('أعانه على دابّته','He helped him with his mount','Hij hielp hem met zijn rijdier')],w:'يُعِينُ الرَّجُلَ عَلَى دَابَّتِهِ',
+  a:d=>`<g transform="translate(200 250)"><ellipse cx="0" cy="-40" rx="44" ry="22" fill="#a08060"/><path d="M38,-50C50,-66 56,-80 64,-82" stroke="#a08060" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-30,-22V0M-10,-20V0M14,-20V0M32,-22V0" stroke="#806040" stroke-width="7"/>${d?`<rect x="-30" y="-84" width="56" height="30" rx="4" fill="#c9a467" stroke="#7a5a2a" stroke-width="2"/>`:''}</g>${d?'':`<rect x="40" y="220" width="56" height="30" rx="4" fill="#c9a467" stroke="#7a5a2a" stroke-width="2"/>`}${person(100,250,1.1,'#5a4a7a',{mood:d?'glad':'sad'})}${d?person(150,250,1,'#147a72',{mood:'glad'}):''}`},
+ kalima:{lab:[T3('رجل حزين','A sad man','Een verdrietige man'),T3('كلمة طيّبة','A good word','Een goed woord')],w:'الكَلِمَةُ الطَّيِّبَةُ',
+  a:d=>`${person(200,250,1.2,'#5a4a7a',{mood:d?'glad':'sad'})}${d?person(90,250,1.2,'#147a72',{mood:'glad'})+`<rect x="40" y="90" width="120" height="44" rx="14" fill="#fff6dc"/><path d="M90,134l-6,14l18,-14Z" fill="#fff6dc"/>${AR(100,120,18,'جَزَاكَ اللَّهُ خَيْرًا','#2a1d14','text-anchor="middle"')}`:''}`},
+ khutwa:{lab:[T3('الطريق إلى المسجد','The way to the mosque','De weg naar de moskee'),T3('كل خطوة إلى الصلاة','Every step to the prayer','Elke stap naar het gebed')],w:'كُلُّ خَطْوَةٍ إِلَى الصَّلَاةِ',
+  a:d=>`<rect x="200" y="130" width="90" height="110" fill="#efe2c2"/><path d="M215,130C215,96 275,96 275,130Z" fill="#147a72"/>${d?[40,80,120,160].map((x,i)=>`<ellipse cx="${x}" cy="${262-(i%2)*8}" rx="8" ry="4" fill="#8a6a3a"/><circle cx="${x}" cy="${232-(i%2)*8}" r="6" fill="#e2ac46"/>`).join('')+person(180,250,.9,'#147a72',{mood:'glad'}):person(50,250,.9,'#147a72')}`},
+ adha:{lab:[T3('حجر في الطريق','A rock in the road','Een steen op de weg'),T3('أماط الأذى عن الطريق','He removed the harm from the road','Hij haalde het schadelijke van de weg')],w:'يُمِيطُ الأَذَى عَنِ الطَّرِيقِ',
+  a:d=>`<path d="M0,262H300" stroke="#cdb98f" stroke-width="30"/>${d?`<path d="M30,270l20,-24l26,6l6,20Z" fill="#8a7a6a"/>${person(150,250,1,'#147a72',{mood:'glad'})}`:`<path d="M120,272l30,-40l40,10l10,32Z" fill="#8a7a6a" stroke="#5a4a3a" stroke-width="3"/>`}`}};
+for(const k in DEED){const o=DEED[k];
+ S['h_jt_'+k]={label:o.lab[0],art:`${dayBg(0)}${o.a(0)}${AR(150,46,18,'؟','#5a3a10','text-anchor="middle"')}`,ports:D4,sink:1,tap:[{x:150,y:180,r:110,set:'h_jt_'+k+'D'}]};
+ S['h_jt_'+k+'D']={label:o.lab[1],art:(c,x)=>`${dayBg(x.on)}${o.a(1)}${AR(150,46,18,o.w,'#5a3a10','text-anchor="middle"')}${AR(150,74,18,'صَدَقَةٌ','#147a72','text-anchor="middle"')}`,ports:D4}}
+S.h_jt_mock={label:T3('رجل يسخر من الناس','A man mocking people','Een man die mensen bespot'),art:`${dayBg(0)}${person(110,250,1.2,'#8a3a3a')}${person(210,250,1,'#5a4a7a',{mood:'sad'})}<rect x="40" y="90" width="120" height="40" rx="14" fill="#e8cfc0"/>${AR(100,118,18,'هَا هَا!','#8a3a1a','text-anchor="middle"')}`,ports:D4,sink:1};
+const sunrise=`<rect width="300" height="300" fill="url(#pzdawn)"/>${glow(150,200,120,.9)}<circle cx="150" cy="210" r="46" fill="#ffd060"/>${hills('#6a5a4a','#5a4a3a')}${AR(150,70,20,'كُلَّ يَوْمٍ تَطْلُعُ فِيهِ الشَّمْسُ','#fff1c4','text-anchor="middle"')}`;
+S.h_jt_sun={label:T3('يوم جديد تطلع فيه الشمس','A new day: the sun rises','Een nieuwe dag: de zon komt op'),art:sunrise,src:['sadaqa'],ports:D4};
+const bones=on=>`<rect width="300" height="300" fill="${on?'#f6e0a0':'url(#pzpaper)'}"/>${on?glow(150,150,150,.7):''}<g stroke="${on?'#e2ac46':'#b8a888'}" stroke-width="7" stroke-linecap="round" fill="none"><circle cx="150" cy="70" r="24"/><path d="M150,94V180M150,110L104,150L90,196M150,110L196,150L210,196M150,180L120,230L116,276M150,180L180,230L184,276"/></g>${[[104,150],[196,150],[120,230],[180,230],[150,110],[150,180]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="${on?'#ffd98a':'#d8c8a8'}"/>`).join('')}${AR(150,292,16,on?'كُلُّ سُلَامَى عَلَيْهِ صَدَقَةٌ':'سُلَامَى: المَفَاصِل','#5a3a10','text-anchor="middle"')}`;
+S.h_jt_body={label:T3('مفاصل الجسد','The joints of the body','De gewrichten van het lichaam'),art:(c,x)=>bones(x.on),ports:D4,sink:1};
+
+/* =====================================================================
+   13 · A believer is not stung twice from the same hole (Bukhari 6133)
+   ===================================================================== */
+NurPZ.kinds({mashy:'#e9c98a'});
+const sandT=`<rect width="300" height="300" fill="url(#pzsand)"/>${[...Array(14)].map((_,i)=>`<circle cx="${(i*67)%300}" cy="${(i*103)%300}" r="${2+(i%3)}" fill="#b39660"/>`).join('')}`;
+const PE={l:[0,150],r:[300,150],t:[150,0],b:[150,300]};
+const roadT=(a,b,on)=>`${sandT}<path d="M${PE[a]}Q150,150 ${PE[b]}" stroke="#8a6a3a" stroke-width="78" fill="none"/><path d="M${PE[a]}Q150,150 ${PE[b]}" stroke="#e6d2a6" stroke-width="66" fill="none"/>${trail(`M${PE[a]}Q150,150 ${PE[b]}`,on,'#e9c98a')}`;
+for(const [a,b] of [['l','r'],['l','b'],['t','r'],['l','t'],['b','r']])S['h_jr_'+a+b]={label:T3('طريق في الرمل','A path in the sand','Een pad in het zand'),art:(c,x)=>roadT(a,b,x.on),ports:[{e:a,at:150,k:'mashy'},{e:b,at:150,k:'mashy'}]};
+const holeT=stung=>`${roadT('l','r',stung)}<ellipse cx="150" cy="170" rx="34" ry="16" fill="#2a1a0a"/><path d="M130,168c10,-20 30,-20 40,-4" stroke="#6a7a2a" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="170" cy="162" r="5" fill="#6a7a2a"/>
+ ${stung?`<circle cx="150" cy="120" r="46" fill="#b8542e" opacity=".25"/>${AR(150,80,22,'لُدِغَ هُنَا!','#8a3a1a','text-anchor="middle"')}`:AR(150,80,20,'جُحْرٌ','#5a3a10','text-anchor="middle"')}`;
+S.h_jr_hole={label:T3('جحر فيه عقرب','A hole with a scorpion in it','Een hol met een schorpioen erin'),art:(c,x)=>holeT(x.on),ports:[{e:'l',at:150,k:'mashy'},{e:'r',at:150,k:'mashy'}],sink:1};
+S.h_jr_start={label:T3('مسافر لُدغ من هذا الجحر مرّة','A traveller once stung at this hole','Een reiziger die bij dit hol al eens gestoken werd'),art:`${sandT}<path d="M150,150H300" stroke="#cdb98f" stroke-width="70"/>${person(120,220,1.3,'#147a72')}<path d="M100,160c-4,6 -4,12 2,14" stroke="#b8542e" stroke-width="4" fill="none"/>${AR(150,60,18,'لُدِغْتُ مَرَّةً','#5a3a10','text-anchor="middle"')}`,src:['mashy'],ports:[{e:'r',at:150,k:'mashy'}]};
+const homeT=on=>`<rect width="300" height="300" fill="${on?'#f2d79a':'url(#pzday)'}"/>${on?glow(150,150,150,.6):''}<rect y="180" width="300" height="120" fill="url(#pzsand)"/><path d="M0,150H120" stroke="#cdb98f" stroke-width="70"/><rect x="140" y="100" width="130" height="120" fill="#efe2c2" stroke="#b39660" stroke-width="3"/><path d="${arch(185,160,40,220)}" fill="#6f4228"/>${on?person(110,220,1.1,'#147a72',{mood:'glad'})+AR(150,60,20,'وَصَلَ سَالِمًا','#5a3a10','text-anchor="middle"'):''}`;
+S.h_jr_home={label:T3('البيت','Home','Thuis'),art:homeT(0),ports:[{e:'l',at:150,k:'mashy'}],sink:1,power:[{k:'mashy',to:'h_jr_homeOn'}]};
+S.h_jr_homeOn={label:T3('وصل سالمًا من طريق آخر','He arrived safely by another way','Hij kwam veilig aan via een andere weg'),art:homeT(1),ports:S.h_jr_home.ports,sink:1};
+
+/* =====================================================================
+   14 · Make things easy and do not make them hard; give good news and do not drive people away (Bukhari 69)
+   ===================================================================== */
+NurPZ.kinds({yusr:'#9fe3c8'});
+const Y4=[{e:'l',at:150,k:'yusr'},{e:'r',at:150,k:'yusr'},{e:'t',at:150,k:'yusr'},{e:'b',at:150,k:'yusr'}];
+const say=(t,good,on)=>`<rect width="300" height="300" fill="${on?'#f2e2bc':'url(#pzwall)'}"/>${on?glow(150,150,140,.5):''}<rect y="250" width="300" height="50" fill="#cdb98f"/>${person(70,260,1,'#147a72',{mood:good?'glad':'sad'})}
+ <rect x="110" y="70" width="178" height="110" rx="18" fill="${good?'#fff6dc':'#e8cfc0'}" stroke="${good?'#9fe3c8':'#b8542e'}" stroke-width="3"/><path d="M120,170l-24,30l44,-26Z" fill="${good?'#fff6dc':'#e8cfc0'}"/>${t.map((l,i)=>AR(199,110+i*34,19,l,good?'#2a1d14':'#8a3a1a','text-anchor="middle"')).join('')}`;
+const YS={
+ e1:{g:1,t:['صَلِّ مَعَنَا','وَتَعَلَّمْ شَيْئًا فَشَيْئًا'],lab:T3('يسّر: تعلّم شيئًا فشيئًا','Make it easy: learn a little at a time','Maak het makkelijk: leer beetje bij beetje')},
+ e2:{g:1,t:['اللَّهُ غَفُورٌ رَحِيمٌ'],lab:T3('بشّر: الله غفور رحيم','Give good news: Allah is Forgiving, Merciful','Geef goed nieuws: Allah is Vergevend, Barmhartig')},
+ e3:{g:1,t:['أَهْلًا وَسَهْلًا!'],lab:T3('ترحيب وابتسامة','A welcome and a smile','Een welkom en een glimlach')},
+ h1:{g:0,t:['احْفَظْ كُلَّ شَيْءٍ','اليَوْمَ!'],lab:T3('عسّر: احفظ كل شيء اليوم','Make it hard: memorise everything today','Maak het zwaar: leer alles vandaag uit je hoofd')},
+ h2:{g:0,t:['لَنْ يَغْفِرَ اللَّهُ لَكَ'],lab:T3('نفّر: لن يغفر الله لك','Drive away: Allah will never forgive you','Jaag weg: Allah zal je nooit vergeven')},
+ h3:{g:0,t:['أَخْطَأْتَ! اخْرُجْ'],lab:T3('صراخ عند الخطأ','Shouting at a mistake','Schreeuwen bij een fout')}};
+for(const k in YS){const o=YS[k];S['h_ys_'+k]={label:o.lab,art:o.g?(c,x)=>say(o.t,1,x.on):say(o.t,0,0),ports:Y4,...(o.g?{}:{sink:1})}}
+const newArt=`<rect width="300" height="300" fill="url(#pzday)"/><rect y="230" width="300" height="70" fill="url(#pzsand)"/>${person(150,250,1.5,'#7a4a2a')}${AR(150,60,22,'رَجُلٌ جَدِيدٌ يُرِيدُ أَنْ يَتَعَلَّمَ','#0b1430','text-anchor="middle"')}`;
+S.h_ys_new={label:T3('رجل جديد يريد أن يتعلّم','A newcomer who wants to learn','Een nieuwkomer die wil leren'),art:newArt,src:['yusr'],ports:Y4};
+const mqArt=on=>`<rect width="300" height="300" fill="${on?'#f2d79a':'url(#pzday)'}"/>${on?glow(150,150,160,.6):''}<rect y="240" width="300" height="60" fill="#c9b07a"/><rect x="50" y="130" width="200" height="110" fill="#efe2c2"/><path d="M90,130C90,70 210,70 210,130Z" fill="#147a72"/><path d="${arch(130,180,40,240)}" fill="#5a3420"/>
+ ${on?[90,150,210].map((x,i)=>person(x,250,.7,['#7a4a2a','#147a72','#1d3f86'][i],{mood:'glad'})).join('')+AR(150,40,20,'يَسِّرُوا وَلَا تُعَسِّرُوا','#0b1430','text-anchor="middle"'):''}`;
+S.h_ys_mq={label:T3('المسجد','The mosque','De moskee'),art:mqArt(0),ports:Y4,sink:1,power:[{k:'yusr',to:'h_ys_mqOn'}]};
+S.h_ys_mqOn={label:T3('عاد إلى المسجد فرحًا','He came back to the mosque, happy','Hij kwam blij terug naar de moskee'),art:mqArt(1),ports:Y4,sink:1};
+
+/* =====================================================================
+   15 · The people of the ship: those above hold the hands of those below (Bukhari 2493)
+   ===================================================================== */
+NurPZ.kinds({ma2:'#9fd3ff'});
+const hull=(top)=>`<rect width="300" height="300" fill="${top?'url(#pzday)':'#3a2a1a'}"/>${top?`<rect y="230" width="300" height="70" fill="url(#pzwater)"/>`:''}<rect y="${top?200:0}" width="300" height="${top?40:300}" fill="${top?'#8a5a30':'#5a3a20'}"/>${top?'':[0,1,2,3].map(i=>`<path d="M0,${70*i+40}H300" stroke="#3a2414" stroke-width="3"/>`).join('')}`;
+const bucketArt=`${hull(1)}<path d="M60,200V60" stroke="#6a4a2a" stroke-width="8"/><path d="M60,60H160V120" stroke="#3a2a1a" stroke-width="3" fill="none"/><path d="M140,120h40l-6,34h-28Z" fill="#8a6a3a" stroke="#3a2a1a" stroke-width="2"/><ellipse cx="160" cy="124" rx="18" ry="5" fill="url(#pzwater)"/>${person(230,200,1,'#1d3f86')}${AR(150,40,20,'اسْتَقَوْا مِنَ المَاءِ','#0b1430','text-anchor="middle"')}<path d="M276,150H300" stroke="#9fd3ff" stroke-width="5"/>`;
+S.h_sf_bucket={label:T3('أعلى السفينة: دلو من البحر','The top of the ship: a bucket from the sea','Het bovendek: een emmer uit de zee'),art:bucketArt,src:['ma2'],ports:[{e:'r',at:150,k:'ma2'}]};
+const upArt=(hold)=>`${hull(1)}${person(110,200,1.2,'#147a72',{mood:hold?'glad':''})}${person(200,200,1.2,'#7a2a4a',{mood:hold?'glad':''})}
+ ${hold?`<path d="M150,180V300" stroke="#c98f62" stroke-width="12" stroke-linecap="round"/><path d="M150,200V300" stroke="#9fd3ff" stroke-width="4" stroke-dasharray="6 6"/>${AR(150,46,20,'أَخَذُوا عَلَى أَيْدِيهِمْ','#147a72','text-anchor="middle"')}<path d="M276,150H300" stroke="#9fd3ff" stroke-width="5"/>`:`<path d="M60,120l20,10M240,120l-20,10" stroke="#5a3a10" stroke-width="3"/>${AR(150,46,20,'تَرَكُوهُمْ وَمَا أَرَادُوا؟','#8a3a1a','text-anchor="middle"')}`}<path d="M0,150H24" stroke="#9fd3ff" stroke-width="5"/>`;
+const UP=[{e:'l',at:150,k:'ma2'}],UPH=[{e:'l',at:150,k:'ma2'},{e:'r',at:150,k:'ma2'},{e:'b',at:150,k:'ma2'}];
+S.h_sf_up={label:T3('أهل أعلى السفينة لا يبالون','The people on top do not care','De mensen boven trekken zich er niets van aan'),art:upArt(0),ports:UP,sink:1,tap:[{x:150,y:150,r:120,set:'h_sf_upH'}]};
+S.h_sf_upH={label:T3('أهل الأعلى يأخذون على أيدي من تحتهم','The people on top hold the hands of those below','De mensen boven houden de handen vast van wie onder hen zit'),art:upArt(1),ports:UPH,tap:[{x:150,y:150,r:120,set:'h_sf_up'}]};
+const lowArt=ok=>`${hull(0)}${ok?glow(150,150,140,.5):''}${person(110,270,1.2,'#5a4a7a',{mood:ok?'glad':''})}${person(200,270,1.2,'#8a6a3a',{mood:ok?'glad':''})}
+ ${ok?`<path d="M150,0V60" stroke="#9fd3ff" stroke-width="6"/><path d="M140,60h20l-4,24h-12Z" fill="#8a6a3a"/>${AR(150,130,20,'نَجَوْا جَمِيعًا','#ffe3a0','text-anchor="middle"')}<path d="M60,286l16,-30" stroke="#8a8a90" stroke-width="5"/>`
+ :`<path d="M236,286V230" stroke="#8a8a90" stroke-width="6"/><path d="M226,230h20" stroke="#8a8a90" stroke-width="6"/><circle cx="236" cy="292" r="5" fill="#9fd3ff"/>${AR(150,130,18,'لَوْ أَنَّا خَرَقْنَا فِي نَصِيبِنَا خَرْقًا','#ffe3a0','text-anchor="middle"')}`}`;
+S.h_sf_low={label:T3('أسفل السفينة: يريدون خرقها ليأخذوا الماء','The bottom of the ship: they want to make a hole to get water','Onderin het schip: ze willen een gat maken om water te halen'),art:lowArt(0),ports:[{e:'t',at:150,k:'ma2'}],sink:1,power:[{k:'ma2',to:'h_sf_lowOk'}]};
+S.h_sf_lowOk={label:T3('جاءهم الماء فتركوا الخرق','The water reached them, so they left the drilling','Het water bereikte hen, dus ze lieten het boren'),art:lowArt(1),ports:S.h_sf_low.ports,sink:1};
+
 NurPZ.scenes(S);
 NurPZ.add({id:'hadith-hands',subject:'hadith',start:5,
  title:T3('خير تصنعه بيدك','Good you do with your hands','Goed dat je met je handen doet'),
@@ -191,6 +298,85 @@ NurPZ.add({id:'hadith-hands',subject:'hadith',start:5,
    p:T3('أوصلتَ القرآن من المصحف إلى الطفل: كل من تعلّمه علّمه لمن بعده، فصار خيرًا ممن تعلّم فقط. وروى البخاري أن أبا عبد الرحمن السلمي، راوي هذا الحديث عن عثمان، جلس يُقرئ الناس القرآن سنين طويلة، وقال: «وذاك الذي أقعدني مقعدي هذا».',
     'You carried the Qur’an from the mushaf to the child: everyone who learned it taught it to the next, and so was better than one who only learned. Al-Bukhārī reports that Abū ʿAbd ar-Raḥmān as-Sulamī, who narrated this hadith from ʿUthmān, sat teaching people the Qur’an for many years, and said: “That is what has kept me sitting in this seat of mine.”',
     'Je bracht de Koran van de mushaf naar het kind: ieder die hem leerde gaf hem door aan de volgende, en was daarmee beter dan wie alleen leerde. Al-Bukhārī vertelt dat Abū ʿAbd ar-Raḥmān as-Sulamī, die deze hadith van ʿUthmān overleverde, jarenlang mensen de Koran leerde, en zei: “Dat is wat mij op deze plek heeft laten zitten.”'),
-   src:SRC('صحيح البخاري 5027، عن عثمان بن عفان','Sahih al-Bukhari 5027, narrated by ʿUthmān ibn ʿAffān','Sahih al-Bukhari 5027, overgeleverd door ʿUthmān ibn ʿAffān')}}
+   src:SRC('صحيح البخاري 5027، عن عثمان بن عفان','Sahih al-Bukhari 5027, narrated by ʿUthmān ibn ʿAffān','Sahih al-Bukhari 5027, overgeleverd door ʿUthmān ibn ʿAffān')}},
+{id:'zill',grid:[2,5],par:8,diff:1,reveal:'ظل',
+  title:T3('سبعة يظلّهم الله','Seven whom Allah shades','Zeven die Allah schaduw geeft'),
+  cards:[{id:'imam',scene:'h_sv_imam',at:0},{id:'riya',scene:'h_sv_riya',at:1},{id:'shade',scene:'h_sv_s0',at:2},{id:'shab',scene:'h_sv_shab',at:3},{id:'masjid',scene:'h_sv_masjid',at:4},
+   {id:'tahab',scene:'h_sv_tahab',at:5},{id:'zalim',scene:'h_sv_zalim',at:6},{id:'khaf',scene:'h_sv_khaf',at:7},{id:'sirr',scene:'h_sv_sirr',at:8},{id:'dhikr',scene:'h_sv_dhikr',at:9}],
+  goal:{scene:{shade:'h_sv_s7'}},keep:['shade'],
+  sol:[['drop','imam','shade'],['drop','shab','shade'],['drop','masjid','shade'],['drop','tahab','shade'],['drop','khaf','shade'],['drop','sirr','shade'],['drop','dhikr','shade']],
+  hint:T3('في الحديث سبعة أصناف من الناس يظلّهم الله يوم القيامة. اسحب كل واحد منهم إلى الظلّ. اثنان من الناس هنا ليسا من السبعة: الظلّ لا يقبلهما.',
+   'The hadith names seven kinds of people whom Allah shades on the Day of Judgement. Drag each of them into the shade. Two of the people here are not among the seven, and the shade will not take them.',
+   'De hadith noemt zeven soorten mensen die Allah schaduw geeft op de Dag des Oordeels. Sleep elk van hen in de schaduw. Twee van de mensen hier horen niet bij de zeven, en de schaduw neemt hen niet aan.'),
+  learn:{h:T3('السبعة في الظلّ','The seven in the shade','De zeven in de schaduw'),
+   ar:'سَبْعَةٌ يُظِلُّهُمُ اللَّهُ فِي ظِلِّهِ يَوْمَ لاَ ظِلَّ إِلاَّ ظِلُّهُ: الإِمَامُ الْعَادِلُ، وَشَابٌّ نَشَأَ فِي عِبَادَةِ رَبِّهِ، وَرَجُلٌ قَلْبُهُ مُعَلَّقٌ فِي الْمَسَاجِدِ، وَرَجُلاَنِ تَحَابَّا فِي اللَّهِ اجْتَمَعَا عَلَيْهِ وَتَفَرَّقَا عَلَيْهِ، وَرَجُلٌ ... قَالَ إِنِّي أَخَافُ اللَّهَ، وَرَجُلٌ تَصَدَّقَ أَخْفَى حَتَّى لاَ تَعْلَمَ شِمَالُهُ مَا تُنْفِقُ يَمِينُهُ، وَرَجُلٌ ذَكَرَ اللَّهَ خَالِيًا فَفَاضَتْ عَيْنَاهُ',key:'يَوْمَ لاَ ظِلَّ إِلاَّ ظِلُّهُ',
+   tr:T3('','“Seven are shaded by Allah in His shade on the Day when there is no shade but His: a just ruler; a young man who grew up worshipping his Lord; a man whose heart is attached to the mosques; two men who love each other for Allah, meeting for it and parting for it; a man who … says, ‘I fear Allah’; a man who gives charity so secretly that his left hand does not know what his right hand gives; and a man who remembers Allah alone and his eyes overflow.”','“Zeven krijgen schaduw van Allah in Zijn schaduw op de Dag waarop er geen schaduw is dan de Zijne: een rechtvaardige leider; een jongeman die opgroeide met het aanbidden van zijn Heer; een man wiens hart aan de moskeeën hangt; twee mannen die elkaar liefhebben om Allah, die daarvoor samenkomen en daarvoor uiteengaan; een man die … zegt: ‘Ik vrees Allah’; een man die zo in het geheim geeft dat zijn linkerhand niet weet wat zijn rechterhand geeft; en een man die Allah alleen gedenkt en wiens ogen overlopen.”'),
+   p:T3('أدخلتَ السبعة في الظلّ. أمّا الذي تصدّق ليراه الناس فقد فعل عكس السادس، لأن الصدقة هنا في الخفاء، والحاكم الظالم عكس الأوّل. وأكثر السبعة أعمال لا يراها الناس: قلب معلّق بالمسجد، وحبّ في الله، وخوف من الله، وصدقة خفية، ودمعة في خلوة.',
+    'You brought the seven into the shade. The man who gave charity to be seen did the opposite of the sixth, whose charity was secret, and the unjust ruler is the opposite of the first. Most of the seven are deeds people cannot see: a heart attached to the mosque, love for Allah’s sake, fear of Allah, secret charity, and tears when alone.',
+    'Je bracht de zeven in de schaduw. De man die gaf om gezien te worden deed het tegenovergestelde van de zesde, wiens gift geheim was, en de onrechtvaardige leider is het tegenovergestelde van de eerste. De meeste van de zeven zijn daden die mensen niet zien: een hart dat aan de moskee hangt, liefde om Allah, vrees voor Allah, geheime liefdadigheid, en tranen als je alleen bent.'),
+   src:SRC('صحيح البخاري 660، عن أبي هريرة','Sahih al-Bukhari 660, narrated by Abū Hurayra','Sahih al-Bukhari 660, overgeleverd door Abū Hurayra')}},
+ {id:'sulama',grid:[2,4],par:7,diff:1,reveal:'صدقة',
+  title:T3('كلّ سلامى عليه صدقة','Every joint owes a charity','Elk gewricht is een liefdadigheid verschuldigd'),
+  cards:[{id:'sun',scene:'h_jt_sun',at:0},{id:'adl',scene:'h_jt_adl',at:1},{id:'mock',scene:'h_jt_mock',at:2},{id:'daba',scene:'h_jt_daba',at:3},
+   {id:'kalima',scene:'h_jt_kalima',at:4},{id:'khutwa',scene:'h_jt_khutwa',at:5},{id:'adha',scene:'h_jt_adha',at:6},{id:'body',scene:'h_jt_body',at:7}],
+  goal:{scene:{adl:'h_jt_adlD',daba:'h_jt_dabaD',kalima:'h_jt_kalimaD',khutwa:'h_jt_khutwaD',adha:'h_jt_adhaD'},powered:['adl','daba','kalima','khutwa','adha','body']},keep:['sun','adl','daba','kalima','khutwa','adha','body'],
+  sol:[['tap','adl'],['tap','daba'],['tap','kalima'],['tap','khutwa'],['tap','adha'],['move','daba',2]],
+  hint:T3('طلعت الشمس، وعلى كل مفصل في الجسد صدقة. انقر على كل مشهد لتفعل الخير فيه: اعدل بين المختصمين، وأعن الرجل على دابّته، وقل كلمة طيبة، وامشِ إلى الصلاة، وأمِط الحجر عن الطريق. ثم صِل نور اليوم بكل هذه الصدقات حتى يصل إلى الجسد. والسخرية ليست صدقة.',
+   'The sun has risen, and every joint of the body owes a charity. Tap each scene to do the good in it: judge fairly between the two, help the man with his mount, say a good word, walk to the prayer, and move the rock off the road. Then link the day’s light through all these charities until it reaches the body. Mocking people is not a charity.',
+   'De zon is opgekomen, en elk gewricht van het lichaam is een liefdadigheid verschuldigd. Tik op elke scène om het goede te doen: oordeel eerlijk tussen de twee, help de man met zijn rijdier, zeg een goed woord, loop naar het gebed, en haal de steen van de weg. Verbind dan het licht van de dag door al deze daden tot het het lichaam bereikt. Mensen bespotten is geen liefdadigheid.'),
+  learn:{h:T3('صدقة كلّ يوم','A charity every day','Elke dag een liefdadigheid'),
+   ar:'كُلُّ سُلاَمَى مِنَ النَّاسِ عَلَيْهِ صَدَقَةٌ كُلَّ يَوْمٍ تَطْلُعُ فِيهِ الشَّمْسُ، يَعْدِلُ بَيْنَ الاِثْنَيْنِ صَدَقَةٌ، وَيُعِينُ الرَّجُلَ عَلَى دَابَّتِهِ فَيَحْمِلُ عَلَيْهَا أَوْ يَرْفَعُ عَلَيْهَا مَتَاعَهُ صَدَقَةٌ، وَالْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ، وَكُلُّ خَطْوَةٍ يَخْطُوهَا إِلَى الصَّلاَةِ صَدَقَةٌ، وَيُمِيطُ الأَذَى عَنِ الطَّرِيقِ صَدَقَةٌ',key:'وَالْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ',
+   tr:T3('','“Every joint of a person owes a charity every day the sun rises. Judging fairly between two is a charity. Helping a man with his mount, lifting him onto it or lifting his load onto it, is a charity. A good word is a charity. Every step taken to the prayer is a charity. Removing harm from the road is a charity.”','“Elk gewricht van een mens is elke dag dat de zon opkomt een liefdadigheid verschuldigd. Eerlijk oordelen tussen twee is liefdadigheid. Een man helpen met zijn rijdier, hem erop tillen of zijn last erop tillen, is liefdadigheid. Een goed woord is liefdadigheid. Elke stap naar het gebed is liefdadigheid. Iets schadelijks van de weg halen is liefdadigheid.”'),
+   p:T3('فعلتَ الصدقات الخمس في الحديث، وليس في واحدة منها مال: عدل، وعون، وكلمة، وخطوة، وإماطة حجر. فكل إنسان يقدر على الصدقة كل يوم، غنيًّا كان أو فقيرًا، شكرًا لله على مفاصل جسده التي يتحرّك بها.',
+    'You did the five charities in the hadith, and not one of them needs money: fairness, help, a word, a step, moving a rock. So every person can give charity every day, rich or poor, as thanks to Allah for the joints of the body they move with.',
+    'Je deed de vijf liefdadigheden uit de hadith, en geen ervan kost geld: eerlijkheid, hulp, een woord, een stap, een steen weghalen. Zo kan ieder mens elke dag liefdadigheid geven, rijk of arm, als dank aan Allah voor de gewrichten waarmee hij beweegt.'),
+   src:SRC('صحيح البخاري 2989، عن أبي هريرة','Sahih al-Bukhari 2989, narrated by Abū Hurayra','Sahih al-Bukhari 2989, overgeleverd door Abū Hurayra')}},
+ {id:'juhr',grid:[2,4],par:5,diff:2,reveal:'جحر',
+  title:T3('لا يُلدغ المؤمن من جحر مرّتين','A believer is not stung twice from one hole','Een gelovige wordt niet twee keer uit hetzelfde hol gestoken'),
+  cards:[{id:'start',scene:'h_jr_start',at:0},{id:'hole',scene:'h_jr_hole',at:1},{id:'lr',scene:'h_jr_lr',at:2},{id:'home',scene:'h_jr_home',at:3},
+   {id:'br',scene:'h_jr_br',at:4},{id:'lt',scene:'h_jr_lt',at:5},{id:'lb',scene:'h_jr_lb',at:6},{id:'tr',scene:'h_jr_tr',at:7}],
+  goal:{scene:{home:'h_jr_homeOn'}},keep:['start','lb','tr','lt','br','home'],
+  sol:[['move','lb',1],['move','tr',5],['move','lt',6],['move','br',2]],
+  hint:T3('الطريق المستقيم يمرّ بالجحر الذي لُدغ منه المسافر من قبل. ابنِ له طريقًا آخر إلى البيت يلتفّ حول الجحر من الأسفل.',
+   'The straight road passes the hole where the traveller was stung before. Build him another road home that goes round the hole, underneath it.',
+   'De rechte weg loopt langs het hol waar de reiziger al eens gestoken werd. Bouw een andere weg naar huis die om het hol heen gaat, eronderdoor.'),
+  learn:{h:T3('العبرة من التجربة','Learning from what happened','Leren van wat er gebeurde'),
+   ar:'لاَ يُلْدَغُ الْمُؤْمِنُ مِنْ جُحْرٍ وَاحِدٍ مَرَّتَيْنِ',key:'مِنْ جُحْرٍ وَاحِدٍ مَرَّتَيْنِ',
+   tr:T3('','“A believer is not stung from the same hole twice.”','“Een gelovige wordt niet twee keer uit hetzelfde hol gestoken.”'),
+   p:T3('لُدغ المسافر مرّة من هذا الجحر، فلم يمرّ به ثانية، بل بنيتَ له طريقًا آخر وإن كان أطول. والمؤمن يتعلّم من خطئه: إذا أصابه ضرر من باب مرّة، انتبه فلا يدخل منه مرّة أخرى.',
+    'The traveller was stung once at this hole, so he did not pass it again: you built him another road, even though it was longer. A believer learns from a mistake: if harm came to him through one door once, he takes care not to go through that door again.',
+    'De reiziger werd één keer bij dit hol gestoken, dus hij ging er niet nog eens langs: je bouwde een andere weg, ook al was die langer. Een gelovige leert van een fout: als er via een deur één keer schade kwam, let hij op dat hij niet nog eens door die deur gaat.'),
+   src:SRC('صحيح البخاري 6133، عن أبي هريرة','Sahih al-Bukhari 6133, narrated by Abū Hurayra','Sahih al-Bukhari 6133, overgeleverd door Abū Hurayra')}},
+ {id:'yassiru',grid:[2,4],par:3,diff:1,reveal:'يسر',
+  title:T3('يسّروا ولا تعسّروا','Make it easy, not hard','Maak het makkelijk, niet zwaar'),
+  cards:[{id:'new',scene:'h_ys_new',at:0},{id:'h1',scene:'h_ys_h1',at:1},{id:'e1',scene:'h_ys_e1',at:2},{id:'h2',scene:'h_ys_h2',at:3},
+   {id:'h3',scene:'h_ys_h3',at:4},{id:'e2',scene:'h_ys_e2',at:5},{id:'mq',scene:'h_ys_mq',at:6},{id:'e3',scene:'h_ys_e3',at:7}],
+  goal:{powered:['e1','e2','e3','mq']},keep:['new','e1','e2','e3','mq'],
+  sol:[['move','e1',1],['move','e3',2]],
+  hint:T3('رجل جديد يريد أن يتعلّم. صِله بالمسجد عبر الكلمات الثلاث التي تيسّر وتبشّر، كلّها. الكلمات التي تعسّر وتنفّر توقفه في مكانه.',
+   'A newcomer wants to learn. Link him to the mosque through all three sayings that make things easy and give good news. The sayings that make things hard and drive people away stop him where he is.',
+   'Een nieuwkomer wil leren. Verbind hem met de moskee via alle drie de uitspraken die het makkelijk maken en goed nieuws geven. De uitspraken die het zwaar maken en mensen wegjagen, houden hem tegen.'),
+  learn:{h:T3('التيسير والتبشير','Making it easy, giving good news','Het makkelijk maken, goed nieuws geven'),
+   ar:'يَسِّرُوا وَلاَ تُعَسِّرُوا، وَبَشِّرُوا وَلاَ تُنَفِّرُوا',key:'يَسِّرُوا وَلاَ تُعَسِّرُوا',
+   tr:T3('','“Make things easy and do not make them hard. Give good news and do not drive people away.”','“Maak het makkelijk en maak het niet zwaar. Geef goed nieuws en jaag mensen niet weg.”'),
+   p:T3('وصل الرجل الجديد إلى المسجد بالترحيب، وبأن يتعلّم شيئًا فشيئًا، وبأن الله غفور رحيم. أمّا «احفظ كل شيء اليوم» فتعسير، و«لن يغفر الله لك» تنفير، والصراخ عند الخطأ يُبعده. والتيسير لا يعني ترك الدين، بل أن تعلّمه برفق وبالتدريج.',
+    'The newcomer reached the mosque through a welcome, through learning a little at a time, and through hearing that Allah is Forgiving and Merciful. “Memorise everything today” makes it hard, “Allah will never forgive you” drives him away, and shouting at a mistake pushes him off. Making it easy does not mean leaving out the religion: it means teaching it gently and step by step.',
+    'De nieuwkomer bereikte de moskee door een welkom, door beetje bij beetje te leren, en door te horen dat Allah Vergevend en Barmhartig is. “Leer alles vandaag uit je hoofd” maakt het zwaar, “Allah zal je nooit vergeven” jaagt hem weg, en schreeuwen bij een fout duwt hem weg. Het makkelijk maken betekent niet de religie weglaten: het betekent haar zacht en stap voor stap leren.'),
+   src:SRC('صحيح البخاري 69، عن أنس بن مالك','Sahih al-Bukhari 69, narrated by Anas ibn Mālik','Sahih al-Bukhari 69, overgeleverd door Anas ibn Mālik')}},
+ {id:'safina',grid:[2,3],par:7,diff:1,reveal:'نجاة',
+  title:T3('مثل القوم في السفينة','The people in the ship','De mensen in het schip'),
+  cards:[{id:'up1',scene:'h_sf_up',at:0},{id:'low1',scene:'h_sf_low',at:1},{id:'bucket',scene:'h_sf_bucket',at:2},{id:'low2',scene:'h_sf_low',at:3},{id:'up2',scene:'h_sf_up',at:4}],
+  goal:{scene:{low1:'h_sf_lowOk',low2:'h_sf_lowOk'}},keep:['bucket','up1','up2','low1','low2'],
+  sol:[['move','bucket',0],['move','up1',1],['move','up2',2],['move','low2',5],['tap','up1'],['tap','up2']],
+  hint:T3('في الصف الأعلى سطح السفينة: الدلو من البحر أوّلًا، ثم أهل الأعلى. وتحت كل جماعة منهم أهل الأسفل. انقر على أهل الأعلى ليأخذوا على أيدي من تحتهم ويعطوهم الماء، فلا يخرقوا السفينة.',
+   'The top row is the deck: the bucket from the sea first, then the people on top. Under each group of them are the people below. Tap the people on top so they hold the hands of those below and give them water, so they do not make a hole in the ship.',
+   'De bovenste rij is het dek: eerst de emmer uit de zee, dan de mensen boven. Onder elke groep zitten de mensen beneden. Tik op de mensen boven zodat ze de handen van wie beneden zit vasthouden en hun water geven, zodat ze geen gat in het schip maken.'),
+  learn:{h:T3('أهل السفينة','The people of the ship','De mensen van het schip'),
+   ar:'فَإِنْ يَتْرُكُوهُمْ وَمَا أَرَادُوا هَلَكُوا جَمِيعًا، وَإِنْ أَخَذُوا عَلَى أَيْدِيهِمْ نَجَوْا وَنَجَوْا جَمِيعًا',key:'نَجَوْا وَنَجَوْا جَمِيعًا',
+   tr:T3('','“If they leave them to do what they want, they all perish; and if they hold their hands, they are saved, and all are saved.”','“Als ze hen laten doen wat ze willen, gaan ze allemaal ten onder; en als ze hun handen vasthouden, worden ze gered, en allen worden gered.”'),
+   p:T3('ضرب النبي ﷺ مثلًا بقوم في سفينة: من في الأسفل إذا أرادوا الماء مرّوا على من فوقهم، فقالوا: لو خرقنا في نصيبنا خرقًا ولم نؤذِ من فوقنا. فلم تترك أهل الأعلى ينظرون بعيدًا، بل أخذوا على أيدي من تحتهم وأوصلوا إليهم الماء، فنجا الجميع. فالمجتمع سفينة واحدة: خطأ بعض الناس يغرق الجميع، والنصيحة والعون ينجّيان الجميع.',
+    'The Prophet ﷺ gave the example of people in a ship. Those below had to pass those above to get water, so they said: “If only we made a hole in our own part and did not trouble those above us.” You did not let the people on top look away: they held the hands of those below and brought them water, and everyone was saved. A community is one ship: some people’s mistake can sink everyone, and advice and help save everyone.',
+    'De Profeet ﷺ gaf het voorbeeld van mensen in een schip. Wie beneden zat moest langs wie boven zat om water te halen, dus zeiden ze: “Als we nu eens een gat maakten in ons eigen deel, dan hoeven we de mensen boven niet lastig te vallen.” Jij liet de mensen boven niet wegkijken: ze hielden de handen vast van wie beneden zat en brachten hun water, en iedereen werd gered. Een gemeenschap is één schip: de fout van sommigen kan iedereen laten zinken, en raad en hulp redden iedereen.'),
+   src:SRC('صحيح البخاري 2493، عن النعمان بن بشير','Sahih al-Bukhari 2493, narrated by an-Nuʿmān ibn Bashīr','Sahih al-Bukhari 2493, overgeleverd door an-Nuʿmān ibn Bashīr')}}
  ]});
 })();

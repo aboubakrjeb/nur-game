@@ -139,6 +139,133 @@ const fieldArt=on=>`<rect width="300" height="300" fill="url(#pzday)"/><rect y="
 S.i_f_field={label:T3('أرض وسوق','The land and the market','Het land en de markt'),art:fieldArt(0),ports:[{e:'b',at:150,k:'spread'}],sink:1,power:[{k:'spread',to:'i_f_fieldOn'}]};
 S.i_f_fieldOn={label:T3('انتشروا في الأرض يبتغون من فضل الله','They spread through the land, seeking the bounty of Allah','Ze verspreiden zich over het land en zoeken de gunst van Allah'),art:fieldArt(1),ports:[{e:'b',at:150,k:'spread'}],sink:1};
 
+/* =====================================================================
+   11 · Ṭawāf: seven rounds with the Kaaba on your left, then two rakʿas behind the Maqām (22:29; Bukhari 395)
+   Seen from above. Only the pilgrim who starts at the Black Stone corner, walking with the Kaaba on the left, starts the round.
+   ===================================================================== */
+NurPZ.kinds({tawaf:'#fff1c4',tawafX:'#9a8a7a',rakah:'#9fe3c8'});
+const marble=`<rect width="300" height="300" fill="#e9e4d6"/>${[...Array(6)].map((_,i)=>`<path d="M0,${i*60}H300M${i*60},0V300" stroke="#d6cfbd" stroke-width="2"/>`).join('')}`;
+const kaabaTop=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-40" y="-40" width="80" height="80" fill="#14110f"/><rect x="-40" y="-40" width="80" height="80" fill="none" stroke="#c9a040" stroke-width="5" stroke-dasharray="14 6"/><circle cx="-40" cy="40" r="8" fill="#5a4a3a" stroke="#c9c2b0" stroke-width="3"/></g>`;
+const startArt=ok=>`${marble}<path d="M300,40A150,150 0 0 0 300,260" stroke="${ok?'#e2ac46':'#a89a8a'}" stroke-width="5" fill="none" stroke-dasharray="10 8"/>
+ <path d="${ok?'M228,140l14,26l14,-26Z':'M228,160l14,-26l14,26Z'}" fill="${ok?'#e2ac46':'#a89a8a'}" stroke="#5a4a3a" stroke-width="2"/>${kaabaTop(300,150,1.1)}
+ ${person(130,210,1.3,'#f4f1ea',{mood:ok?'glad':''})}${AR(120,56,22,ok?'الكعبة عن يسارك':'الكعبة عن يمينك',ok?'#147a72':'#8a4a3a','text-anchor="middle"')}${AR(120,262,18,'مِنَ الحَجَر الأَسْوَد','#5a4a3a','text-anchor="middle"')}`;
+S.i_t_start={label:T3('حاجّ عند ركن الحجر الأسود، والكعبة عن يساره','A pilgrim at the Black Stone corner, the Kaaba on his left','Een pelgrim bij de hoek van de Zwarte Steen, de Kaaba aan zijn linkerkant'),art:startArt(1),src:['tawaf'],ports:[{e:'r',at:150,k:'tawaf'}]};
+S.i_t_wrong={label:T3('حاجّ يمشي والكعبة عن يمينه','A pilgrim walking with the Kaaba on his right','Een pelgrim die loopt met de Kaaba aan zijn rechterkant'),art:startArt(0),src:['tawafX'],ports:[{e:'r',at:150,k:'tawafX'}]};
+const kaabaArt=(n,on)=>`${marble}${n>=7?glow(150,150,170,.6):''}<circle cx="150" cy="150" r="118" fill="none" stroke="${on||n?'#e2ac46':'#cfc6b0'}" stroke-width="${on||n?4:2}" stroke-dasharray="${on||n?'12 8':'3 8'}"/>
+ ${kaabaTop(150,150,1.4)}
+ ${[...Array(7)].map((_,i)=>`<circle cx="${60+i*30}" cy="28" r="9" fill="${i<n?'#e2ac46':'#0b143022'}" stroke="#5a4a3a" stroke-width="1.5"/>`).join('')}
+ ${n>0&&n<7?person(f1(150+112*Math.cos(Math.PI/2+n*Math.PI*2/7)),f1(170-112*Math.sin(Math.PI/2+n*Math.PI*2/7)),.55,'#f4f1ea'):''}
+ ${n>=7?AR(150,284,22,'سَبْعَة أَشْوَاط','#0b1430','text-anchor="middle"')+`<path d="M150,270V300" stroke="#9fe3c8" stroke-width="5"/>`:AR(150,284,20,'البَيْت العَتِيق','#5a4a3a','text-anchor="middle"')}`;
+S.i_t_k={label:T3('الكعبة: البيت العتيق','The Kaaba: the Ancient House','De Kaaba: het Oude Huis'),art:kaabaArt(0,0),ports:[{e:'l',at:150,k:'tawaf'},{e:'l',at:150,k:'tawafX'}],power:[{k:'tawaf',e:'l',to:'i_t_kOn'}]};
+S.i_t_kOn={label:T3('بدأ الطواف من الحجر الأسود','The ṭawāf starts at the Black Stone','De ṭawāf begint bij de Zwarte Steen'),art:kaabaArt(0,1),ports:S.i_t_k.ports,tap:[{x:150,y:150,r:130,set:'i_t_k1'}]};
+for(let n=1;n<=7;n++)S['i_t_k'+n]={label:T3(`الشوط ${n} من 7`,`Round ${n} of 7`,`Ronde ${n} van 7`),art:kaabaArt(n,1),ports:n<7?[{e:'l',at:150,k:'tawaf'}]:[{e:'b',at:150,k:'rakah'}],...(n<7?{tap:[{x:150,y:150,r:130,set:'i_t_k'+(n+1)}]}:{src:['rakah']})};
+const maqamArt=on=>`${marble}${on?glow(150,170,140,.6):''}<rect x="120" y="70" width="60" height="90" rx="8" fill="#c9a040" stroke="#7a5a1c" stroke-width="3"/><path d="M120,70C120,40 180,40 180,70" fill="#d9b860" stroke="#7a5a1c" stroke-width="3"/>${AR(150,200,22,'مَقَام إِبْرَاهِيم','#5a3a10','text-anchor="middle"')}
+ ${on?[90,150,210].map(x=>person(x,280,.6,'#f4f1ea',{mood:'glad'})).join('')+AR(150,240,20,'رَكْعَتَانِ','#147a72','text-anchor="middle"'):''}`;
+S.i_t_m={label:T3('مقام إبراهيم','The Station of Ibrāhīm','De Plaats van Ibrāhīm'),art:maqamArt(0),ports:[{e:'t',at:150,k:'rakah'}],sink:1,power:[{k:'rakah',to:'i_t_mOn'}]};
+S.i_t_mOn={label:T3('ركعتان خلف المقام','Two rakʿas behind the Maqām','Twee rakʿa achter de Maqām'),art:maqamArt(1),ports:S.i_t_m.ports,sink:1};
+
+/* =====================================================================
+   12 · Fast when you see it, break the fast when you see it; if it is hidden, complete thirty (Bukhari 1909)
+   ===================================================================== */
+NurPZ.kinds({ghum:'#b8c0cc',sawm:'#ffd98a',hilal:'#fff1c4'});
+const moonSky=(k)=>`<rect width="300" height="300" fill="url(#pzdusk)"/>${stars(18,160,3)}${hillsDark()}
+ ${k==='cloud'?`${[[60,90],[150,70],[230,96],[110,120],[200,130]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="70" ry="30" fill="#6a7080" opacity=".95"/>`).join('')}`:''}
+ ${k==='seen'?`${glow(210,90,70,.7)}<path d="M220,62a32,32 0 1 0 0,56a26,26 0 1 1 0,-56Z" fill="#fff1c4"/>`:''}
+ ${AR(150,276,20,k==='cloud'?'لَيْلَة الثَّلَاثِين مِن شَعْبَان؟':k==='seen'?'رَأَوُا الهِلَال':'لَيْلَة الثَّلَاثِين مِن رَمَضَان؟','#fff1c4','text-anchor="middle"')}`;
+const hillsDark=()=>`<path d="M0,240C70,214 130,226 190,230C240,234 270,222 300,226V300H0Z" fill="#2a2440"/>`;
+S.i_m_cloud={label:T3('الغيم يحجب الهلال آخر شعبان','Clouds hide the new moon at the end of Shaʿbān','Wolken verbergen de nieuwe maan aan het eind van Shaʿbān'),art:moonSky('cloud'),src:['ghum'],ports:[{e:'r',at:150,k:'ghum'}]};
+S.i_m_clear={label:T3('سماء صافية آخر رمضان','A clear sky at the end of Ramaḍān','Een heldere hemel aan het eind van Ramaḍān'),art:moonSky('clear'),tap:[{x:200,y:100,r:90,set:'i_m_seen'}]};
+S.i_m_seen={label:T3('رأوا هلال شوّال','They saw the new moon of Shawwāl','Ze zagen de nieuwe maan van Shawwāl'),art:moonSky('seen'),src:['hilal'],ports:[{e:'r',at:150,k:'hilal'}]};
+const calArt=(n,ready)=>`<rect width="300" height="300" fill="url(#pzpaper)"/>${AR(150,46,26,'شَعْبَان','#5a3a10','text-anchor="middle"')}
+ ${[...Array(30)].map((_,i)=>{const c=5-i%6,r=Math.floor(i/6),x=30+c*42,y=66+r*40,on=i<n;return `<rect x="${x}" y="${y}" width="36" height="34" rx="5" fill="${on?(i===29?'#e2ac46':'#efe2c2'):'none'}" stroke="${i===29?'#b8542e':'#b39660'}" stroke-width="${i===29?3:1.5}"${on?'':' stroke-dasharray="4 4"'}/><text x="${x+18}" y="${y+23}" text-anchor="middle" font-size="15" font-family="sans-serif" fill="#5a3a10">${i+1}</text>`}).join('')}
+ ${ready&&n<30?`<circle cx="51" cy="243" r="28" fill="url(#pzglowS)"/>`:''}${n>=30?`<path d="M300,150H270" stroke="#ffd98a" stroke-width="5"/>`:''}`;
+S.i_m_cal={label:T3('شعبان: مضى تسعة وعشرون يومًا','Shaʿbān: twenty-nine days have passed','Shaʿbān: negenentwintig dagen zijn voorbij'),art:calArt(29,0),ports:[{e:'l',at:150,k:'ghum'}],power:[{k:'ghum',e:'l',to:'i_m_calG'}]};
+S.i_m_calG={label:T3('غُمّ الهلال: أكمل العدّة','The moon is hidden: complete the count','De maan is verborgen: maak de telling vol'),art:calArt(29,1),ports:S.i_m_cal.ports,tap:[{x:51,y:243,r:40,set:'i_m_cal30'}]};
+S.i_m_cal30={label:T3('أكملوا شعبان ثلاثين يومًا','They completed Shaʿbān as thirty days','Ze maakten Shaʿbān vol tot dertig dagen'),art:calArt(30,0),src:['sawm'],ports:[{e:'r',at:150,k:'sawm'}]};
+const fastArt=on=>`<rect width="300" height="300" fill="${on?'url(#pznight)':'url(#pzwall)'}"/>${on?stars(14,120,2)+glow(150,170,140,.5):''}<path d="M150,40V70" stroke="#8a6a2a" stroke-width="3"/><path d="M120,70h60l-8,20h-44Z" fill="#c9a040"/><rect x="124" y="90" width="52" height="70" rx="6" fill="${on?'#ffd98a':'#6a5a4a'}" stroke="#8a6a2a" stroke-width="3"/><path d="M124,160h52l-10,16h-32Z" fill="#c9a040"/>
+ ${on?AR(150,240,40,'رَمَضَان','#ffe3a0','text-anchor="middle"'):AR(150,240,22,'هَلْ بَدَأَ رَمَضَان؟','#5a3a10','text-anchor="middle"')}`;
+S.i_m_fast={label:T3('فانوس رمضان','The Ramaḍān lantern','De Ramaḍān-lantaarn'),art:fastArt(0),ports:[{e:'l',at:150,k:'sawm'}],sink:1,power:[{k:'sawm',to:'i_m_fastOn'}]};
+S.i_m_fastOn={label:T3('بدأ صيام رمضان','The fast of Ramaḍān has begun','Het vasten van Ramaḍān is begonnen'),art:fastArt(1),ports:S.i_m_fast.ports,sink:1};
+const eidArt=on=>`<rect width="300" height="300" fill="${on?'url(#pzday)':'url(#pzwall)'}"/>${on?glow(150,120,150,.5):''}<rect y="240" width="300" height="60" fill="url(#pzsand)"/>
+ ${on?[60,120,180,240].map((x,i)=>person(x,250,.8,['#147a72','#7a2a4a','#1d3f86','#b8542e'][i],{mood:'glad'})).join('')+AR(150,70,40,'عِيد مُبَارَك','#7a2a4a','text-anchor="middle"')+[40,100,200,260].map((x,i)=>`<circle cx="${x}" cy="${110+(i%2)*14}" r="7" fill="${['#e2ac46','#b8542e','#147a72','#7a2a4a'][i]}"/>`).join('')
+ :person(150,250,1.1,'#147a72')+AR(150,80,22,'هَلْ جَاءَ العِيد؟','#5a3a10','text-anchor="middle"')}`;
+S.i_m_eid={label:T3('هل جاء العيد؟','Has ʿĪd come?','Is het ʿĪd?'),art:eidArt(0),ports:[{e:'l',at:150,k:'hilal'}],sink:1,power:[{k:'hilal',to:'i_m_eidOn'}]};
+S.i_m_eidOn={label:T3('أفطروا لرؤيته: عيد الفطر','They broke the fast when they saw it: ʿĪd al-Fiṭr','Ze stopten met vasten toen ze haar zagen: ʿĪd al-Fiṭr'),art:eidArt(1),ports:S.i_m_eid.ports,sink:1};
+
+/* =====================================================================
+   13 · Tayammum: no water, so clean earth, then the face, then the hands (5:6; Bukhari 338)
+   ===================================================================== */
+NurPZ.kinds({dry:'#d8c39a',tay:'#e9c98a'});
+const ewerArt=empty=>`<rect width="300" height="300" fill="url(#pzday)"/><rect y="230" width="300" height="70" fill="url(#pzsand)"/><path d="M110,230C90,180 100,130 130,120H170C200,130 210,180 190,230Z" fill="#b8892f" stroke="#7a5a1c" stroke-width="3"/><path d="M190,150C230,140 240,110 250,96" stroke="#b8892f" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="126" y="100" width="48" height="20" rx="6" fill="#8a6a2a"/>
+ ${empty?`<path d="M246,100q8,14 0,22" stroke="#7a5a1c" stroke-width="2" fill="none" stroke-dasharray="2 4"/>${AR(150,60,26,'لَا مَاء','#8a3a1a','text-anchor="middle"')}<path d="M250,150H300" stroke="#d8c39a" stroke-width="5"/>`:AR(150,60,22,'إِبْرِيق الوُضُوء','#5a3a10','text-anchor="middle"')}`;
+S.i_y_ewer={label:T3('إبريق في سفر','A water jug on a journey','Een waterkan op reis'),art:ewerArt(0),tap:[{x:150,y:170,r:90,set:'i_y_ewerE'}]};
+S.i_y_ewerE={label:T3('الإبريق فارغ: لم يجدوا ماء','The jug is empty: no water is found','De kan is leeg: er is geen water'),art:ewerArt(1),src:['dry'],ports:[{e:'r',at:150,k:'dry'}]};
+const earthArt=k=>`<rect width="300" height="300" fill="url(#pzday)"/><rect y="140" width="300" height="160" fill="url(#pzsand)"/>${[...Array(30)].map((_,i)=>`<circle cx="${(i*73)%300}" cy="${150+(i*41)%140}" r="${1+(i%3)}" fill="#b39660"/>`).join('')}
+ ${AR(150,70,24,'صَعِيد طَيِّب','#5a3a10','text-anchor="middle"')}
+ ${k?`<g transform="translate(150 ${k==='hit'?200:180})">${[-1,1].map(s=>`<path d="M${s*12},0C${s*14},-30 ${s*44},-34 ${s*48},-8C${s*50},6 ${s*30},14 ${s*10},10Z" fill="#c98f62" stroke="#9a6440" stroke-width="2"/>`).join('')}</g>`:''}
+ ${k==='ready'?`<circle cx="150" cy="190" r="50" fill="url(#pzglowS)"/>`:''}${k==='hit'?`${[...Array(10)].map((_,i)=>`<circle cx="${110+i*9}" cy="${190-(i%3)*8}" r="2" fill="#a07a50"/>`).join('')}<path d="M300,200H250" stroke="#e9c98a" stroke-width="5"/>`:''}`;
+S.i_y_earth={label:T3('تراب نظيف','Clean earth','Schone aarde'),art:earthArt(''),ports:[{e:'l',at:150,k:'dry'}],power:[{k:'dry',e:'l',to:'i_y_earthR'}]};
+S.i_y_earthR={label:T3('لا ماء: فتيمّموا صعيدًا طيّبًا','No water: so go to clean earth','Geen water: ga dan naar schone aarde'),art:earthArt('ready'),ports:S.i_y_earth.ports,tap:[{x:150,y:190,r:70,set:'i_y_earthH'}]};
+S.i_y_earthH={label:T3('ضرب بكفّيه الأرض','He struck the earth with his palms','Hij sloeg met zijn handpalmen op de aarde'),art:earthArt('hit'),src:['tay'],ports:[{e:'r',at:200,k:'tay'}]};
+const bodyArt=(k,on,inY,outY,outE)=>{const head=`<circle cx="150" cy="110" r="56" fill="#c98f62"/><path d="M94,104C94,40 206,40 206,104C190,80 110,80 94,104Z" fill="#f4f1ea"/><circle cx="130" cy="112" r="5" fill="#2a1d14"/><circle cx="170" cy="112" r="5" fill="#2a1d14"/><path d="M136,140c8,6 20,6 28,0" stroke="#2a1d14" stroke-width="3" fill="none"/>`;
+ const arms=`<path d="M40,200C90,190 130,190 150,196" stroke="#c98f62" stroke-width="30" stroke-linecap="round" fill="none"/><path d="M260,200C210,190 170,190 150,196" stroke="#a87a52" stroke-width="30" stroke-linecap="round" fill="none"/>${[60,240].map(x=>`<ellipse cx="${x}" cy="196" rx="24" ry="18" fill="#c98f62" stroke="#9a6440" stroke-width="2"/>`).join('')}`;
+ const art={face:head,hands:arms,head:`${head}<path d="M90,80C120,40 180,40 210,80" stroke="#2f7fa8" stroke-width="8" fill="none" stroke-dasharray="6 6"/>`,feet:`<path d="M60,200C80,170 120,170 130,200C134,226 70,226 60,200ZM170,200C180,170 220,170 240,200C230,226 166,226 170,200Z" fill="#c98f62" stroke="#9a6440" stroke-width="2"/><path d="M40,240H260" stroke="#2f7fa8" stroke-width="6" stroke-dasharray="6 6"/>`}[k];
+ const nm={face:'الوَجْه',hands:'اليَدَان',head:'مَسْح الرَّأْس',feet:'الرِّجْلَان'}[k];
+ return `<rect width="300" height="300" fill="${on?'#f2e2bc':'url(#pzpaper)'}"/>${art}${on?`<circle cx="150" cy="${k==='face'?110:196}" r="70" fill="#e9c98a" opacity=".35"/>`:''}${AR(150,284,22,nm,'#5a3a10','text-anchor="middle"')}
+ ${inY?`<path d="M0,${inY}H24" stroke="${on?'#e9c98a':'#c9b48a'}" stroke-width="5"/>`:''}${outE==='r'?`<path d="M276,${outY}H300" stroke="${on?'#e9c98a':'#c9b48a'}" stroke-width="5"/>`:outE==='b'?`<path d="M150,276V300" stroke="${on?'#e9c98a':'#c9b48a'}" stroke-width="5"/>`:''}`};
+S.i_y_face={label:T3('امسح وجهك','Wipe your face','Wrijf over je gezicht'),art:(c,x)=>bodyArt('face',x.on,200,120,'r'),ports:[{e:'l',at:200,k:'tay'},{e:'r',at:120,k:'tay'}]};
+S.i_y_hands={label:T3('ثم امسح يديك','Then wipe your hands','Wrijf dan over je handen'),art:(c,x)=>bodyArt('hands',x.on,120,0,'b'),ports:[{e:'l',at:120,k:'tay'},{e:'b',at:150,k:'tay'}]};
+S.i_y_head={label:T3('مسح الرأس (في الوضوء بالماء)','Wiping the head (in wudu, with water)','Over het hoofd wrijven (bij wudu, met water)'),art:bodyArt('head',0,0,0,''),ports:[{e:'l',at:150,k:'wudu'},{e:'r',at:150,k:'wudu'}]};
+S.i_y_feet={label:T3('غسل الرجلين (في الوضوء بالماء)','Washing the feet (in wudu, with water)','De voeten wassen (bij wudu, met water)'),art:bodyArt('feet',0,0,0,''),ports:[{e:'l',at:150,k:'wudu'},{e:'r',at:150,k:'wudu'}]};
+const tmatArt=on=>`<rect width="300" height="300" fill="${on?'#f2d79a':'url(#pzday)'}"/>${on?glow(150,160,150,.6):''}<rect y="200" width="300" height="100" fill="url(#pzsand)"/><path d="M70,280L90,120H210L230,280Z" fill="#147a72" stroke="#0b4a44" stroke-width="3"/><path d="${arch(115,160,70,200)}" fill="#0b4a44"/>
+ ${on?person(150,262,1,'#f4f1ea',{mood:'glad'})+AR(150,60,24,'طَهُورٌ بِلَا مَاء','#5a3a10','text-anchor="middle"'):''}<path d="M150,0V24" stroke="${on?'#e9c98a':'#c9b48a'}" stroke-width="5"/>`;
+S.i_y_mat={label:T3('سجادة في الصحراء','A prayer mat in the desert','Een gebedskleed in de woestijn'),art:tmatArt(0),ports:[{e:'t',at:150,k:'tay'}],sink:1,power:[{k:'tay',to:'i_y_matOn'}]};
+S.i_y_matOn={label:T3('تيمّم وصلّى','He made tayammum and prayed','Hij deed tayammum en bad'),art:tmatArt(1),ports:S.i_y_mat.ports,sink:1};
+
+/* =====================================================================
+   14 · The prayer on a journey: the four become two, Fajr and Maghrib stay (Bukhari 3935; 4:101)
+   ===================================================================== */
+NurPZ.kinds({safar:'#e9c98a'});
+const P5={f:{n:'الفَجْر',r:2,lab:T3('الفجر','Fajr','Fajr')},d:{n:'الظُّهْر',r:4,lab:T3('الظهر','Dhuhr','Dhuhr')},a:{n:'العَصْر',r:4,lab:T3('العصر','ʿAṣr','ʿAṣr')},m:{n:'المَغْرِب',r:3,lab:T3('المغرب','Maghrib','Maghrib')},i:{n:'العِشَاء',r:4,lab:T3('العشاء','ʿIshāʾ','ʿIshāʾ')}};
+const P4=[{e:'l',at:150,k:'safar'},{e:'r',at:150,k:'safar'},{e:'t',at:150,k:'safar'},{e:'b',at:150,k:'safar'}];
+const prayArt=(p,n,st)=>`<rect width="300" height="300" fill="${st==='bad'?'#e8cfc0':st==='ok'?'#f2e2bc':'url(#pzpaper)'}"/>${st==='ok'?glow(150,150,140,.5):''}${AR(150,64,34,P5[p].n,'#5a3a10','text-anchor="middle"')}
+ ${[...Array(P5[p].r)].map((_,i)=>{const x=150+(i-(P5[p].r-1)/2)*56,cut=i>=n;return `<g opacity="${cut?.25:1}"><path d="M${x-20},210L${x-16},150H${x+16}L${x+20},210Z" fill="#147a72"/><path d="${arch(x-10,168,20,180)}" fill="#0b4a44"/>${cut?`<path d="M${x-22},150L${x+22},212" stroke="#b8542e" stroke-width="4"/>`:''}</g>`}).join('')}
+ ${AR(150,262,22,n===2?'رَكْعَتَانِ':n===3?'ثَلَاث رَكَعَات':'أَرْبَع رَكَعَات',st==='bad'?'#8a3a1a':'#5a3a10','text-anchor="middle"')}${st==='bad'?AR(150,108,18,'لَا تُقْصَر','#8a3a1a','text-anchor="middle"'):''}`;
+for(const p in P5){const r=P5[p].r,four=r===4;
+ S['i_q_'+p]={label:P5[p].lab,art:prayArt(p,r,''),ports:P4,power:[{k:'safar',to:'i_q_'+p+'S'}]};
+ S['i_q_'+p+'S']={label:T3(`${P5[p].lab.ar} في السفر`,`${P5[p].lab.en} on the journey`,`${P5[p].lab.nl} op reis`),art:prayArt(p,r,four?'':'ok'),ports:P4,...(four?{sink:1}:{}),tap:[{x:150,y:180,r:100,set:'i_q_'+p+(four?'2':'X')}]};
+ if(four)S['i_q_'+p+'2']={label:T3(`${P5[p].lab.ar}: ركعتان في السفر`,`${P5[p].lab.en}: two rakʿas on the journey`,`${P5[p].lab.nl}: twee rakʿa op reis`),art:(c,x)=>prayArt(p,2,x.on?'ok':''),ports:P4,tap:[{x:150,y:180,r:100,set:'i_q_'+p+'S'}]};
+ else S['i_q_'+p+'X']={label:T3(`${P5[p].lab.ar} لا تُقصر`,`${P5[p].lab.en} is not shortened`,`${P5[p].lab.nl} wordt niet ingekort`),art:prayArt(p,r-1,'bad'),ports:P4,sink:1,tap:[{x:150,y:180,r:100,set:'i_q_'+p+'S'}]}}
+const roadArt=`<rect width="300" height="300" fill="url(#pzday)"/><rect y="160" width="300" height="140" fill="url(#pzsand)"/><path d="M40,300C80,240 200,220 300,200" stroke="#cdb98f" stroke-width="40" fill="none"/>${person(90,250,1.1,'#147a72',{mood:'glad'})}<path d="M108,210l30,-50" stroke="#6a4a2a" stroke-width="5"/>${AR(150,70,28,'مُسَافِر','#5a3a10','text-anchor="middle"')}<path d="M300,150H270M150,300V276" stroke="#e9c98a" stroke-width="5"/>`;
+S.i_q_road={label:T3('مسافر على الطريق','A traveller on the road','Een reiziger onderweg'),art:roadArt,src:['safar'],ports:P4};
+
+/* =====================================================================
+   15 · Zakat on the harvest: a tenth for rain-watered land, half a tenth for land watered by drawing (Bukhari 1483; 6:141)
+   ===================================================================== */
+NurPZ.kinds({rain:'#9fd3ff',nadh:'#7fb8d8',zak:'#ffd98a'});
+const cloudArt=`<rect width="300" height="300" fill="#9ab0c8"/>${[[90,90],[180,80],[140,120],[230,120]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="70" ry="34" fill="#e8eef4"/>`).join('')}${[...Array(14)].map((_,i)=>`<path d="M${60+i*14},${160+(i%3)*16}l-6,18" stroke="#2f7fa8" stroke-width="3"/>`).join('')}${AR(150,268,24,'مَا سَقَتِ السَّمَاء','#0b1430','text-anchor="middle"')}<path d="M276,150H300" stroke="#9fd3ff" stroke-width="5"/>`;
+S.i_z_cloud={label:T3('مطر من السماء','Rain from the sky','Regen uit de lucht'),art:cloudArt,src:['rain'],ports:[{e:'r',at:150,k:'rain'}]};
+const wellArt=`<rect width="300" height="300" fill="url(#pzday)"/><rect y="200" width="300" height="100" fill="url(#pzsand)"/><ellipse cx="90" cy="200" rx="50" ry="16" fill="#5a4a3a"/><rect x="40" y="200" width="100" height="40" fill="#8a7a6a"/><path d="M50,200V110H130V200" stroke="#6a4a2a" stroke-width="7" fill="none"/><path d="M90,110V190" stroke="#3a2a1a" stroke-width="2"/><path d="M90,110C150,110 180,130 200,160" stroke="#3a2a1a" stroke-width="2" fill="none"/>
+ <g transform="translate(220 230)"><ellipse cx="0" cy="-30" rx="30" ry="16" fill="#c9a467"/><ellipse cx="-4" cy="-44" rx="13" ry="10" fill="#c9a467"/><path d="M24,-36C36,-50 36,-62 44,-66" stroke="#c9a467" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M-20,-18V0M-8,-16V0M10,-16V0M22,-18V0" stroke="#a88447" stroke-width="6"/></g>${AR(150,60,22,'مَا سُقِيَ بِالنَّضْح','#5a3a10','text-anchor="middle"')}<path d="M276,150H300" stroke="#7fb8d8" stroke-width="5"/>`;
+S.i_z_well={label:T3('بئر يُسقى منها بالبعير','A well whose water a camel draws up','Een put waaruit een kameel het water ophaalt'),art:wellArt,src:['nadh'],ports:[{e:'r',at:150,k:'nadh'}]};
+const cropArt=(k,st)=>`<rect width="300" height="300" fill="url(#pzday)"/><rect y="150" width="300" height="150" fill="${st?'#d9b860':'#6a8a3a'}"/>${st==='cut'?[60,150,240].map(x=>`<path d="M${x-26},270L${x},200L${x+26},270Z" fill="#c9a040" stroke="#8a6a2a" stroke-width="2"/>`).join('')+`<path d="M276,150H300" stroke="${k==='rain'?'#9fd3ff':'#7fb8d8'}" stroke-width="5"/>`
+ :[...Array(10)].map((_,i)=>`<path d="M${20+i*28},290V${st?180:210}" stroke="${st?'#b8892f':'#8ab04a'}" stroke-width="4"/>${st?`<ellipse cx="${20+i*28}" cy="174" rx="6" ry="14" fill="#d9a830"/>`:''}`).join('')}
+ <path d="M0,150H24" stroke="${k==='rain'?'#9fd3ff':'#7fb8d8'}" stroke-width="5"/>${k==='rain'?`<ellipse cx="262" cy="34" rx="26" ry="13" fill="#e8eef4"/>${[0,1,2].map(i=>`<path d="M${252+i*10},50l-3,9" stroke="#2f7fa8" stroke-width="2.5"/>`).join('')}`:`<path d="M248,24h28l-4,30h-20Z" fill="#8a6a3a" stroke="#4a3a2a" stroke-width="2"/><path d="M248,24C248,10 276,10 276,24" stroke="#4a3a2a" stroke-width="2" fill="none"/>`}${AR(150,60,24,st==='cut'?'يَوْم الحَصَاد':st?'نَضِجَ الزَّرْع':'زَرْع أَخْضَر','#0b1430','text-anchor="middle"')}`;
+for(const k of ['rain','nadh']){const P=[{e:'l',at:150,k}];
+ S['i_z_c_'+k]={label:k==='rain'?T3('زرع يسقيه المطر','A field watered by the rain','Een veld dat de regen water geeft'):T3('زرع يُسقى من البئر','A field watered from the well','Een veld dat water krijgt uit de put'),art:cropArt(k,''),ports:P,power:[{k,e:'l',to:'i_z_c_'+k+'R'}]};
+ S['i_z_c_'+k+'R']={label:T3('نضج الزرع: احصده','The crop is ripe: harvest it','Het gewas is rijp: oogst het'),art:cropArt(k,'ripe'),ports:P,tap:[{x:150,y:220,r:100,set:'i_z_c_'+k+'C'}]};
+ S['i_z_c_'+k+'C']={label:T3('حُصد الزرع','The harvest is in','De oogst is binnen'),art:cropArt(k,'cut'),ports:[{e:'l',at:150,k},{e:'r',at:150,k}]}}
+const shareArt=(n,on)=>`<rect width="300" height="300" fill="${on?'#f2e2bc':'url(#pzwall)'}"/>${on?glow(150,150,140,.5):''}${[...Array(n)].map((_,i)=>{const x=30+(i%10)*26,y=110+Math.floor(i/10)*60,give=i===0;return `<path d="M${x-10},${y+40}L${x-8},${y}H${x+8}L${x+10},${y+40}Z" fill="${give?'#e2ac46':'#b8a070'}" stroke="${give?'#8a3a1a':'#7a6a4a'}" stroke-width="${give?3:1.5}"/>`}).join('')}
+ ${AR(150,60,30,n===10?'العُشْر':'نِصْف العُشْر','#5a3a10','text-anchor="middle"')}${AR(150,270,18,n===10?'كِيس مِن كُلِّ عَشَرَة':'كِيس مِن كُلِّ عِشْرِين','#5a3a10','text-anchor="middle"')}${on?`<path d="M276,150H300" stroke="#ffd98a" stroke-width="5"/>`:''}`;
+S.i_z_ushr={label:T3('العشر: كيس من كل عشرة','A tenth: one sack in ten','Een tiende: één zak op de tien'),art:shareArt(10,0),ports:[{e:'l',at:150,k:'rain'}],power:[{k:'rain',e:'l',to:'i_z_ushrOn'}]};
+S.i_z_ushrOn={label:T3('أخرج العشر','He gave out a tenth','Hij gaf een tiende'),art:shareArt(10,1),src:['zak'],ports:[{e:'l',at:150,k:'rain'},{e:'r',at:150,k:'zak'}]};
+S.i_z_nisf={label:T3('نصف العشر: كيس من كل عشرين','Half a tenth: one sack in twenty','Een halve tiende: één zak op de twintig'),art:shareArt(20,0),ports:[{e:'l',at:150,k:'nadh'}],power:[{k:'nadh',e:'l',to:'i_z_nisfOn'}]};
+S.i_z_nisfOn={label:T3('أخرج نصف العشر','He gave out half a tenth','Hij gaf een halve tiende'),art:shareArt(20,1),src:['zak'],ports:[{e:'l',at:150,k:'nadh'},{e:'r',at:150,k:'zak'}]};
+const poorArt=on=>`<rect width="300" height="300" fill="${on?'#f2d79a':'url(#pzwall)'}"/>${on?glow(150,160,150,.6):''}<rect y="250" width="300" height="50" fill="#cdb98f"/>${person(110,256,1.2,'#6a5a7a',{mood:on?'glad':'sad'})}${person(190,256,.8,'#8a6a5a',{mood:on?'glad':'sad'})}
+ ${on?`<path d="M230,256L234,210H262L266,256Z" fill="#e2ac46" stroke="#8a3a1a" stroke-width="3"/>`:''}${AR(150,60,22,on?'وَصَلَهُم حَقُّهُم':'أُسْرَة فَقِيرَة','#5a3a10','text-anchor="middle"')}`;
+S.i_z_poor={label:T3('أسرة فقيرة','A poor family','Een arm gezin'),art:poorArt(0),ports:[{e:'l',at:150,k:'zak'}],sink:1,power:[{k:'zak',to:'i_z_poorOn'}]};
+S.i_z_poorOn={label:T3('وصلتهم زكاة الزرع','The zakat of the harvest reached them','De zakat van de oogst bereikte hen'),art:poorArt(1),ports:S.i_z_poor.ports,sink:1};
+
 NurPZ.scenes(S);
 NurPZ.add({id:'islamic-worship',subject:'islamic',start:5,
  title:T3('عبادة بين يديك','Worship in your hands','Aanbidding in je handen'),
@@ -217,6 +344,82 @@ NurPZ.add({id:'islamic-worship',subject:'islamic',start:5,
    p:T3('فعلتَ ما في الآيتين بالترتيب: نودي للصلاة، فترك التاجر البيع وأغلق دكّانه وسعى إلى المسجد. ولمّا قُضيت الصلاة انتشر الناس في الأرض يطلبون رزقهم. فالآية لا تمنع التجارة، بل تجعل لها وقتًا: تُترك عند النداء، وتعود بعد الصلاة.',
     'You did what the two verses say, in order: the call was made, so the trader left his selling, closed his shop and hurried to the mosque. When the prayer was over, the people spread through the land to seek their living. The verse does not forbid trade; it gives it a time: it stops at the call and starts again after the prayer.',
     'Je deed wat de twee verzen zeggen, op volgorde: de oproep klonk, dus de handelaar liet zijn verkoop liggen, sloot zijn winkel en haastte zich naar de moskee. Toen het gebed voorbij was, verspreidden de mensen zich over het land om hun brood te verdienen. Het vers verbiedt handel niet, het geeft er een tijd aan: ze stopt bij de oproep en begint weer na het gebed.'),
-   src:SRC('القرآن 62:9 و62:10','Qur’an 62:9–10','Koran 62:9–10')}}
+   src:SRC('القرآن 62:9 و62:10','Qur’an 62:9–10','Koran 62:9–10')}},
+{id:'tawaf',grid:[2,3],par:10,diff:1,reveal:'طواف',
+  title:T3('وليطّوّفوا بالبيت العتيق','Let them go around the Ancient House','Laat hen rondgaan om het Oude Huis'),
+  cards:[{id:'maqam',scene:'i_t_m',at:0},{id:'kaaba',scene:'i_t_k',at:1},{id:'wrong',scene:'i_t_wrong',at:3},{id:'start',scene:'i_t_start',at:5}],
+  goal:{scene:{maqam:'i_t_mOn'}},keep:['start','kaaba','maqam'],
+  sol:[['move','start',0],['move','maqam',4],['tap','kaaba'],['tap','kaaba'],['tap','kaaba'],['tap','kaaba'],['tap','kaaba'],['tap','kaaba'],['tap','kaaba']],
+  hint:T3('الطواف يبدأ من ركن الحجر الأسود، والكعبة عن يسارك. اختر الحاجّ الذي يمشي كذلك وضعه على يسار الكعبة، ثم انقر على الكعبة لكل شوط حتى السابع. وضع مقام إبراهيم تحت الكعبة، ليصلّي الحاجّ خلفه ركعتين.',
+   'Ṭawāf starts at the Black Stone corner, with the Kaaba on your left. Pick the pilgrim who walks that way and put him on the left of the Kaaba, then tap the Kaaba once for each round up to the seventh. Put the Station of Ibrāhīm below the Kaaba, so the pilgrim prays two rakʿas behind it.',
+   'De ṭawāf begint bij de hoek van de Zwarte Steen, met de Kaaba aan je linkerkant. Kies de pelgrim die zo loopt en zet hem links van de Kaaba, tik dan op de Kaaba voor elke ronde tot de zevende. Zet de Plaats van Ibrāhīm onder de Kaaba, zodat de pelgrim erachter twee rakʿa bidt.'),
+  learn:{h:T3('الطواف بالبيت','Going around the House','Rondgaan om het Huis'),
+   ar:'قَدِمَ النَّبِيُّ ﷺ فَطَافَ بِالْبَيْتِ سَبْعًا، وَصَلَّى خَلْفَ الْمَقَامِ رَكْعَتَيْنِ',key:'فَطَافَ بِالْبَيْتِ سَبْعًا',
+   tr:T3('','“The Prophet ﷺ arrived, went around the House seven times, and prayed two rakʿas behind the Maqām.”','“De Profeet ﷺ kwam aan, ging zeven keer rond het Huis, en bad twee rakʿa achter de Maqām.”'),
+   p:T3('طفتَ سبعة أشواط تبدأ كلّها من ركن الحجر الأسود، والكعبة عن يسارك، ثم صلّيت ركعتين خلف مقام إبراهيم، كما فعل النبي ﷺ. والحاجّ الآخر كان يمشي والكعبة عن يمينه، فلم يبدأ طوافه. قال الله تعالى: «وَلْيَطَّوَّفُوا بِالْبَيْتِ الْعَتِيقِ».',
+    'You went around seven times, each round starting at the Black Stone corner with the Kaaba on your left, then prayed two rakʿas behind the Station of Ibrāhīm, as the Prophet ﷺ did. The other pilgrim was walking with the Kaaba on his right, so his ṭawāf never began. Allah says: “And let them go around the Ancient House” (Qur’an 22:29).',
+    'Je ging zeven keer rond, elke ronde vanaf de hoek van de Zwarte Steen met de Kaaba aan je linkerkant, en bad daarna twee rakʿa achter de Plaats van Ibrāhīm, zoals de Profeet ﷺ deed. De andere pelgrim liep met de Kaaba aan zijn rechterkant, dus zijn ṭawāf begon nooit. Allah zegt: “En laat hen rondgaan om het Oude Huis” (Koran 22:29).'),
+   src:SRC('صحيح البخاري 395، عن ابن عمر؛ القرآن 22:29','Sahih al-Bukhari 395, narrated by Ibn ʿUmar; Qur’an 22:29','Sahih al-Bukhari 395, overgeleverd door Ibn ʿUmar; Koran 22:29')}},
+ {id:'hilal',grid:[2,3],par:6,diff:1,reveal:'هلال',
+  title:T3('صوموا لرؤيته وأفطروا لرؤيته','Fast when you see it, end the fast when you see it','Vast als je haar ziet, stop als je haar ziet'),
+  cards:[{id:'clear',scene:'i_m_clear',at:0},{id:'cal',scene:'i_m_cal',at:1},{id:'eid',scene:'i_m_eid',at:2},{id:'fast',scene:'i_m_fast',at:3},{id:'cloud',scene:'i_m_cloud',at:4}],
+  goal:{scene:{fast:'i_m_fastOn',eid:'i_m_eidOn'}},keep:['cloud','cal','fast','clear','eid'],
+  sol:[['move','cloud',0],['move','fast',2],['move','eid',5],['tap','cal'],['tap','clear']],
+  hint:T3('في الصف الأعلى: آخر شعبان والغيم يحجب الهلال، فضع الغيم بجانب التقويم وأكمل شعبان ثلاثين يومًا، ثم يبدأ رمضان. وفي الصف الأسفل: آخر رمضان والسماء صافية، فانقر لترى الهلال، فيأتي العيد بجانبه.',
+   'Top row: the end of Shaʿbān, and clouds hide the new moon. Put the clouds next to the calendar and complete Shaʿbān as thirty days, then Ramaḍān begins. Bottom row: the end of Ramaḍān under a clear sky. Tap it to see the new moon, and ʿĪd comes next to it.',
+   'Bovenste rij: het eind van Shaʿbān, en wolken verbergen de nieuwe maan. Zet de wolken naast de kalender en maak Shaʿbān vol tot dertig dagen, dan begint Ramaḍān. Onderste rij: het eind van Ramaḍān onder een heldere hemel. Tik erop om de nieuwe maan te zien, en ʿĪd komt ernaast.'),
+  learn:{h:T3('رؤية الهلال','Seeing the new moon','De nieuwe maan zien'),
+   ar:'صُومُوا لِرُؤْيَتِهِ، وَأَفْطِرُوا لِرُؤْيَتِهِ، فَإِنْ غُبِّيَ عَلَيْكُمْ فَأَكْمِلُوا عِدَّةَ شَعْبَانَ ثَلاَثِينَ',key:'فَأَكْمِلُوا عِدَّةَ شَعْبَانَ ثَلاَثِينَ',
+   tr:T3('','“Fast when you see it, and stop fasting when you see it. If it is hidden from you, complete the count of Shaʿbān as thirty.”','“Vast wanneer je haar ziet, en stop met vasten wanneer je haar ziet. Als ze voor jullie verborgen is, maak dan de telling van Shaʿbān vol tot dertig.”'),
+   p:T3('الشهر الهجري تسعة وعشرون يومًا أو ثلاثون. في المرة الأولى حجب الغيم الهلال، فلم تبدأ الصيام بالتخمين، بل أكملتَ شعبان ثلاثين يومًا، فبدأ رمضان بعده يقينًا. وفي المرة الثانية رأيتَ هلال شوّال بعينك، فأفطرتَ وجاء العيد.',
+    'An Islamic month has twenty-nine or thirty days. The first time, clouds hid the new moon, so you did not start fasting on a guess: you completed Shaʿbān as thirty days, and then Ramaḍān began for certain. The second time you saw the new moon of Shawwāl with your own eyes, so the fast ended and ʿĪd came.',
+    'Een islamitische maand heeft negenentwintig of dertig dagen. De eerste keer verborgen wolken de nieuwe maan, dus je begon niet te vasten op een gok: je maakte Shaʿbān vol tot dertig dagen, en toen begon Ramaḍān zeker. De tweede keer zag je de nieuwe maan van Shawwāl met je eigen ogen, dus het vasten stopte en ʿĪd kwam.'),
+   src:SRC('صحيح البخاري 1909، عن أبي هريرة','Sahih al-Bukhari 1909, narrated by Abū Hurayra','Sahih al-Bukhari 1909, overgeleverd door Abū Hurayra')}},
+ {id:'tayammum',grid:[2,4],par:8,diff:1,reveal:'تيمم',
+  title:T3('فلم تجدوا ماء فتيمّموا','If you find no water, use clean earth','Vind je geen water, gebruik dan schone aarde'),
+  cards:[{id:'face',scene:'i_y_face',at:0},{id:'ewer',scene:'i_y_ewer',at:1},{id:'head',scene:'i_y_head',at:2},{id:'earth',scene:'i_y_earth',at:3},{id:'hands',scene:'i_y_hands',at:4},{id:'mat',scene:'i_y_mat',at:5},{id:'feet',scene:'i_y_feet',at:6}],
+  goal:{scene:{mat:'i_y_matOn'}},keep:['ewer','earth','face','hands','mat'],
+  sol:[['move','ewer',0],['move','earth',1],['move','face',2],['move','hands',3],['move','mat',7],['tap','ewer'],['tap','earth']],
+  hint:T3('انقر على الإبريق: لا ماء فيه. ضع بجانبه التراب النظيف وانقر عليه لتضرب الأرض بكفّيك، ثم الوجه، ثم اليدين، والسجادة تحت اليدين. مسح الرأس وغسل الرجلين للوضوء بالماء، لا للتيمّم.',
+   'Tap the jug: there is no water in it. Put the clean earth next to it and tap it to strike the ground with your palms, then the face, then the hands, with the prayer mat under the hands. Wiping the head and washing the feet are for wudu with water, not for tayammum.',
+   'Tik op de kan: er zit geen water in. Zet de schone aarde ernaast en tik erop om met je handpalmen op de grond te slaan, dan het gezicht, dan de handen, met het gebedskleed onder de handen. Over het hoofd wrijven en de voeten wassen horen bij wudu met water, niet bij tayammum.'),
+  learn:{h:T3('التيمّم','Tayammum','Tayammum'),
+   ar:'فَلَمْ تَجِدُواْ مَآءً فَتَيَمَّمُواْ صَعِيدًا طَيِّبًا فَٱمْسَحُواْ بِوُجُوهِكُمْ وَأَيْدِيكُم مِّنْهُ ۚ مَا يُرِيدُ ٱللَّهُ لِيَجْعَلَ عَلَيْكُم مِّنْ حَرَجٍ',key:'فَتَيَمَّمُواْ صَعِيدًا طَيِّبًا',
+   tr:T3('','“… and you find no water, then turn to clean earth and wipe your faces and hands with it. Allah does not want to make things hard for you.” (Qur’an 5:6)','“… en je vindt geen water, wend je dan tot schone aarde en wrijf ermee over je gezicht en handen. Allah wil het jullie niet moeilijk maken.” (Koran 5:6)'),
+   p:T3('لم يكن في الإبريق ماء، فضربتَ الأرض الطيّبة بكفّيك، ثم مسحتَ وجهك، ثم يديك، فصلّيت. وهكذا علّم النبي ﷺ عمّار بن ياسر: ضرب بكفّيه الأرض، ونفخ فيهما، ثم مسح بهما وجهه وكفّيه. والتيمّم عضوان فقط، فمسح الرأس وغسل الرجلين يبقيان للوضوء بالماء.',
+    'There was no water in the jug, so you struck the clean earth with your palms, wiped your face, then your hands, and prayed. That is how the Prophet ﷺ taught ʿAmmār ibn Yāsir: he struck the earth with his palms, blew on them, then wiped his face and hands with them. Tayammum is only two parts, so wiping the head and washing the feet stay for wudu with water.',
+    'Er zat geen water in de kan, dus je sloeg met je handpalmen op de schone aarde, wreef over je gezicht en dan je handen, en bad. Zo leerde de Profeet ﷺ het aan ʿAmmār ibn Yāsir: hij sloeg met zijn handpalmen op de aarde, blies erop, en wreef er toen over zijn gezicht en handen. Tayammum is maar twee delen, dus over het hoofd wrijven en de voeten wassen blijven voor wudu met water.'),
+   src:SRC('القرآن 5:6؛ صحيح البخاري 338، عن عمّار بن ياسر','Qur’an 5:6; Sahih al-Bukhari 338, narrated by ʿAmmār ibn Yāsir','Koran 5:6; Sahih al-Bukhari 338, overgeleverd door ʿAmmār ibn Yāsir')}},
+ {id:'qasr',grid:[2,3],par:4,diff:1,reveal:'قصر',
+  title:T3('صلاة المسافر','The traveller’s prayer','Het gebed van de reiziger'),
+  cards:[{id:'road',scene:'i_q_road',at:0},{id:'f',scene:'i_q_f',at:1},{id:'d',scene:'i_q_d',at:2},{id:'a',scene:'i_q_a',at:3},{id:'m',scene:'i_q_m',at:4},{id:'i',scene:'i_q_i',at:5}],
+  goal:{scene:{f:'i_q_fS',d:'i_q_d2',a:'i_q_a2',m:'i_q_mS',i:'i_q_i2'},powered:['f','d','a','m','i']},keep:['road','f','d','a','m','i'],
+  sol:[['tap','d'],['tap','a'],['tap','i']],
+  hint:T3('المسافر يقصر الصلاة: انقر على كل صلاة تُقصر في السفر لتصير ركعتين. لكن انتبه: ليست كل الصلوات تُقصر. الصلاة التي لا تُقصر تحجب الطريق إذا قصرتَها.',
+   'A traveller shortens the prayer: tap each prayer that is shortened on a journey to make it two rakʿas. But careful: not every prayer is shortened. A prayer that is not shortened blocks the road if you shorten it.',
+   'Een reiziger kort het gebed in: tik op elk gebed dat op reis wordt ingekort om er twee rakʿa van te maken. Maar let op: niet elk gebed wordt ingekort. Een gebed dat niet wordt ingekort blokkeert de weg als je het toch inkort.'),
+  learn:{h:T3('قصر الصلاة','Shortening the prayer','Het gebed inkorten'),
+   ar:'فُرِضَتِ الصَّلاَةُ رَكْعَتَيْنِ، ثُمَّ هَاجَرَ النَّبِيُّ ﷺ فَفُرِضَتْ أَرْبَعًا، وَتُرِكَتْ صَلاَةُ السَّفَرِ عَلَى الأُولَى',key:'وَتُرِكَتْ صَلاَةُ السَّفَرِ عَلَى الأُولَى',
+   tr:T3('','“The prayer was first made two rakʿas. Then the Prophet ﷺ migrated, and it was made four, and the prayer of the journey was left as it first was.”','“Het gebed werd eerst opgelegd als twee rakʿa. Toen trok de Profeet ﷺ weg naar Medina, en het werd vier, en het gebed op reis bleef zoals het eerst was.”'),
+   p:T3('قصرتَ الظهر والعصر والعشاء من أربع إلى ركعتين، وتركتَ الفجر ركعتين والمغرب ثلاثًا كما هما. فالقصر للرباعية وحدها. قالت عائشة رضي الله عنها: كانت الصلاة ركعتين، ثم زيد في صلاة المقيم وبقيت صلاة المسافر على أصلها. وقال الله تعالى: «وَإِذَا ضَرَبْتُمْ فِي الْأَرْضِ فَلَيْسَ عَلَيْكُمْ جُنَاحٌ أَن تَقْصُرُوا مِنَ الصَّلَاةِ».',
+    'You shortened Dhuhr, ʿAṣr and ʿIshāʾ from four to two rakʿas, and left Fajr at two and Maghrib at three, as they are. Only the four-rakʿa prayers are shortened. ʿĀʾisha said: the prayer was two rakʿas, then it was increased for those at home, and the traveller’s prayer stayed as it first was. Allah says: “When you travel in the land, there is no blame on you for shortening the prayer” (Qur’an 4:101).',
+    'Je kortte Dhuhr, ʿAṣr en ʿIshāʾ in van vier naar twee rakʿa, en liet Fajr op twee en Maghrib op drie, zoals ze zijn. Alleen de gebeden van vier rakʿa worden ingekort. ʿĀʾisha zei: het gebed was twee rakʿa, toen werd het verlengd voor wie thuis is, en het gebed van de reiziger bleef zoals het eerst was. Allah zegt: “Wanneer jullie door het land reizen, is het geen zonde om het gebed in te korten” (Koran 4:101).'),
+   src:SRC('صحيح البخاري 3935، عن عائشة؛ القرآن 4:101','Sahih al-Bukhari 3935, narrated by ʿĀʾisha; Qur’an 4:101','Sahih al-Bukhari 3935, overgeleverd door ʿĀʾisha; Koran 4:101')}},
+ {id:'ushr',grid:[2,4],par:9,diff:2,reveal:'عشر',
+  title:T3('وآتوا حقّه يوم حصاده','Give its due on the day of harvest','Geef wat het toekomt op de dag van de oogst'),
+  cards:[{id:'nisf',scene:'i_z_nisf',at:0},{id:'cloud',scene:'i_z_cloud',at:1},{id:'p1',scene:'i_z_poor',at:2},{id:'cr',scene:'i_z_c_rain',at:3},
+   {id:'ushr',scene:'i_z_ushr',at:4},{id:'cn',scene:'i_z_c_nadh',at:5},{id:'well',scene:'i_z_well',at:6},{id:'p2',scene:'i_z_poor',at:7}],
+  goal:{scene:{p1:'i_z_poorOn',p2:'i_z_poorOn'}},keep:['cloud','cr','ushr','p1','well','cn','nisf','p2'],
+  sol:[['move','cloud',0],['move','cr',1],['move','ushr',2],['move','p1',3],['move','well',4],['tap','cr'],['tap','cn']],
+  hint:T3('في كل صفّ: الماء، ثم الزرع، ثم نصيب الزكاة، ثم الأسرة الفقيرة. الزرع الذي يسقيه المطر زكاته العشر، والذي يُسقى من البئر بالبعير زكاته نصف العشر. وانقر على الزرع حين ينضج لتحصده.',
+   'In each row: the water, then the field, then the zakat share, then the poor family. A field watered by the rain gives a tenth; a field watered from the well by a camel gives half a tenth. Tap each field when it is ripe to harvest it.',
+   'In elke rij: het water, dan het veld, dan het zakat-deel, dan het arme gezin. Een veld dat de regen water geeft, geeft een tiende; een veld dat water krijgt uit de put met een kameel, geeft een halve tiende. Tik op elk veld als het rijp is om het te oogsten.'),
+  learn:{h:T3('زكاة الزروع','The zakat of crops','De zakat van gewassen'),
+   ar:'فِيمَا سَقَتِ السَّمَاءُ وَالْعُيُونُ أَوْ كَانَ عَثَرِيًّا الْعُشْرُ، وَمَا سُقِيَ بِالنَّضْحِ نِصْفُ الْعُشْرِ',key:'الْعُشْرُ · نِصْفُ الْعُشْرِ',
+   tr:T3('','“On what is watered by the sky, by springs, or by its own roots: a tenth. On what is watered by drawing water: half a tenth.”','“Op wat water krijgt van de hemel, van bronnen, of door zijn eigen wortels: een tiende. Op wat water krijgt doordat het wordt opgehaald: een halve tiende.”'),
+   p:T3('حصدتَ الزرعين في يوم الحصاد، وأخرجتَ من زرع المطر العشر، ومن زرع البئر نصف العشر. فالذي سقاه الله بالمطر بلا تعب زكاته أكثر، والذي تعب صاحبه في سقيه بالبعير والدلو زكاته أقلّ. وهذا من عدل الشريعة. وقال الله تعالى: «كُلُوا مِن ثَمَرِهِ إِذَا أَثْمَرَ وَآتُوا حَقَّهُ يَوْمَ حَصَادِهِ».',
+    'You harvested both fields on harvest day, gave a tenth from the rain-watered field and half a tenth from the well-watered field. The field Allah watered with rain at no cost gives more; the field its owner worked hard to water with a camel and bucket gives less. That is the fairness of the law. Allah says: “Eat of its fruit when it bears fruit, and give its due on the day of its harvest” (Qur’an 6:141).',
+    'Je oogstte beide velden op de oogstdag, en gaf een tiende van het regenveld en een halve tiende van het putveld. Het veld dat Allah zonder moeite met regen water gaf, geeft meer; het veld dat de eigenaar met kameel en emmer moeizaam water gaf, geeft minder. Dat is de rechtvaardigheid van de wet. Allah zegt: “Eet van de vruchten als ze vrucht dragen, en geef wat het toekomt op de dag van de oogst” (Koran 6:141).'),
+   src:SRC('صحيح البخاري 1483، عن ابن عمر؛ القرآن 6:141','Sahih al-Bukhari 1483, narrated by Ibn ʿUmar; Qur’an 6:141','Sahih al-Bukhari 1483, overgeleverd door Ibn ʿUmar; Koran 6:141')}}
  ]});
 })();

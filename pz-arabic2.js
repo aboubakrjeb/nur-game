@@ -108,6 +108,90 @@ S.a_tmtray={label:T3('حرفا تاء مربوطة','Two tāʾ marbūṭa letter
  peels:[0,1].map(i=>({x:56+i*100,y:96,w:88,h:108,make:'a_tm'+i}))};
 [0,1].forEach(i=>{S['a_tm'+i]={label:T3('تاء مربوطة','Tāʾ marbūṭa','Tāʾ marbūṭa'),art:`<rect width="300" height="300" fill="#f6ecd2"/>${AR(150,220,200,'ة',INK,'text-anchor="middle"')}`}});
 
+/* =====================================================================
+   11 · One, two, many: كِتَاب · كِتَابَانِ · كُتُب
+   ===================================================================== */
+NurPZ.kinds({k_n1:'#e2ac46',k_n2:'#e2ac46',k_n3:'#e2ac46',k_nx:'#e2ac46'});
+const book=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-24" y="-34" width="48" height="68" rx="4" fill="${c}" stroke="#2a1d14" stroke-width="2.5"/><rect x="-18" y="-34" width="4" height="68" fill="#00000033"/><rect x="-8" y="-14" width="24" height="12" rx="2" fill="#f6ecd2"/></g>`;
+const shelf=`<rect width="300" height="300" fill="url(#pzwall)"/><rect y="226" width="300" height="74" fill="#8a5a30"/>`;
+const NPIC={n1:{k:'k_n1',lab:T3('كتاب واحد','One book','Eén boek'),art:shelf+book(150,190,'#147a72',1.4)},
+ n2:{k:'k_n2',lab:T3('كتابان','Two books','Twee boeken'),art:shelf+book(110,190,'#147a72',1.3)+book(190,190,'#b8542e',1.3)},
+ n3:{k:'k_n3',lab:T3('كتب كثيرة','Many books','Veel boeken'),art:shelf+['#147a72','#b8542e','#1d3f86','#7a2a4a','#c9a040','#3f7a3a'].map((c,i)=>book(50+i*40,190,c,1)).join('')+['#1d3f86','#c9a040','#147a72','#b8542e'].map((c,i)=>book(90+i*40,110,c,.9)).join('')}};
+for(const [n,p] of Object.entries(NPIC))S['a_np_'+n]=pk(p.k,p.art,p.lab);
+const NW={kitab:{k:'k_n1',w:'كِتَاب',t:'kitāb · one book'},kitaban:{k:'k_n2',w:'كِتَابَانِ',t:'kitābāni · two books'},kutub:{k:'k_n3',w:'كُتُب',t:'kutub · books'},kitabun:{k:'k_nx',w:'كِتَابُون',t:'kitābūn ?'}};
+for(const [n,o] of Object.entries(NW)){const ps=[{e:'t',at:150,k:o.k}];
+ S['a_nw_'+n]={label:T3(o.w,o.t,o.t),art:card(o.w,o.t,0),ports:ps,power:[{k:o.k,to:'a_nw_'+n+'On'}]};S['a_nw_'+n+'On']={label:T3(o.w,o.t,o.t),art:card(o.w,o.t,1),ports:ps}}
+S.a_nw_kitab.accept={a_ani:'a_nw_kitaban'};
+S.a_anitray={label:T3('ـانِ: علامة المثنّى','-āni: the sign of two','-āni: het teken van twee'),art:(c,x)=>`<rect width="300" height="300" fill="url(#pzwood)"/><rect x="30" y="70" width="240" height="160" rx="14" fill="#3b2418" stroke="#c9973f" stroke-width="3"/>${(x.peeled||{}).a_ani?`<rect x="90" y="90" width="120" height="120" rx="10" fill="#2a160c"/>`:`<rect x="90" y="90" width="120" height="120" rx="10" fill="#f6ecd2"/>${AR(150,176,64,'ـَانِ',INK,'text-anchor="middle"')}`}${AR(150,52,22,'المُثَنَّى','#f6e7b8','text-anchor="middle"')}${lat(150,268,18,'two of a thing','#f6e7b8')}`,
+ peels:[{x:86,y:86,w:128,h:128,make:'a_ani'}]};
+S.a_ani={label:T3('ـانِ','-āni','-āni'),art:`<rect width="300" height="300" fill="#f6ecd2"/>${AR(150,190,120,'ـَانِ',INK,'text-anchor="middle"')}`};
+
+/* =====================================================================
+   12 · A verbal sentence, right to left: قَرَأَ الوَلَدُ القُرْآنَ
+   The doer takes ḍamma, the thing done takes fatḥa; the wrong endings are there to be left out.
+   ===================================================================== */
+const wtile=(w,t,role)=>`${paper(0)}${AR(150,170,64,w,INK,'text-anchor="middle"')}${lat(150,238,20,t)}${role?lat(150,270,15,role,'#9a7a4a'):''}`;
+S.a_s_v={label:T3('قَرَأَ','qaraʾa · he read','qaraʾa · hij las'),art:wtile('قَرَأَ','qaraʾa','he read')};
+S.a_s_s={label:T3('الوَلَدُ','al-waladu · the boy','al-waladu · de jongen'),art:wtile('الوَلَدُ','al-waladu','the boy')};
+S.a_s_o={label:T3('القُرْآنَ','al-qurʾāna · the Qur’an','al-qurʾāna · de Koran'),art:wtile('القُرْآنَ','al-qurʾāna','the Qur’an')};
+S.a_s_sx={label:T3('الوَلَدَ','al-walada · the boy','al-walada · de jongen'),art:wtile('الوَلَدَ','al-walada','the boy')};
+S.a_s_ox={label:T3('القُرْآنُ','al-qurʾānu · the Qur’an','al-qurʾānu · de Koran'),art:wtile('القُرْآنُ','al-qurʾānu','the Qur’an')};
+const readArt=on=>`<rect width="300" height="300" fill="${on?'#f6e0a0':'url(#pzwall)'}"/>${on?glow(150,150,150,.6):''}<rect y="250" width="300" height="50" fill="#cdb98f"/>${person(150,250,1.5,'#1d3f86',{mood:on?'glad':''})}<path d="M110,196l40,-14l40,14v26l-40,-14l-40,14Z" fill="#147a72" stroke="#0b4a44" stroke-width="2"/><path d="M150,182V208" stroke="#e2ac46" stroke-width="2"/>${on?AR(150,60,28,'قَرَأَ الوَلَدُ القُرْآنَ','#5a3a10','text-anchor="middle"'):''}`;
+S.a_s_pic={label:T3('ولد يقرأ القرآن','A boy reading the Qur’an','Een jongen die de Koran leest'),art:readArt(0)};
+S.a_s_picOn={label:T3('قرأ الولدُ القرآنَ','The boy read the Qur’an','De jongen las de Koran'),art:readArt(1)};
+
+/* =====================================================================
+   13 · Near and far, boy and girl: هٰذَا · هٰذِهِ · ذٰلِكَ · تِلْكَ
+   ===================================================================== */
+NurPZ.kinds({k_hadha:'#e2ac46',k_hadhihi:'#e2ac46',k_dhalika:'#e2ac46',k_tilka:'#e2ac46'});
+const yard=`<rect width="300" height="300" fill="url(#pzday)"/><path d="M0,170C80,150 220,160 300,150V300H0Z" fill="#8ab04a"/><path d="M0,200C100,190 200,196 300,190V300H0Z" fill="#9ac05a"/><path d="M40,300L150,170L260,300" fill="#d8c39a" opacity=".6"/>`;
+const girl=(x,y,s)=>woman(x,y,s,'#b8542e','glad');
+const DPIC={hadha:{k:'k_hadha',lab:T3('ولد قريب','A boy close by','Een jongen dichtbij'),art:yard+person(150,280,1.9,'#1d3f86',{mood:'glad'})},
+ hadhihi:{k:'k_hadhihi',lab:T3('بنت قريبة','A girl close by','Een meisje dichtbij'),art:yard+girl(150,280,1.9)},
+ dhalika:{k:'k_dhalika',lab:T3('ولد بعيد','A boy far away','Een jongen ver weg'),art:yard+person(170,178,.55,'#1d3f86')+`<path d="M60,270L150,200" stroke="#5a3a10" stroke-width="3" stroke-dasharray="4 6"/>`},
+ tilka:{k:'k_tilka',lab:T3('بنت بعيدة','A girl far away','Een meisje ver weg'),art:yard+girl(170,178,.55)+`<path d="M60,270L150,200" stroke="#5a3a10" stroke-width="3" stroke-dasharray="4 6"/>`}};
+for(const [n,p] of Object.entries(DPIC))S['a_dp_'+n]=pk(p.k,p.art,p.lab);
+const DW={hadha:{w:'هٰذَا',t:'hādhā · this (he)'},hadhihi:{w:'هٰذِهِ',t:'hādhihi · this (she)'},dhalika:{w:'ذٰلِكَ',t:'dhālika · that (he)'},tilka:{w:'تِلْكَ',t:'tilka · that (she)'}};
+for(const [n,o] of Object.entries(DW)){const k=DPIC[n].k,ps=[{e:'t',at:150,k}];
+ S['a_dw_'+n]={label:T3(o.w,o.t,o.t),art:card(o.w,o.t,0),ports:ps,power:[{k,to:'a_dw_'+n+'On'}]};S['a_dw_'+n+'On']={label:T3(o.w,o.t,o.t),art:card(o.w,o.t,1),ports:ps}}
+
+/* =====================================================================
+   14 · Where is the cat? فِي · عَلَى · تَحْتَ
+   Tap a picture to move the cat; it lights when it matches the sentence above it.
+   ===================================================================== */
+NurPZ.kinds({k_fi:'#e2ac46',k_ala:'#e2ac46',k_taht:'#e2ac46'});
+const PRE={fi:{w:'القِطَّةُ فِي الصُّنْدُوقِ',t:'the cat is in the box',k:'k_fi'},ala:{w:'القِطَّةُ عَلَى الصُّنْدُوقِ',t:'the cat is on the box',k:'k_ala'},taht:{w:'القِطَّةُ تَحْتَ الطَّاوِلَةِ',t:'the cat is under the table',k:'k_taht'}};
+for(const [n,o] of Object.entries(PRE))S['a_ps_'+n]={label:T3(o.w,o.t,o.t),src:[o.k],ports:[{e:'b',at:150,k:o.k}],art:`${paper(0)}${AR(150,150,30,o.w,INK,'text-anchor="middle"')}${lat(150,210,18,o.t)}<path d="M150,276V300" stroke="#e2ac46" stroke-width="5" stroke-linecap="round"/>`};
+const cat=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-16" rx="26" ry="16" fill="#e08a3a"/><circle cx="24" cy="-34" r="13" fill="#e08a3a"/><path d="M16,-44l3,-12l7,9M28,-45l6,-11l3,12" fill="#e08a3a"/><circle cx="28" cy="-36" r="2" fill="#2a1d14"/><path d="M-26,-16C-44,-20 -44,-40 -34,-44" stroke="#e08a3a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-14,-4v6M12,-4v6" stroke="#c06a2a" stroke-width="6"/></g>`;
+const POS=['jamb','fi','ala','taht'];
+const posArt=(p,on)=>`<rect width="300" height="300" fill="${on?'#f6e0a0':'url(#pzwall)'}"/>${on?glow(150,170,150,.6):''}<rect y="250" width="300" height="50" fill="#cdb98f"/>${plug(on,'#e2ac46')}
+ <rect x="30" y="140" width="90" height="12" fill="#8a5a30"/><path d="M38,152V250M112,152V250" stroke="#6a4420" stroke-width="7"/>
+ ${p==='fi'?cat(206,214,.9):''}<path d="M150,170H264V250H150Z" fill="#c9a467" stroke="#7a5a2a" stroke-width="3"/><path d="M150,170l14,-16H278l-14,16" fill="#b8944f" stroke="#7a5a2a" stroke-width="3"/>${p==='fi'?`<path d="M150,170H264V196H150Z" fill="#c9a467"/>`:''}
+ ${p==='ala'?cat(206,172,1):p==='taht'?cat(78,250,.9):p==='jamb'?cat(130,250,.7):''}
+ ${AR(150,62,24,{jamb:'بِجَانِبِ',fi:'فِي',ala:'عَلَى',taht:'تَحْتَ'}[p],on?'#5a3a10':'#7a6a5a','text-anchor="middle"')}`;
+POS.forEach((p,i)=>{const nx=POS[(i+1)%4],ps=p==='jamb'?[]:[{e:'t',at:150,k:'k_'+p}];
+ S['a_pc_'+p]={label:T3('أين القطّة؟','Where is the cat?','Waar is de kat?'),art:(c,x)=>posArt(p,x.on),ports:ps,tap:[{x:150,y:200,r:120,set:'a_pc_'+nx}]}});
+
+/* =====================================================================
+   15 · Question words: مَنْ · مَا · أَيْنَ · مَتَى
+   Each question shows its answer; only the right question word fits the gap.
+   ===================================================================== */
+const QW={man:{w:'مَنْ',t:'man · who'},ma:{w:'مَا',t:'mā · what'},ayna:{w:'أَيْنَ',t:'ayna · where'},mata:{w:'مَتَى',t:'matā · when'}};
+const QQ={
+ ma:{q:'هٰذَا؟',a:'هٰذَا كِتَابٌ',t:'… is this? This is a book.',pic:book(52,100,'#147a72',.9)},
+ man:{q:'هٰذَا؟',a:'هٰذَا أَبِي',t:'… is this? This is my father.',pic:person(52,140,.8,'#147a72')},
+ ayna:{q:'القِطَّةُ؟',a:'تَحْتَ الطَّاوِلَةِ',t:'… is the cat? Under the table.',pic:`<rect x="14" y="84" width="76" height="8" fill="#8a5a30"/><path d="M20,92V140M84,92V140" stroke="#6a4420" stroke-width="5"/>${cat(48,140,.5)}`},
+ mata:{q:'تَنَامُ؟',a:'فِي اللَّيْلِ',t:'… do you sleep? At night.',pic:`<circle cx="52" cy="100" r="38" fill="#1d2a50"/><path d="M60,74a26,26 0 1 0 0,52a34,34 0 0 1 0,-52Z" fill="#fff1c4"/>`}};
+const qArt=(n,on)=>{const o=QQ[n];return `${paper(on)}${o.pic}${on?'':`<rect x="196" y="60" width="84" height="54" rx="8" fill="#fff6dc" stroke="#b8542e" stroke-width="3" stroke-dasharray="7 5"/>`}
+ ${on?AR(238,104,46,QW[n].w,'#147a72','text-anchor="middle"'):''}${AR(142,104,34,o.q,INK,'text-anchor="middle"')}
+ <path d="M30,150H270" stroke="#c9a467" stroke-width="2"/>${AR(150,206,34,'— '+o.a,'#5a3a10','text-anchor="middle"')}${lat(150,262,15,o.t)}`};
+for(const n in QQ){S['a_qq_'+n]={label:T3('سؤال ينقصه حرف الاستفهام','A question missing its question word','Een vraag zonder vraagwoord'),art:qArt(n,0),accept:{['a_qw_'+n]:'a_qq_'+n+'On'}};
+ S['a_qq_'+n+'On']={label:T3(QW[n].w+' '+QQ[n].q,QW[n].t,QW[n].t),art:qArt(n,1)}}
+const QORD=['man','ma','ayna','mata'];
+S.a_qtray={label:T3('كلمات السؤال','The question words','De vraagwoorden'),art:(c,x)=>`<rect width="300" height="300" fill="url(#pzwood)"/>${AR(150,44,22,'أَدَوَاتُ الاسْتِفْهَام','#f6e7b8','text-anchor="middle"')}${QORD.map((n,i)=>{const X=20+(i%2)*140,Y=64+Math.floor(i/2)*112;return (x.peeled||{})['a_qw_'+n]?`<rect x="${X}" y="${Y}" width="120" height="96" rx="10" fill="#2a160c"/>`:`<rect x="${X}" y="${Y}" width="120" height="96" rx="10" fill="#f6ecd2"/>${AR(X+60,Y+62,42,QW[n].w,INK,'text-anchor="middle"')}${lat(X+60,Y+88,13,QW[n].t.split(' · ')[1])}`}).join('')}`,
+ peels:QORD.map((n,i)=>({x:20+(i%2)*140,y:64+Math.floor(i/2)*112,w:120,h:96,make:'a_qw_'+n}))};
+for(const n of QORD)S['a_qw_'+n]={label:T3(QW[n].w,QW[n].t,QW[n].t),art:`<rect width="300" height="300" fill="#f6ecd2"/>${AR(150,190,110,QW[n].w,INK,'text-anchor="middle"')}`};
+
 NurPZ.scenes(S);
 NurPZ.add({id:'arabic-vowels',subject:'arabic',start:5,
  title:T3('أصوات الحروف','The sounds of the letters','De klanken van de letters'),
@@ -183,6 +267,78 @@ NurPZ.add({id:'arabic-vowels',subject:'arabic',start:5,
    p:T3('رأيتَ من وراء كل باب، ثم كتبتَ الكلمة التي تناسبه: زدتَ التاء المربوطة «ة» على «مُعَلِّم» فصارت «مُعَلِّمَة»، وعلى «طَالِب» فصارت «طَالِبَة». فالتاء المربوطة أشهر علامة للمؤنّث في العربية، وقبلها فتحة دائمًا. وتُنطق هاءً إذا وقفتَ عليها، وتاءً إذا وصلتَ الكلام: «مُعَلِّمَةُ القُرْآنِ».',
     'You saw who was behind each door, then wrote the word that fits: you added tāʾ marbūṭa (ة) to muʿallim to make muʿallima, and to ṭālib to make ṭāliba. Tāʾ marbūṭa is the most common sign of the feminine in Arabic, and the letter before it always has a fatḥa. When you stop on it, it sounds like h; when the speech goes on, it sounds like t: muʿallimatu l-qurʾān, the woman who teaches the Qur’an.',
     'Je zag wie er achter elke deur was en schreef het woord dat past: je voegde tāʾ marbūṭa (ة) toe aan muʿallim en kreeg muʿallima, en aan ṭālib en kreeg ṭāliba. Tāʾ marbūṭa is het bekendste teken van het vrouwelijke in het Arabisch, en de letter ervoor heeft altijd een fatḥa. Als je erop stopt klinkt hij als h; als je doorpraat klinkt hij als t: muʿallimatu l-qurʾān, de lerares van de Koran.'),
-   src:SRC('قواعد الإملاء والنحو العربي','The rules of Arabic spelling and grammar','De regels van Arabische spelling en grammatica')}}
+   src:SRC('قواعد الإملاء والنحو العربي','The rules of Arabic spelling and grammar','De regels van Arabische spelling en grammatica')}},
+{id:'muthanna',grid:[2,4],par:3,diff:1,reveal:'كتب',
+  title:T3('واحد، اثنان، كثير','One, two, many','Eén, twee, veel'),
+  cards:[{id:'n1',scene:'a_np_n1',at:0},{id:'n2',scene:'a_np_n2',at:1},{id:'n3',scene:'a_np_n3',at:2},{id:'tray',scene:'a_anitray',at:3},
+   {id:'kutub',scene:'a_nw_kutub',at:4},{id:'w1',scene:'a_nw_kitab',at:5},{id:'w2',scene:'a_nw_kitab',at:6},{id:'bad',scene:'a_nw_kitabun',at:7}],
+  goal:{powered:['w1','w2','kutub']},keep:['n1','n2','n3','w1','w2','kutub'],
+  sol:[['move','kutub',6],['peel','tray','a_ani','w1']],
+  hint:T3('ضع تحت كل صورة الكلمة التي تعدّ ما فيها. للكتابين: خذ «ـانِ» من الصينية وألصقها بكلمة «كِتَاب». وللكتب الكثيرة جمعٌ له شكل آخر، فـ«كِتَابُون» ليست كلمة عربية.',
+   'Put the word that counts what is in each picture under it. For two books, take -āni from the tray and stick it onto kitāb. Many books have a plural with a shape of its own: kitābūn is not an Arabic word.',
+   'Zet onder elke afbeelding het woord dat telt wat erin staat. Voor twee boeken: neem -āni van het blad en plak het aan kitāb. Veel boeken hebben een meervoud met een eigen vorm: kitābūn is geen Arabisch woord.'),
+  learn:{h:T3('المفرد والمثنّى والجمع','Singular, dual and plural','Enkelvoud, tweevoud en meervoud'),ar:'كِتَاب · كِتَابَانِ · كُتُب',key:'كِتَابَانِ',
+   tr:T3('','kitāb (one book) · kitābāni (two books) · kutub (books)','kitāb (één boek) · kitābāni (twee boeken) · kutub (boeken)'),
+   p:T3('في العربية ثلاثة أعداد لا اثنان: المفرد لواحد، والمثنّى لاثنين، والجمع لثلاثة فأكثر. صنعتَ المثنّى بزيادة «ـانِ» على المفرد: كِتَاب ← كِتَابَانِ. أمّا الجمع فكثيرًا ما يغيّر شكل الكلمة من داخلها: كِتَاب ← كُتُب، ويسمّى جمع التكسير، لأن الكلمة «تتكسّر» ويتغيّر بناؤها.',
+    'Arabic has three numbers, not two: singular for one, dual for two, plural for three or more. You made the dual by adding -āni to the singular: kitāb → kitābāni. The plural often changes the word from the inside: kitāb → kutub. It is called the “broken plural”, because the word is broken open and rebuilt.',
+    'Het Arabisch heeft drie getallen, niet twee: enkelvoud voor één, tweevoud voor twee, meervoud voor drie of meer. Je maakte het tweevoud door -āni aan het enkelvoud toe te voegen: kitāb → kitābāni. Het meervoud verandert het woord vaak van binnenuit: kitāb → kutub. Dat heet het “gebroken meervoud”, omdat het woord wordt opengebroken en opnieuw gebouwd.'),
+   src:SRC('قواعد النحو العربي: العدد','Arabic grammar: number','Arabische grammatica: getal')}},
+ {id:'jumla',grid:[2,3],par:3,diff:2,reveal:'جملة',
+  title:T3('قَرَأَ الوَلَدُ القُرْآنَ','The boy read the Qur’an','De jongen las de Koran'),
+  cards:[{id:'s',scene:'a_s_s',at:0},{id:'ox',scene:'a_s_ox',at:1},{id:'v',scene:'a_s_v',at:2},{id:'o',scene:'a_s_o',at:3},{id:'pic',scene:'a_s_pic',at:4},{id:'sx',scene:'a_s_sx',at:5}],
+  goal:{seq:['v','s','o']},keep:['v','s','o','pic'],onSolve:{pic:'a_s_picOn'},
+  sol:[['move','o',0],['move','s',1]],
+  hint:T3('اكتب الجملة في صفّ واحد من اليمين: الفعل أوّلًا، ثم من فعل، ثم ما وقع عليه الفعل. ومن فعل الفعل آخره ضمّة، وما وقع عليه الفعل آخره فتحة. اترك الكلمتين اللتين حركتهما خطأ.',
+   'Write the sentence in one row, starting on the right: the verb first, then who did it, then what it was done to. The one who did it ends in ḍamma (-u), and what it was done to ends in fatḥa (-a). Leave out the two words with the wrong ending.',
+   'Schrijf de zin in één rij, rechts beginnend: eerst het werkwoord, dan wie het deed, dan waarop het gedaan werd. Wie het deed eindigt op ḍamma (-u), en waarop het gedaan werd eindigt op fatḥa (-a). Laat de twee woorden met de verkeerde uitgang weg.'),
+  learn:{h:T3('الجملة الفعلية','The verbal sentence','De werkwoordszin'),ar:'قَرَأَ ← الوَلَدُ ← القُرْآنَ',key:'قَرَأَ الوَلَدُ القُرْآنَ',
+   tr:T3('','qaraʾa l-waladu l-qurʾāna: the boy read the Qur’an','qaraʾa l-waladu l-qurʾāna: de jongen las de Koran'),
+   p:T3('رتّبتَ الجملة الفعلية: فعل، ثم فاعل، ثم مفعول به. الفاعل «الوَلَدُ» مرفوع وعلامته الضمّة، والمفعول به «القُرْآنَ» منصوب وعلامته الفتحة. والحركة في آخر الكلمة هي التي تقول من فعل ماذا، ولذلك تركتَ «الوَلَدَ» و«القُرْآنُ»: لو قلتهما لانقلب المعنى.',
+    'You put the verbal sentence in order: verb, then doer (fāʿil), then object (mafʿūl bihi). The doer al-waladu takes ḍamma; the object al-qurʾāna takes fatḥa. The vowel at the end of the word tells who did what to whom. That is why you left out al-walada and al-qurʾānu: with them the meaning would turn upside down.',
+    'Je zette de werkwoordszin op volgorde: werkwoord, dan wie het doet (fāʿil), dan het lijdend voorwerp (mafʿūl bihi). Wie het doet, al-waladu, krijgt ḍamma; het voorwerp, al-qurʾāna, krijgt fatḥa. De klinker aan het eind van het woord zegt wie wat met wie deed. Daarom liet je al-walada en al-qurʾānu weg: daarmee zou de betekenis omkeren.'),
+   src:SRC('قواعد النحو العربي: الفاعل والمفعول به','Arabic grammar: the doer and the object','Arabische grammatica: onderwerp en lijdend voorwerp')}},
+ {id:'ishara',grid:[2,4],par:3,diff:1,reveal:'هذا',
+  title:T3('قريب أم بعيد؟','Near or far?','Dichtbij of ver weg?'),
+  cards:[{id:'p1',scene:'a_dp_hadha',at:0},{id:'p2',scene:'a_dp_tilka',at:1},{id:'p3',scene:'a_dp_hadhihi',at:2},{id:'p4',scene:'a_dp_dhalika',at:3},
+   {id:'w2',scene:'a_dw_tilka',at:4},{id:'w1',scene:'a_dw_hadha',at:5},{id:'w4',scene:'a_dw_dhalika',at:6},{id:'w3',scene:'a_dw_hadhihi',at:7}],
+  goal:{powered:['w1','w2','w3','w4']},keep:['p1','p2','p3','p4','w1','w2','w3','w4'],
+  sol:[['move','w1',4],['move','w3',6]],
+  hint:T3('ضع تحت كل صورة اسم الإشارة المناسب: «هٰذَا» للولد القريب، و«هٰذِهِ» للبنت القريبة، و«ذٰلِكَ» للولد البعيد، و«تِلْكَ» للبنت البعيدة.',
+   'Put the right pointing word under each picture: hādhā for the boy close by, hādhihi for the girl close by, dhālika for the boy far away, tilka for the girl far away.',
+   'Zet het juiste aanwijzende woord onder elke afbeelding: hādhā voor de jongen dichtbij, hādhihi voor het meisje dichtbij, dhālika voor de jongen ver weg, tilka voor het meisje ver weg.'),
+  learn:{h:T3('أسماء الإشارة','Pointing words','Aanwijzende woorden'),ar:'هٰذَا · هٰذِهِ · ذٰلِكَ · تِلْكَ',key:'هٰذَا · ذٰلِكَ',
+   tr:T3('','hādhā (this, he) · hādhihi (this, she) · dhālika (that, he) · tilka (that, she)','hādhā (deze, hij) · hādhihi (deze, zij) · dhālika (die, hij) · tilka (die, zij)'),
+   p:T3('اسم الإشارة يتغيّر بأمرين: القرب والبعد، والتذكير والتأنيث. للقريب «هٰذَا» و«هٰذِهِ»، وللبعيد «ذٰلِكَ» و«تِلْكَ». وفي أول سورة البقرة: «ذٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ»، فأشار إلى القرآن بإشارة البعيد تعظيمًا لمنزلته.',
+    'A pointing word changes with two things: near or far, and he or she. For near: hādhā and hādhihi. For far: dhālika and tilka. At the start of Sūrat al-Baqara: “Dhālika l-kitābu, that is the Book, there is no doubt in it” (2:2). It points to the Qur’an with the word for far, to show how high its rank is.',
+    'Een aanwijzend woord verandert met twee dingen: dichtbij of ver, en hij of zij. Voor dichtbij: hādhā en hādhihi. Voor ver: dhālika en tilka. Aan het begin van Sūrat al-Baqara: “Dhālika l-kitābu, dat is het Boek, er is geen twijfel in” (2:2). Het wijst naar de Koran met het woord voor ver, om te tonen hoe hoog zijn rang is.'),
+   src:SRC('قواعد النحو العربي: أسماء الإشارة؛ القرآن 2:2','Arabic grammar: pointing words; Qur’an 2:2','Arabische grammatica: aanwijzende woorden; Koran 2:2')}},
+ {id:'jarr',grid:[2,3],par:7,diff:1,reveal:'في',
+  title:T3('أين القطّة؟','Where is the cat?','Waar is de kat?'),
+  cards:[{id:'s1',scene:'a_ps_fi',at:0},{id:'s2',scene:'a_ps_ala',at:1},{id:'s3',scene:'a_ps_taht',at:2},{id:'c1',scene:'a_pc_jamb',at:3},{id:'c2',scene:'a_pc_jamb',at:4},{id:'c3',scene:'a_pc_jamb',at:5}],
+  goal:{powered:['c1','c2','c3']},keep:['s1','s2','s3','c1','c2','c3'],
+  sol:[['tap','c1'],['tap','c2'],['tap','c2'],['tap','c3'],['tap','c3'],['tap','c3']],
+  hint:T3('اقرأ الجملة في أعلى كل عمود، ثم انقر على الصورة تحتها لتنقل القطّة حتى تكون حيث تقول الجملة: فِي الصندوق، أو عَلَى الصندوق، أو تَحْتَ الطاولة.',
+   'Read the sentence at the top of each column, then tap the picture under it to move the cat until it is where the sentence says: fī (in) the box, ʿalā (on) the box, or taḥta (under) the table.',
+   'Lees de zin bovenaan elke kolom, en tik dan op de afbeelding eronder om de kat te verplaatsen tot ze is waar de zin zegt: fī (in) de doos, ʿalā (op) de doos, of taḥta (onder) de tafel.'),
+  learn:{h:T3('أين؟ فِي · عَلَى · تَحْتَ','Where? fī · ʿalā · taḥta','Waar? fī · ʿalā · taḥta'),ar:'القِطَّةُ فِي الصُّنْدُوقِ · عَلَى الصُّنْدُوقِ · تَحْتَ الطَّاوِلَةِ',key:'فِي · عَلَى · تَحْتَ',
+   tr:T3('','fī (in) · ʿalā (on) · taḥta (under) · bi-jānibi (next to)','fī (in) · ʿalā (op) · taḥta (onder) · bi-jānibi (naast)'),
+   p:T3('نقلتَ القطّة حتى طابقت كل جملة. «فِي» و«عَلَى» حرفا جرّ، و«تَحْتَ» ظرف مكان، وكلّها تجرّ الاسم بعدها، فتنتهي الكلمة بكسرة: الصُّنْدُوقِ، الطَّاوِلَةِ. وبدأت القطّة «بِجَانِبِ» الصندوق، أي إلى جنبه.',
+    'You moved the cat until each sentence was true. Fī and ʿalā are prepositions, and taḥta is a word of place; all of them put the noun after them into the genitive, so it ends in kasra (-i): aṣ-ṣundūqi, aṭ-ṭāwilati. The cat started bi-jānibi the box: next to it.',
+    'Je verplaatste de kat tot elke zin klopte. Fī en ʿalā zijn voorzetsels, en taḥta is een plaatswoord; ze zetten allemaal het woord erna in de genitief, dus het eindigt op kasra (-i): aṣ-ṣundūqi, aṭ-ṭāwilati. De kat begon bi-jānibi de doos: ernaast.'),
+   src:SRC('قواعد النحو العربي: حروف الجرّ والظروف','Arabic grammar: prepositions and words of place','Arabische grammatica: voorzetsels en plaatswoorden')}},
+ {id:'istifham',grid:[2,3],par:4,diff:1,reveal:'؟',
+  title:T3('مَنْ؟ مَا؟ أَيْنَ؟ مَتَى؟','Who? What? Where? When?','Wie? Wat? Waar? Wanneer?'),
+  cards:[{id:'tray',scene:'a_qtray',at:0},{id:'q1',scene:'a_qq_man',at:1},{id:'q2',scene:'a_qq_ma',at:2},{id:'q3',scene:'a_qq_ayna',at:3},{id:'q4',scene:'a_qq_mata',at:4}],
+  goal:{scene:{q1:'a_qq_manOn',q2:'a_qq_maOn',q3:'a_qq_aynaOn',q4:'a_qq_mataOn'}},keep:['q1','q2','q3','q4'],
+  sol:[['peel','tray','a_qw_man','q1'],['peel','tray','a_qw_ma','q2'],['peel','tray','a_qw_ayna','q3'],['peel','tray','a_qw_mata','q4']],
+  hint:T3('كل سؤال ينقصه أوّله، وتحته جوابه. اقرأ الجواب: إن كان شخصًا فالسؤال «مَنْ»، وإن كان شيئًا فـ«مَا»، وإن كان مكانًا فـ«أَيْنَ»، وإن كان وقتًا فـ«مَتَى». اسحب الكلمة من الصينية إلى مكانها.',
+   'Each question is missing its first word, and its answer is under it. Read the answer: if it is a person, the question is man (who); a thing, mā (what); a place, ayna (where); a time, matā (when). Drag the word from the tray into the gap.',
+   'Elke vraag mist zijn eerste woord, en het antwoord staat eronder. Lees het antwoord: is het een persoon, dan is de vraag man (wie); een ding, mā (wat); een plaats, ayna (waar); een tijd, matā (wanneer). Sleep het woord van het blad in het gat.'),
+  learn:{h:T3('أدوات الاستفهام','Question words','Vraagwoorden'),ar:'مَنْ هٰذَا؟ · مَا هٰذَا؟ · أَيْنَ القِطَّةُ؟ · مَتَى تَنَامُ؟',key:'مَنْ · مَا · أَيْنَ · مَتَى',
+   tr:T3('','man (who) · mā (what) · ayna (where) · matā (when)','man (wie) · mā (wat) · ayna (waar) · matā (wanneer)'),
+   p:T3('عرفتَ السؤال من جوابه. «مَنْ» للعاقل، و«مَا» لغير العاقل من الأشياء، و«أَيْنَ» للمكان، و«مَتَى» للزمان. ولاحظ أن «مَنْ هٰذَا؟» و«مَا هٰذَا؟» تتشابهان، والجواب وحده فرّق بينهما: «أبي» شخص، و«كتاب» شيء.',
+    'You found each question from its answer. Man is for people, mā for things, ayna for places, matā for times. Notice that man hādhā? and mā hādhā? look the same; only the answer told them apart: “my father” is a person, “a book” is a thing.',
+    'Je vond elke vraag aan de hand van het antwoord. Man is voor mensen, mā voor dingen, ayna voor plaatsen, matā voor tijden. Merk op dat man hādhā? en mā hādhā? er hetzelfde uitzien; alleen het antwoord maakte het verschil: “mijn vader” is een persoon, “een boek” is een ding.'),
+   src:SRC('قواعد النحو العربي: أدوات الاستفهام','Arabic grammar: question words','Arabische grammatica: vraagwoorden')}}
  ]});
 })();
