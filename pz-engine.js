@@ -33,6 +33,9 @@ const lang=()=>{try{const h=H();return (typeof h.L==='function'?h.L():h.L)||'en'
 const tx=o=>o==null?'':typeof o==='string'?o:(o[lang()]??o.en??'');
 const sfx=n=>{try{H().SFX&&H().SFX.play(n)}catch(e){}};
 const setg=()=>window.NUR_SETTINGS||{};
+/* game difficulty: the player's own choice, else the admin default. easy shows every hotspot and gives more stars; hard hides hotspots and edge marks and holds the hint back */
+const diffNow=()=>{const d=window.NUR_DIFF||setg().difficulty;return ['easy','normal','hard'].includes(d)?d:'normal'};
+const lvDiff=lv=>lv.diff!=null?lv.diff:(s=>s<8?0:s<9.5?1:2)((lv.par||6)+(lv.cards||[]).length/2);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let pb=null,G=null,drag=null,busy=false,resT=[];
@@ -79,6 +82,7 @@ function boardEl(){if(pb)return pb;defs();pb=document.createElement('div');pb.id
 #pboard .glint{fill:none;stroke:#fff6dc;stroke-width:1.5;opacity:0;animation:pzgl 4s ease-in-out infinite}
 @keyframes pzgl{0%,72%,100%{opacity:0}84%{opacity:.75}}
 #pboard.nog .glint{display:none}
+#pboard.nop .pt{display:none}
 #pboard.hint .glint{opacity:.9;stroke-width:3;stroke-dasharray:6 6;animation:none}
 #pboard .peelr{fill:none;stroke:#fff6dc;stroke-width:1.5;stroke-dasharray:2 6;opacity:.3}
 #pboard.hint .peelr{opacity:.9}
@@ -156,7 +160,7 @@ function render(){const b=boardEl();if(!G)return;
  const n=G.R*G.C;if(b.querySelectorAll('.slot').length!==n||b.dataset.g!==G.R+'x'+G.C){b.innerHTML='';b.dataset.g=G.R+'x'+G.C;
   for(let i=0;i<n;i++){const d=document.createElement('div');d.className='slot';d.dataset.i=i;b.appendChild(d)}}
  b.style.gridTemplate=`repeat(${G.R},1fr)/repeat(${G.C},1fr)`;b.style.aspectRatio=`${G.C}/${G.R}`;
- const st=setg();b.classList.toggle('nog',st.difficulty==='hard');if(st.difficulty==='easy')b.classList.add('hint');
+ const dn=diffNow();b.classList.toggle('nog',dn==='hard');b.classList.toggle('nop',dn==='hard');if(dn==='easy')b.classList.add('hint');
  [...b.querySelectorAll('.slot')].forEach((el,i)=>{const id=G.slots[i];el.classList.toggle('empty',!id);el.classList.remove('lifted','over');
   if(!id){el.innerHTML=REST;el.setAttribute('aria-label',tx({ar:'مكان فارغ',en:'Empty space',nl:'Lege plek'}));return}
   const e=G.eff[id],s=sc(e);el.setAttribute('aria-label',tx(s.label)||id);
@@ -171,7 +175,7 @@ function usedIds(){const lv=G.lv,g=lv.goal||{},u=new Set(lv.keep||[]);
  if(!lv.keep){(g.powered||[]).forEach(x=>u.add(x));Object.keys(g.scene||{}).forEach(x=>u.add(x));(g.seq||[]).forEach(x=>u.add(x));Object.keys(lv.onSolve||{}).forEach(x=>u.add(x));
   for(const l of G.links){u.add(l.a);u.add(l.b)}}
  return u}
-function win(){G.done=true;G.secs=(performance.now()-G.t0)/1000;const par=G.lv.par||8;G.stars=G.moves<=par?3:G.moves<=par*1.6?2:1;
+function win(){G.done=true;G.secs=(performance.now()-G.t0)/1000;const par=(G.lv.par||8)*(diffNow()==='easy'?1.5:1);G.stars=G.moves<=par?3:G.moves<=par*1.6?2:1;
  for(const [id,s] of Object.entries(G.lv.onSolve||{}))if(G.cards[id])G.cards[id].scene=s;evaluate();render();sfx('flow');
  try{H().markDone(G.i,G.secs,G.moves,G.stars)}catch(e){}
  const u=usedIds();
@@ -241,6 +245,8 @@ const NurPZ={
  add(ch){CHS.push(ch)},
  list(){return CHS.map(c=>({id:c.id,subject:c.subject,start:c.start||0,title:c.title,levels:c.levels.map(l=>({id:l.id,title:l.title,reveal:l.reveal,learn:l.learn}))}))},
  level(subj,i){return levelOf(subj,i)},
+ diff(subj,i){const x=levelOf(subj,i);return x?lvDiff(x.lv):0},
+ get difficulty(){return diffNow()},
  count,
  chapter(subj,i){const x=levelOf(subj,i);return x?x.ch:null},
  name(subj,i){const x=levelOf(subj,i);return x?tx(x.lv.title):''},
@@ -255,7 +261,7 @@ const NurPZ={
  render(){if(G){evaluate();render()}},
  wonText,
  hint(){if(!G)return '';const s=setg();if(s.hints==='off')return tx({ar:'التلميحات مُعطّلة في هذه اللعبة.',en:'Hints are turned off for this game.',nl:'Hints staan uit voor dit spel.'});
-  if(s.hints==='delay'){const left=Math.ceil((+s.hintDelay||60)-(performance.now()-G.t0)/1000);if(left>0)return tx({ar:`يظهر التلميح بعد ${left} ثانية. تأمّل اللوحات أولًا.`,en:`The hint opens in ${left} seconds. Look at the panels first.`,nl:`De hint opent over ${left} seconden. Kijk eerst goed naar de panelen.`})}
+  const wait=s.hints==='delay'?(+s.hintDelay||60):diffNow()==='hard'?90:0;if(wait){const left=Math.ceil(wait-(performance.now()-G.t0)/1000);if(left>0)return tx({ar:`يظهر التلميح بعد ${left} ثانية. تأمّل اللوحات أولًا.`,en:`The hint opens in ${left} seconds. Look at the panels first.`,nl:`De hint opent over ${left} seconden. Kijk eerst goed naar de panelen.`})}
   return tx(G.lv.hint)},
  /* tests: play one step of a written solution without pointer input.
     ['move',id,toSlot] ['drop',id,ontoId] ['zoom',id,n] ['tap',id,n] ['up',id] ['peel',id,make,toSlotOrId] */

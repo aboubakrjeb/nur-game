@@ -323,6 +323,15 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
 .toast{border-radius:var(--r-md);box-shadow:var(--shadow-2)}
 @media(prefers-reduced-motion:reduce){button,.nbtn{transition:none}}
 
+/* difficulty: per level (pips under each dot, a label on the card) and for the whole game (the switch under the grid) */
+.lvd{position:relative}
+.lvd::after{content:'';position:absolute;bottom:5px;left:50%;height:3px;width:var(--dw,4px);transform:translateX(-50%);border-radius:2px;background:radial-gradient(circle,var(--dc,#aab3d0) 1.4px,transparent 1.6px) 0 0/6px 3px repeat-x;opacity:.8}
+.lvd[data-d="0"]{--dw:4px;--dc:#7fe0c9}.lvd[data-d="1"]{--dw:10px;--dc:var(--gold)}.lvd[data-d="2"]{--dw:16px;--dc:#ff9b7a}
+.dpip{font-size:12px;justify-self:center;padding:1px 10px;border-radius:999px;border:1px solid currentColor}
+.dpip[data-d="0"]{color:var(--teal-hi)}.dpip[data-d="1"]{color:var(--gold)}.dpip[data-d="2"]{color:var(--danger)}
+.gdiff{display:grid;gap:6px;justify-items:center}.gdiff .seg{width:max-content;max-width:100%}.gdiff p{margin:0;max-width:30em;text-align:center}
+:root[data-theme=light] .lvd[data-d="0"]{--dc:#0f6a62}:root[data-theme=light] .lvd[data-d="2"]{--dc:#b4441f}
+
 /* ---------- light theme: parchment and ink instead of night; the puzzle panels keep their own colours ---------- */
 :root[data-theme=light]{color-scheme:light;
  --bg:#f5eedd;--bg-deep:#ebe0c6;--surface-1:#fffaf0;--surface-2:#efe4cb;--surface-glass:#f5eedde8;
@@ -385,6 +394,7 @@ input:hover,select:hover,textarea:hover{border-color:var(--gold)}
     <p class="lvtip small" id="lvtip"></p>
    </div>
    <button class="pri" id="begin" data-t="begin"></button>
+   <div class="gdiff"><span class="small" id="gdT"></span><div class="seg" id="gdiff" role="group"><button type="button" data-d="easy"></button><button type="button" data-d="normal"></button><button type="button" data-d="hard"></button></div><p class="small" id="gdP"></p></div>
   </div>
   <div class="ov" id="join" hidden><div class="jcard card"><h2 data-t="joinT"></h2>
    <div class="seg" id="seg"><button type="button" data-m="guest"><i data-ic="user"></i><span data-t="mGuest"></span></button><button type="button" data-m="register"><i data-ic="mail"></i><span data-t="mReg"></span></button><button type="button" data-m="login"><i data-ic="out"></i><span data-t="mLogin"></span></button></div>
@@ -658,14 +668,14 @@ function levels(){const t=T[L],cs=curSubj();if(!lvSub||!qSubs().includes(lvSub))
  g.setAttribute('aria-label',tr3('المستويات','Levels','Niveaus'));
  g.innerHTML=`<div class="lvgh" aria-hidden="true"><span></span>${[...Array(cols)].map((_,i)=>`<span>${i+1}</span>`).join('')}</div>`+qSubs().map(sub=>`<div class="lvrow${sub===cs?' cur':''}" role="row" data-sub="${sub}"><span class="lvrl" role="rowheader">${ic(SUBIC[sub])}<span>${esc(t['s_'+sub])}</span></span>`+
   [...Array(nIn(sub))].map((_,i)=>{const s=lvState(i,sub),on=sub===lvSub&&i===lvSel,now=sub===cs&&i===cur,
-   lab=`${t['s_'+sub]} · ${t.lvlShort} ${i+1} · ${lvName(sub,i)} · ${s==='lock'?t.locked:s==='done'?lvTx('done'):t.diff[LVD(i)]}`;
-   return `<button type="button" role="gridcell" class="lvd ${s}${now?' now':''}${on?' sel':''}" data-s="${sub}" data-c="${i}" tabindex="${on?0:-1}" aria-label="${esc(lab)}"${s==='lock'?' aria-disabled="true"':''}${now?' aria-current="step"':''}${on?' aria-pressed="true"':''}><i></i></button>`}).join('')+'</div>').join('');
- lvCard();$('lvtip').textContent=tr3('اضغط على نقطة لاختيار مستوى، واضغطها مرة أخرى لتلعبه. النقطة الممتلئة مستوى أكملته.','Tap a dot to choose a level, tap it again to play. A filled dot is a level you have finished.','Tik op een stip om een niveau te kiezen en nog eens om te spelen. Een gevulde stip is een niveau dat je hebt afgerond.')}
+   lab=`${t['s_'+sub]} · ${t.lvlShort} ${i+1} · ${lvName(sub,i)} · ${s==='lock'?t.locked:s==='done'?lvTx('done'):t.diff[LVD(i,sub)]}`;
+   return `<button type="button" role="gridcell" class="lvd ${s}${now?' now':''}${on?' sel':''}" data-s="${sub}" data-c="${i}" data-d="${LVD(i,sub)}" tabindex="${on?0:-1}" aria-label="${esc(lab)}"${s==='lock'?' aria-disabled="true"':''}${now?' aria-current="step"':''}${on?' aria-pressed="true"':''}><i></i></button>`}).join('')+'</div>').join('');
+ lvCard();gdDraw();$('lvtip').textContent=tr3('اضغط على نقطة لاختيار مستوى، واضغطها مرة أخرى لتلعبه. النقطة الممتلئة مستوى أكملته.','Tap a dot to choose a level, tap it again to play. A filled dot is a level you have finished.','Tik op een stip om een niveau te kiezen en nog eens om te spelen. Een gevulde stip is een niveau dat je hebt afgerond.')}
 const lvTx=k=>({done:tr3('مكتمل ✓','Completed ✓','Voltooid ✓'),now:tr3('تلعبه الآن','Playing now','Nu bezig'),prev:tr3('المستوى السابق','Previous level','Vorig niveau'),next:tr3('المستوى التالي','Next level','Volgend niveau'),play:tr3('العب','Play','Spelen'),again:tr3('العب مرة أخرى','Play again','Opnieuw spelen')})[k];
 /* the order the arrows walk through: every level of every subject shown, row by row */
 const lvSeq=()=>qSubs().flatMap(sub=>[...Array(nIn(sub))].map((_,i)=>[sub,i]));
 function lvCard(dir){const i=lvSel,sub=lvSub||curSubj(),n=nIn(sub)||NLV(),t=T[L],s=lvState(i,sub),gr=gateReason(i),nm=lvName(sub,i),el=$('lvinfo'),now=sub===curSubj()&&i===cur;
- el.innerHTML=`<span class="k">${esc(t['s_'+sub])} · ${esc(tr3(`المستوى ${i+1} من ${n}`,`Level ${i+1} of ${n}`,`Niveau ${i+1} van ${n}`))} · ${esc(t.diff[LVD(i)])}</span><b>${esc(nm)}</b><span class="s ${s}">${s==='lock'?'🔒 '+esc(t.locked+' · '+t[gr]):s==='done'?esc(lvTx('done')):now?esc(lvTx('now')):'&nbsp;'}</span>`;
+ el.innerHTML=`<span class="k">${esc(t['s_'+sub])} · ${esc(tr3(`المستوى ${i+1} من ${n}`,`Level ${i+1} of ${n}`,`Niveau ${i+1} van ${n}`))}</span><span class="dpip" data-d="${LVD(i,sub)}">${esc(t.diff[LVD(i,sub)])}</span><b>${esc(nm)}</b><span class="s ${s}">${s==='lock'?'🔒 '+esc(t.locked+' · '+t[gr]):s==='done'?esc(lvTx('done')):now?esc(lvTx('now')):'&nbsp;'}</span>`;
  if(dir){el.style.setProperty('--dir',dir);el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide')}
  const q=lvSeq(),k=q.findIndex(([a,b])=>a===sub&&b===i),[a,b2]=document.querySelectorAll('#lvnav .lvarr');a.disabled=k<=0;b2.disabled=k>=q.length-1;a.setAttribute('aria-label',lvTx('prev'));b2.setAttribute('aria-label',lvTx('next'));
  const bg=$('begin');bg.disabled=!!gr;bg.textContent=s==='done'?lvTx('again'):now&&!gr?t.begin:`${lvTx('play')} · ${t.lvlShort} ${i+1}`}
@@ -712,6 +722,17 @@ addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;
 addEventListener('pointercancel',()=>{if(drag){drag.g?.remove();if(drag.peel)drag.c.peeled=0;drag=null;render()}});
 board.addEventListener('click',e=>{const b=e.target.closest('.out');if(!b||busy||st.done)return;const i=+b.dataset.i,c=st.cards[st.slots[i]];zoom(i,c,SC[c.scene].up,150,150,-1)});
 
+/* game difficulty, chosen by the player; the admin's setting is the default until they choose */
+const gdGet=()=>{let d=null;try{d=localStorage.getItem('nur-diff')}catch(e){}return ['easy','normal','hard'].includes(d)?d:null};
+function gdDraw(){const cur=gdGet()||window.NUR_SETTINGS?.difficulty||'normal';window.NUR_DIFF=gdGet()||undefined;
+ const nm={easy:tr3('سهل','Easy','Makkelijk'),normal:tr3('عادي','Normal','Normaal'),hard:tr3('صعب','Hard','Moeilijk')};
+ $('gdT').textContent=tr3('صعوبة اللعبة','Game difficulty','Moeilijkheid van het spel');
+ document.querySelectorAll('#gdiff button').forEach(b=>{b.textContent=nm[b.dataset.d];const on=b.dataset.d===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ $('gdP').textContent={easy:tr3('تظهر أماكن النقر دائمًا، والتلميح متاح فورًا، والنجوم أسهل.','Every tap spot glows, hints are open straight away, and stars come easier.','Elke tikplek licht op, hints zijn meteen open en sterren komen makkelijker.'),
+  normal:tr3('تلمع أماكن النقر أحيانًا، وعلامات الحواف ظاهرة.','Tap spots glint now and then, and the edge marks show.','Tikplekken glinsteren af en toe en de randtekens zijn zichtbaar.'),
+  hard:tr3('لا لمعان ولا علامات على الحواف، والتلميح بعد 90 ثانية.','No glints, no edge marks, and the hint opens after 90 seconds.','Geen glinstering, geen randtekens, en de hint opent na 90 seconden.')}[cur]}
+$('gdiff').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('nur-diff',b.dataset.d)}catch(x){}SFX.play('ui');gdDraw();window.NurPZ?.render()};
+addEventListener('nur-settings',()=>{gdDraw()});
 $('begin').onclick=()=>lvPlay(lvSel<0?Math.max(0,allowedMax()):lvSel);
 $('lv').onclick=e=>{const b=e.target.closest('.lvd');if(!b)return;const i=+b.dataset.c,sub=b.dataset.s;if(i===lvSel&&sub===lvSub)lvPlay(i,sub);else lvPick(i,false,sub)};
 $('lv').onkeydown=e=>{const rtl=document.documentElement.dir==='rtl',k=e.key,subs=qSubs(),r=subs.indexOf(lvSub);let i=null,sub=lvSub;
@@ -893,7 +914,7 @@ function lessonHtml(i){const s=SUBJ.includes(player?.subject)?player.subject:'is
  return `<div class="lh">${ic(SUBIC[s])}<span>${esc(t['s_'+s])}</span></div>${a?`<p class="la" lang="ar" dir="rtl">${esc(a)}</p>`:''}${tx?`<p class="lt2">${esc(tx)}</p>`:''}${ref?`<p class="small">${esc(ref)}</p>`:''}`}
 const TIER=i=>i<4?0:i<8?1:i<13?2:i<17?3:4;
 /* how many levels the current subject has: every subject now plays authored panel puzzles only */
-const NLV=()=>window.NurPZ?.count(curSubj())||20,LVD=i=>NLV()<20?Math.min(2,Math.floor(i*3/NLV())):TIER(i);
+const NLV=()=>window.NurPZ?.count(curSubj())||20,LVD=(i,sub=curSubj())=>window.NurPZ?.level(sub,i)?NurPZ.diff(sub,i):NLV()<20?Math.min(2,Math.floor(i*3/NLV())):TIER(i);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mmss=s=>{s=Math.max(0,Math.round(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 
