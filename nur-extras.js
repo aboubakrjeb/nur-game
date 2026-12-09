@@ -6,7 +6,7 @@ const N=window.NUR;if(!N){console.warn('Nūr extras: window.NUR is missing');ret
 const $=id=>document.getElementById(id);
 const {B,ic,esc,avatarSvg,openModal,closeModal,showErr,showMsg}=N;
 const CFG=window.NUR_CONFIG||{};
-const XVER='extras 1 · 2026-12-08';
+const XVER='extras 2 · 2026-12-09';
 const ls={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 
 /* ---------- icons ---------- */
@@ -85,6 +85,15 @@ const X={
  sDemoReset:['امسح بيانات العرض في هذا المتصفّح','Clear demo data in this browser','Demogegevens in deze browser wissen'],
  sSave:['احفظ الإعدادات','Save settings','Instellingen opslaan'],sOneSubj:['اختر موضوعًا واحدًا على الأقل.','Choose at least one subject.','Kies minstens één onderwerp.'],sOneLang:['اختر لغة واحدة على الأقل.','Choose at least one language.','Kies minstens één taal.'],
  sDbOld:['لم تُحفظ: شغّل schema.sql من جديد في Supabase لإضافة جدول الإعدادات الجديد.','Not saved: run schema.sql again in Supabase to add the new settings.','Niet opgeslagen: voer schema.sql opnieuw uit in Supabase voor de nieuwe instellingen.'],
+ sDemo:['نسخة العرض (حدود اللعب)','Demo version (play limits)','Demoversie (speellimieten)'],
+ sDemoOn:['فعّل حدود العرض: يلعب اللاعبون جزءًا من اللعبة فقط','Turn on demo limits: players can play only part of the game','Demolimieten aan: spelers spelen maar een deel van het spel'],
+ sDemoP:['المستويات والفصول بعد الحدّ تظهر مقفلة مع رسالة «النسخة الكاملة قريبًا». المشرف لا يُقيَّد أبدًا.','Levels and chapters past the limit show as locked with the note “Full version coming soon”. Admins are never limited.','Niveaus en hoofdstukken na de grens staan op slot met de melding “Volledige versie komt binnenkort”. Beheerders worden nooit beperkt.'],
+ sDemoLv:['مستويات مفتوحة في كل موضوع','Levels open in each subject','Open niveaus per onderwerp'],
+ sDemoCh:['فصول مفتوحة في كل قصة (مثل يوسف)','Chapters open in each story (such as Yusuf)','Open hoofdstukken per verhaal (zoals Yusuf)'],
+ sDemoEx:['لاعبون بلا حدود (مختبرون)','Players with no limits (testers)','Spelers zonder limiet (testers)'],
+ sDemoExP:['اختر اللاعبين الذين يلعبون اللعبة كاملة حتى مع تفعيل حدود العرض.','Tick the players who can play the full game even with demo limits on.','Vink de spelers aan die het hele spel mogen spelen, ook met demolimieten aan.'],
+ sDemoFind:['ابحث عن لاعب','Find a player','Zoek een speler'],sDemoNone:['لا يوجد لاعبون بعد.','No players yet.','Nog geen spelers.'],
+ sDemoN:['{n} مختار','{n} chosen','{n} gekozen'],
  sure:['متأكّد؟ انقر مرة أخرى','Sure? Tap again','Zeker? Tik nog eens'],done:['تمّ.','Done.','Klaar.']
 };
 const LI={ar:0,en:1,nl:2};
@@ -132,6 +141,7 @@ textarea:focus-visible{outline:3px solid #fff1c4;outline-offset:1px}
 .xfb .acts{margin-top:8px;min-width:0}.xfb input{min-height:38px;font-size:14px;width:100%;margin-top:8px}
 .badge.c-bug,.badge.c-content{background:#b8542e55;color:#ffd2c0}.badge.c-idea{background:#147a7255;color:#bff0e8}.badge.c-hard,.badge.c-easy{background:#7a4fd055;color:#e3d6ff}.badge.c-other,.badge.c-rate{background:#ffffff18;color:var(--ink)}
 #xSet .card{display:grid;gap:12px;align-content:start}#xSet h3 .ic{color:var(--gold)}#xSet label{display:grid;gap:4px;font-size:14px;color:var(--mut)}#xSet .chk{color:var(--ink)}
+#xSet .xdl{display:grid;gap:4px;max-height:240px;overflow:auto;padding:6px 2px;margin-top:6px;border-top:1px solid #ffffff1a}#xSet .xdl small{opacity:.7;font-size:12px}
 #xSet .xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px 16px}
 #xSet input[type=number]{width:120px}#xSet input:not([type]),#xSet input[type=email],#xSet textarea{width:100%;max-width:560px}#xSet textarea{min-height:70px}
 #xSet details{border:1px solid #ff9b7a55;border-radius:12px;padding:12px 16px;margin-top:16px;background:#0b1430e6}#xSet summary{cursor:pointer;color:#ffb89c;font-size:18px;min-height:32px}
@@ -143,11 +153,14 @@ textarea:focus-visible{outline:3px solid #fff1c4;outline-offset:1px}
 /* ---------- app settings (stored in Supabase, or in this browser in demo mode) ---------- */
 const DEF={subjects:['islamic','quran','arabic','hadith'],defSubject:'islamic',langs:['ar','en','nl'],defLang:'',sound:true,splash:true,
  difficulty:'normal',hints:'on',hintDelay:60,leaderboard:true,allowGuest:true,allowRegister:true,
- fbButton:true,fbAsk:'every',fbEmail:'',testerBar:true,announce:'',maintenance:false,maintMsg:''};
+ fbButton:true,fbAsk:'every',fbEmail:'',testerBar:true,announce:'',maintenance:false,maintMsg:'',
+ demoOn:false,demoLevels:5,demoChapters:2,demoExempt:[]};
 const clean=v=>{const o={...DEF,...(v&&typeof v==='object'?v:{})};
  o.subjects=(Array.isArray(o.subjects)?o.subjects:DEF.subjects).filter(s=>N.SUBJ.includes(s));if(!o.subjects.length)o.subjects=[...DEF.subjects];if(!o.subjects.includes(o.defSubject))o.defSubject=o.subjects[0];
  o.langs=(Array.isArray(o.langs)?o.langs:DEF.langs).filter(s=>s in LI);if(!o.langs.length)o.langs=[...DEF.langs];if(o.defLang&&!o.langs.includes(o.defLang))o.defLang='';
  if(!['easy','normal','hard'].includes(o.difficulty))o.difficulty='normal';if(!['on','off'].includes(o.hints))o.hints='on';o.hintDelay=Math.max(5,Math.min(900,+o.hintDelay||60));
+ o.demoOn=o.demoOn===true;o.demoLevels=Math.max(1,Math.min(100,Math.round(+o.demoLevels)||5));o.demoChapters=Math.max(1,Math.min(100,Math.round(+o.demoChapters)||2));
+ o.demoExempt=(Array.isArray(o.demoExempt)?o.demoExempt:[]).map(String).filter(x=>/^[\w-]{1,64}$/.test(x)).slice(0,300);
  if(!['every','every3','off'].includes(o.fbAsk))o.fbAsk='every';for(const k of ['announce','maintMsg','fbEmail'])o[k]=String(o[k]||'').slice(0,400);return o};
 let SV=clean(ls.get('nur-app-cache',null));
 const client=async()=>B.mode==='online'&&B.client?B.client():null;
@@ -344,7 +357,13 @@ async function fbChange(e){if(e.target.id==='xfFile'){const f=e.target.files?.[0
 /* ---------- admin: settings for the whole game and app ---------- */
 let draft=null;
 const LN={ar:'العربية',en:'English',nl:'Nederlands'};
-function drawSettings(){const v=draft||SV,T=N.T[N.L];draft={...v,subjects:[...v.subjects],langs:[...v.langs]};const d=draft;
+let dq='',dpl=null;
+function exList(d){if(!dpl)return `<p class="small">…</p>`;const q=dq.trim().toLowerCase(),ex=new Set(d.demoExempt);
+ const rows=dpl.filter(p=>!q||String(p.nickname||'').toLowerCase().includes(q)||String(p.email||'').toLowerCase().includes(q)).sort((a,b)=>(ex.has(String(b.id))-ex.has(String(a.id)))||String(a.nickname||'').localeCompare(String(b.nickname||'')));
+ if(!dpl.length)return `<p class="small">${esc(t('sDemoNone'))}</p>`;
+ return rows.slice(0,200).map(p=>`<label class="chk"><input type="checkbox" data-ex="${esc(String(p.id))}"${ex.has(String(p.id))?' checked':''}><span>${esc(p.nickname||'—')}${p.email?` <small class="small">${esc(p.email)}</small>`:''}</span></label>`).join('')}
+async function loadDemoPlayers(){try{dpl=(await B.players()).filter(p=>p.joined!==false)}catch(e){dpl=[]}const el=$('xdL');if(el&&draft)el.innerHTML=exList(draft)}
+function drawSettings(){if(!dpl)loadDemoPlayers();const v=draft||SV,T=N.T[N.L];draft={...v,subjects:[...v.subjects],langs:[...v.langs],demoExempt:[...(v.demoExempt||[])]};const d=draft;
  const ck=(k,label)=>`<label class="chk"><input type="checkbox" data-s="${k}"${d[k]?' checked':''}><span>${esc(t(label))}</span></label>`;
  const seg=(k,opts)=>`<div class="seg xseg" data-seg="${k}">${opts.map(([val,l])=>`<button type="button" data-v="${val}" class="${d[k]===val?'on':''}" aria-pressed="${d[k]===val}">${esc(t(l))}</button>`).join('')}</div>`;
  setView.innerHTML=`<div class="card"><h3>${ic('gear')}<span>${esc(t('xsT'))}</span></h3><p class="small" style="margin:0">${esc(t('xsP'))}</p></div>
@@ -366,6 +385,10 @@ function drawSettings(){const v=draft||SV,T=N.T[N.L];draft={...v,subjects:[...v.
   <div><div class="small">${esc(t('sAsk'))}</div>${seg('fbAsk',[['every','aEvery'],['every3','a3'],['off','aOff']])}</div>
   <label><span>${esc(t('sMail'))}</span><input type="email" data-s="fbEmail" value="${esc(d.fbEmail)}" placeholder="${esc(CFG.feedbackEmail||'name@example.com')}"></label><p class="small" style="margin:0">${esc(t('sMailP'))}</p>
   ${ck('testerBar','sTester')}<label><span>${esc(t('sAnn'))}</span><textarea data-s="announce" maxlength="400">${esc(d.announce)}</textarea></label></div>
+ <div class="card xdemo"><h3>${ic('lock')}<span>${esc(t('sDemo'))}</span></h3>${ck('demoOn','sDemoOn')}<p class="small" style="margin:0">${esc(t('sDemoP'))}</p>
+  <div class="xgrid"><label><span>${esc(t('sDemoLv'))}</span><input type="number" min="1" max="100" data-s="demoLevels" value="${d.demoLevels}"></label><label><span>${esc(t('sDemoCh'))}</span><input type="number" min="1" max="100" data-s="demoChapters" value="${d.demoChapters}"></label></div>
+  <div><div class="small">${esc(t('sDemoEx'))} · <span id="xdN">${esc(t('sDemoN',{n:d.demoExempt.length}))}</span></div><p class="small" style="margin:2px 0 6px">${esc(t('sDemoExP'))}</p>
+  <input type="search" id="xdQ" placeholder="${esc(t('sDemoFind'))}" aria-label="${esc(t('sDemoFind'))}" value="${esc(dq)}"><div class="xdl" id="xdL">${exList(d)}</div></div></div>
  </div>
  <details><summary>${esc(t('sAdv'))}</summary><div style="display:grid;gap:12px;margin-top:10px"><p class="small" style="margin:0">${esc(t('sAdvP'))}</p>
   ${ck('maintenance','sMaint')}<label><span>${esc(t('sMaintMsg'))}</span><textarea data-s="maintMsg" maxlength="400" placeholder="${esc(t('maintP'))}">${esc(d.maintMsg)}</textarea></label>
@@ -376,6 +399,8 @@ function drawSettings(){const v=draft||SV,T=N.T[N.L];draft={...v,subjects:[...v.
 setView.addEventListener('input',e=>{const el=e.target;if(!draft)return;
  if(el.dataset.sub){draft.subjects=N.SUBJ.filter(s=>setView.querySelector(`[data-sub="${s}"]`).checked);if(!draft.subjects.includes(draft.defSubject))draft.defSubject=draft.subjects[0]||'islamic';drawSettings();return}
  if(el.dataset.lang){draft.langs=Object.keys(LI).filter(l=>setView.querySelector(`[data-lang="${l}"]`).checked);if(draft.defLang&&!draft.langs.includes(draft.defLang))draft.defLang='';drawSettings();return}
+ if(el.id==='xdQ'){dq=el.value;$('xdL').innerHTML=exList(draft);return}
+ if(el.dataset.ex){const id=el.dataset.ex,set=new Set(draft.demoExempt);el.checked?set.add(id):set.delete(id);draft.demoExempt=[...set];$('xdN').textContent=t('sDemoN',{n:set.size});return}
  const k=el.dataset.s;if(!k)return;draft[k]=el.type==='checkbox'?el.checked:el.type==='number'?+el.value:el.value});
 setView.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!draft)return;const msg=$('xsMsg');
  const sg=b.closest('[data-seg]');if(sg){draft[sg.dataset.seg]=b.dataset.v;drawSettings();return}
@@ -384,7 +409,7 @@ setView.addEventListener('click',async e=>{const b=e.target.closest('button');if
  if(k==='pl'){atabs?.querySelector('[data-v=pl]')?.click();return}
  if(k==='exp'){dl(`nur-settings-${stamp()}.json`,JSON.stringify({app:'nur',kind:'settings',settings:SV},null,1),'application/json');return}
  if(k==='imp'){$('xsFile').click();return}
- if(k==='def'){draft={...DEF,subjects:[...DEF.subjects],langs:[...DEF.langs]};drawSettings();$('xsMsg').textContent=t('sSave')+' ↓';return}
+ if(k==='def'){draft={...DEF,subjects:[...DEF.subjects],langs:[...DEF.langs],demoExempt:[]};drawSettings();$('xsMsg').textContent=t('sSave')+' ↓';return}
  if(k==='delfb'){try{const imgs=fbs.flatMap(f=>f.images||[]);await FB.delAll();window.NURIMG?.discard(imgs);fbs=[];refreshTabs();showMsg(t('done'))}catch(err){showErr(err)}drawSettings();return}
  if(k==='demo'){for(const key of ['nur-demo-players','nur-demo-settings','nur-demo-acc','nur-demo-me','nur-feedback','nur-app-settings','nur-app-cache'])ls.del(key);try{sessionStorage.removeItem('nur-demo-me')}catch(x){}location.reload();return}
  if(k==='save'){if(!draft.subjects.length){msg.textContent=t('sOneSubj');return}if(!draft.langs.length){msg.textContent=t('sOneLang');return}

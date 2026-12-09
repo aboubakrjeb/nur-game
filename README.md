@@ -76,3 +76,10 @@ The server checks every finished level. A player can't skip ahead, play past the
 - **Stories** are saved per chapter, separate from the quick levels, and show as "story chapters" in the side panel.
 - **Admin caps** ("levels open" and "levels before verification") now count per subject, from 1 to 100.
 - **With accounts on (Supabase):** run `schema.sql` again once. It adds the `story` column and the new `record_level` (subject and number) and `record_story` functions, and lifts the cap of 20. It also converts old saves: a level saved as only a number goes to the subject the player had chosen. Then it counts every player's levels and stars again. Until you run it, the game keeps saving the old way.
+
+## Demo limits (update 9)
+- **Where:** admin panel, **Settings**, card **Demo version (play limits)**.
+- **Turn on demo limits:** players can play only the first levels of each subject (default 5) and the first chapters of each story, such as Yusuf (default 2). Everything after that shows a lock with "This is the demo. The full version is coming soon." Both numbers can be changed, from 1 to 100.
+- **Players with no limits:** tick testers in the list (search by nickname) to let them play the whole game while demo limits are on.
+- **Admins are never limited.** Progress already saved past the limit is kept.
+- **With accounts on (Supabase):** run `schema.sql` again once. It adds `demo_locked` and makes the server refuse to save a level or chapter past the demo limit. Without it the game still locks the levels on screen; the server check only stops players who bypass the page.
