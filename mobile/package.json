@@ -1,0 +1,21 @@
+{
+  "name": "nur-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Android and iOS app for Nūr, built with Capacitor from the web game one folder up.",
+  "scripts": {
+    "web": "node copy-web.mjs",
+    "sync": "node copy-web.mjs && cap sync",
+    "android": "node copy-web.mjs && cap sync android && cap open android",
+    "ios": "node copy-web.mjs && cap sync ios && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1"
+  }
+}
