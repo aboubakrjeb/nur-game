@@ -141,6 +141,23 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 drop function if exists public.record_level(int, int, int, int);
+-- Added in update 9: demo limits. The admin turns them on in Settings (stored in settings.app):
+-- demoOn, demoLevels (levels per subject), demoChapters (chapters per story), demoExempt (player ids).
+-- Returns true when this player may NOT save item p_n (counted from 1) of kind 'level' or 'chapter'. Admins are never limited.
+create or replace function public.demo_locked(p_kind text, p_n int) returns boolean
+language plpgsql stable security definer set search_path = public as $$
+declare a jsonb; lim int;
+begin
+  select coalesce(app, '{}'::jsonb) into a from settings where id = 1;
+  if coalesce((a ->> 'demoOn')::boolean, false) is not true then return false; end if;
+  if public.is_admin() then return false; end if;
+  if jsonb_typeof(a -> 'demoExempt') = 'array' and (a -> 'demoExempt') ? (auth.uid())::text then return false; end if;
+  lim := case when p_kind = 'chapter' then coalesce((a ->> 'demoChapters')::int, 2) else coalesce((a ->> 'demoLevels')::int, 5) end;
+  return p_n > lim;
+exception when others then return false;
+end $$;
+revoke all on function public.demo_locked(text, int) from public, anon;
+
 -- Saves a finished level of one subject. The server checks order (inside that subject), the cap, verification and blocking.
 create or replace function public.record_level(p_subject text, p_level int, p_secs int, p_moves int, p_stars int) returns public.players
 language plpgsql security definer set search_path = public as $$
@@ -154,6 +171,7 @@ begin
   cap := least(s.max_level, case when p.verified or public.is_admin() then 100 else s.unverified_max end);
   if p_level < 1 or p_level > cap then raise exception 'level_locked'; end if;
   if s.in_order and p_level > 1 and not (p.stats ? (p_subject || ':' || (p_level - 1))) then raise exception 'level_locked'; end if;
+  if public.demo_locked('level', p_level) then raise exception 'demo_locked'; end if;
   k := p_subject || ':' || p_level;
   old := coalesce((p.stats -> k ->> 'st')::int, 0);
   st := greatest(old, least(3, greatest(1, p_stars)));
@@ -340,6 +358,7 @@ begin
   if not found then raise exception 'not_joined'; end if;
   if p.blocked then raise exception 'blocked'; end if;
   if p_story !~ '^[a-z0-9-]{1,30}$' or p_chapter not between 0 and 99 then raise exception 'bad_story'; end if;
+  if public.demo_locked('chapter', p_chapter + 1) then raise exception 'demo_locked'; end if;
   old := coalesce((p.story -> p_story ->> p_chapter::text)::int, 0);
   update players set
     story = jsonb_set(story, array[p_story], coalesce(story -> p_story, '{}'::jsonb) || jsonb_build_object(p_chapter::text, greatest(old, least(3, greatest(1, p_stars))))),

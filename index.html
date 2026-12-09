@@ -475,9 +475,9 @@ main.noside #side{display:none!important}
   </div>
  </div>
 </section>
-<footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v17 · 2026-12-08</span></footer>
-<script src="config.js?v=17"></script>
-<script src="pz-engine.js?v=17"></script><script src="pz-chapters.js?v=17"></script><script src="pz-extra.js?v=17"></script><script src="pz-quran.js?v=17"></script><script src="pz-hadith.js?v=17"></script><script src="pz-kit2.js?v=17"></script><script src="pz-islamic2.js?v=17"></script><script src="pz-quran2.js?v=17"></script><script src="pz-arabic2.js?v=17"></script><script src="pz-hadith2.js?v=17"></script><script src="pz-yusuf.js?v=17"></script><script src="stories.js?v=17"></script>
+<footer><a href="#admin"><i data-ic="shield"></i> <span data-t="admin"></span></a> · <span class="ver">Nūr v18 · 2026-12-09</span></footer>
+<script src="config.js?v=18"></script>
+<script src="pz-engine.js?v=18"></script><script src="pz-chapters.js?v=18"></script><script src="pz-extra.js?v=18"></script><script src="pz-quran.js?v=18"></script><script src="pz-hadith.js?v=18"></script><script src="pz-kit2.js?v=18"></script><script src="pz-islamic2.js?v=18"></script><script src="pz-quran2.js?v=18"></script><script src="pz-arabic2.js?v=18"></script><script src="pz-hadith2.js?v=18"></script><script src="pz-yusuf.js?v=18"></script><script src="stories.js?v=18"></script>
 <script>
 {
 const G='#e2ac46',IV='#f1e6c9',TE='#b8542e',TL='#147a72',LA='#1d3f86',NV='#0c1633';
@@ -714,19 +714,19 @@ function drawStories(){const t=T[L],box=$('sPane'),C=window.NUR_STORIES;if(!C){b
   box.innerHTML=C.cats.map(c=>`<h3>${ic(c.ic)}<span>${esc(tx3(c.name))}</span></h3><div class="stl">${C.items.filter(x=>x.cat===c.id).map(x=>{const pl=x.status==='play'&&spN(x.id)>0,n=pl?spN(x.id):x.chapters,d=pl?spCount(x.id):0;
    return `<button type="button" class="stc ${pl?'play':'soon'}" data-id="${x.id}"${pl?'':' aria-disabled="true"'}><b>${esc(tx3(x.title))}</b><span class="ln">${esc(tx3(x.line))}</span><span class="mt"><span class="bd">${esc(pl?(d?tr3(`${d} من ${n}`,`${d} of ${n}`,`${d} van ${n}`):tr3('العب','Play','Spelen')):tr3('قريبًا','Coming soon','Binnenkort'))}</span><span>${esc(tr3(`${n} فصول · نحو ${x.mins} دقيقة`,`${n} chapters · about ${x.mins} min`,`${n} hoofdstukken · ongeveer ${x.mins} min`))}</span></span></button>`}).join('')}</div>`).join('');return}
  const x=stInfo(SID),n=spN(SID);if(stSel<0||stSel>=n)stSel=spNext(SID);
- const ch=i=>NurPZ.level('story-'+SID,i)?.lv,nm=i=>tx3(ch(i)?.title),lk=i=>spGate(SID,i),dn=i=>spDone(SID,i),now=i=>MODE==='story'&&PSID===SID&&cur===i;
+ const ch=i=>NurPZ.level('story-'+SID,i)?.lv,nm=i=>tx3(ch(i)?.title),lk=i=>demoS(i)||spGate(SID,i),dn=i=>spDone(SID,i),now=i=>MODE==='story'&&PSID===SID&&cur===i;
  const i=stSel,st=lk(i)?'lock':dn(i)?'done':'open',dd=NurPZ.diff('story-'+SID,i);
  box.innerHTML=`<button type="button" class="stback" id="stBack">${esc(tr3('‹ كل القصص','‹ All stories','‹ Alle verhalen'))}</button>
   <div class="sthead"><b>${esc(tx3(x.title))}</b><span>${esc(tx3(x.line))} · ${esc(tr3(`أكملتَ ${spCount(SID)} من ${n}`,`${spCount(SID)} of ${n} done`,`${spCount(SID)} van ${n} klaar`))}</span></div>
   <div class="stgrid" id="stGrid" role="group" aria-label="${esc(tr3('الفصول','Chapters','Hoofdstukken'))}">${[...Array(n)].map((_,k)=>{const s2=lk(k)?'lock':dn(k)?'done':'open';return `<button type="button" class="lvd ${s2}${k===i?' sel':''}${now(k)?' now':''}" data-c="${k}" data-d="${NurPZ.diff('story-'+SID,k)}" aria-label="${esc(tr3('الفصل','Chapter','Hoofdstuk')+' '+(k+1)+' · '+nm(k))}" title="${esc(nm(k))}"${k===i?' aria-pressed="true"':''}><i>${k+1}</i></button>`}).join('')}</div>
-  <div class="stcard"><span class="k">${esc(tr3(`الفصل ${i+1} من ${n}`,`Chapter ${i+1} of ${n}`,`Hoofdstuk ${i+1} van ${n}`))}</span><span class="dpip" data-d="${dd}">${esc(t.diff[dd])}</span><b>${esc(nm(i))}</b><span class="s">${st==='lock'?'🔒 '+esc(tr3('أكمل الفصل الذي قبله أولًا','Finish the chapter before it first','Maak eerst het hoofdstuk ervoor af')):st==='done'?esc(lvTx('done')):now(i)?esc(lvTx('now')):'&nbsp;'}</span></div>
+  <div class="stcard"><span class="k">${esc(tr3(`الفصل ${i+1} من ${n}`,`Chapter ${i+1} of ${n}`,`Hoofdstuk ${i+1} van ${n}`))}</span><span class="dpip" data-d="${dd}">${esc(t.diff[dd])}</span><b>${esc(nm(i))}</b><span class="s">${st==='lock'?'🔒 '+esc(demoS(i)?T[L].gateD:tr3('أكمل الفصل الذي قبله أولًا','Finish the chapter before it first','Maak eerst het hoofdstuk ervoor af')):st==='done'?esc(lvTx('done')):now(i)?esc(lvTx('now')):'&nbsp;'}</span></div>
   <button class="pri" id="stBegin"${st==='lock'?' disabled':''}>${esc(!everPlayed()?playNow():st==='done'?lvTx('again'):now(i)?t.begin:`${lvTx('play')} · ${tr3('الفصل','Chapter','Hoofdstuk')} ${i+1}`)}</button>`}
 $('modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;VIEW=b.dataset.v;try{localStorage.setItem('nur-view',VIEW)}catch(x){}SFX.play('tap');drawMode()};
 $('sPane').onclick=e=>{const c=e.target.closest('.stc');if(c){if(c.classList.contains('soon')){SFX.play('nope');showMsg(tr3('هذه القصة قيد الكتابة.','This story is still being written.','Dit verhaal wordt nog geschreven.'));return}SID=c.dataset.id;stSel=-1;SFX.play('reveal');drawStories();return}
  if(e.target.closest('#stBack')){SID=null;drawStories();return}
  const d=e.target.closest('#stGrid .lvd');if(d){const k=+d.dataset.c;if(k===stSel)return stPlay(k);stSel=k;SFX.play('tap');drawStories();return}
  if(e.target.closest('#stBegin'))stPlay(stSel)};
-function stPlay(i){if(spGate(SID,i)){SFX.play('nope');return}if(MODE==='quick')qCur=cur;MODE='story';PSID=SID;startLevel(i)}
+function stPlay(i){if(demoS(i)||spGate(SID,i)){SFX.play('nope');if(demoS(i))showMsg(T[L].gateD);return}if(MODE==='quick')qCur=cur;MODE='story';PSID=SID;startLevel(i)}
 
 /* finished levels per subject, kept in this browser so every row of the grid can show its own progress */
 const qKey=()=>'nur-qdone-'+(player?.id||'anon');
@@ -818,7 +818,7 @@ function gdDraw(){const cur=gdGet()||window.NUR_SETTINGS?.difficulty||'normal';w
   normal:tr3('تلمع أماكن النقر أحيانًا، وعلامات الحواف ظاهرة.','Tap spots glint now and then, and the edge marks show.','Tikplekken glinsteren af en toe en de randtekens zijn zichtbaar.'),
   hard:tr3('لا لمعان ولا علامات على الحواف، والنجوم أصعب.','No glints, no edge marks, and stars are harder to earn.','Geen glinstering, geen randtekens, en sterren zijn moeilijker te halen.')}[cur]}
 $('gdiff').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{localStorage.setItem('nur-diff',b.dataset.d)}catch(x){}SFX.play('ui');gdDraw();window.NurPZ?.render()};
-addEventListener('nur-settings',()=>{gdDraw()});
+addEventListener('nur-settings',()=>{gdDraw();try{if(!$('intro').hidden)levels()}catch(e){}});
 /* the narration before each story chapter */
 function showBeat(i){const lv=NurPZ.level(pzSubj(),i)?.lv,x=stInfo(PSID);for(const id of ['won','fin','intro','gate'])$(id).hidden=true;
  $('beatK').textContent=`${tx3(x?.title)} · ${tr3(`الفصل ${i+1} من ${NLV()}`,`Chapter ${i+1} of ${NLV()}`,`Hoofdstuk ${i+1} van ${NLV()}`)}`;
@@ -855,7 +855,7 @@ Object.assign(T.en,{diff:['Easy','Medium','Hard','Expert','Master'],chapters:'Le
  moves:'Moves',time:'Time',revealed:'is revealed',allDone:'All levels are complete.',doneWord:'Well done',
  joinT:'Join the game',joinP:'Enter the game code your teacher gave you, and choose a nickname.',code:'Game code',nick:'Nickname',joinB:'Join',demoCode:'Demo mode: the code is NUR123',
  badCode:'That game code is not right.',badNick:'Choose a nickname of 2 to 20 letters.',netErr:'Could not connect. Try again.',
- blkT:'Your account is paused',blkP:'Ask your teacher to unblock you.',gateS:'Finish the chapter before this one first.',gateV:'Ask your teacher to verify your account to unlock this level.',gateC:'Your teacher has not opened this level yet.',gateO:'Finish the levels before it first.',locked:'Locked',
+ blkT:'Your account is paused',blkP:'Ask your teacher to unblock you.',gateS:'Finish the chapter before this one first.',gateV:'Ask your teacher to verify your account to unlock this level.',gateC:'Your teacher has not opened this level yet.',gateO:'Finish the levels before it first.',gateD:'This is the demo. The full version is coming soon, in shā’ Allāh.',locked:'Locked',
  lbT:'Leaderboard',lvlShort:'Level',verified:'Verified',pending:'Waiting for verification',you:'you',
  admin:'Teacher and admin panel',admT:'Admin panel',toGame:'Back to the game',logout:'Sign out',email:'Email',pw:'Password',login:'Sign in',notAdmin:'This account is not an admin.',
  setT:'Game settings',gcode:'Game code',maxL:'Levels open in each subject (1 to 100)',unvM:'Levels open in each subject before verification',save:'Save',saved:'Saved',
@@ -868,7 +868,7 @@ Object.assign(T.ar,{diff:['سهل','متوسط','صعب','خبير','أستاذ'
  moves:'الحركات',time:'الوقت',revealed:'',allDone:'أكملتَ المستويات كلّها.',doneWord:'أحسنت',
  joinT:'انضمّ إلى اللعبة',joinP:'أدخل رمز اللعبة الذي أعطاك إيّاه معلّمك، واختر اسمًا مستعارًا.',code:'رمز اللعبة',nick:'الاسم المستعار',joinB:'انضمّ',demoCode:'وضع العرض: الرمز هو NUR123',
  badCode:'رمز اللعبة غير صحيح.',badNick:'اختر اسمًا مستعارًا من 2 إلى 20 حرفًا.',netErr:'تعذّر الاتصال. حاول مرة أخرى.',
- blkT:'حسابك موقوف',blkP:'اطلب من معلّمك أن يرفع الإيقاف.',gateS:'أكمل الفصل الذي قبله أولًا.',gateV:'اطلب من معلّمك توثيق حسابك لفتح هذا المستوى.',gateC:'لم يفتح معلّمك هذا المستوى بعد.',gateO:'أكمل المستويات التي قبله أولًا.',locked:'مُقفل',
+ blkT:'حسابك موقوف',blkP:'اطلب من معلّمك أن يرفع الإيقاف.',gateS:'أكمل الفصل الذي قبله أولًا.',gateV:'اطلب من معلّمك توثيق حسابك لفتح هذا المستوى.',gateC:'لم يفتح معلّمك هذا المستوى بعد.',gateO:'أكمل المستويات التي قبله أولًا.',gateD:'هذه نسخة العرض. النسخة الكاملة قريبًا إن شاء الله.',locked:'مُقفل',
  lbT:'لوحة المتصدّرين',lvlShort:'المستوى',verified:'موثّق',pending:'بانتظار التوثيق',you:'أنت',
  admin:'لوحة المعلّم والمشرف',admT:'لوحة الإشراف',toGame:'العودة إلى اللعبة',logout:'تسجيل الخروج',email:'البريد الإلكتروني',pw:'كلمة المرور',login:'دخول',notAdmin:'هذا الحساب ليس مشرفًا.',
  setT:'إعدادات اللعبة',gcode:'رمز اللعبة',maxL:'المستويات المفتوحة في كل مادة (1 إلى 100)',unvM:'المستويات المفتوحة في كل مادة قبل التوثيق',save:'حفظ',saved:'تمّ الحفظ',
@@ -885,7 +885,7 @@ T.nl={title:'Nūr: panelen van licht',sub:'Een puzzel van panelen, licht en lett
  genName:'Letter',genHint:'Begin bij de inktpot en het papier en werk naar het midden. Tegels met een gouden rand liggen al goed. Tik op een doek om te zien wat eronder zit.',
  moves:'Zetten',time:'Tijd',revealed:'is onthuld',allDone:'Alle niveaus zijn voltooid.',doneWord:'Goed gedaan',
  joinT:'Doe mee',joinP:'',code:'Spelcode',nick:'Bijnaam',joinB:'Meedoen',demoCode:'Demomodus: de code is NUR123',badCode:'Die spelcode klopt niet.',badNick:'Kies een bijnaam van 2 tot 20 tekens.',netErr:'Geen verbinding. Probeer het opnieuw.',
- blkT:'Je account is gepauzeerd',blkP:'Vraag je leraar om je te deblokkeren.',gateS:'Maak eerst het hoofdstuk hiervoor af.',gateV:'Vraag je leraar om je account te verifiëren om dit niveau te openen.',gateC:'Je leraar heeft dit niveau nog niet geopend.',gateO:'Maak eerst de niveaus ervoor af.',locked:'Op slot',
+ blkT:'Je account is gepauzeerd',blkP:'Vraag je leraar om je te deblokkeren.',gateS:'Maak eerst het hoofdstuk hiervoor af.',gateV:'Vraag je leraar om je account te verifiëren om dit niveau te openen.',gateC:'Je leraar heeft dit niveau nog niet geopend.',gateO:'Maak eerst de niveaus ervoor af.',gateD:'Dit is de demo. De volledige versie komt binnenkort, in shā’ Allāh.',locked:'Op slot',
  lbT:'Ranglijst',lvlShort:'Niveau',verified:'Geverifieerd',pending:'Wacht op verificatie',you:'jij',
  admin:'Paneel voor leraren en beheerders',admT:'Beheerpaneel',toGame:'Terug naar het spel',logout:'Uitloggen',email:'E-mail',pw:'Wachtwoord',login:'Inloggen',notAdmin:'Dit account is geen beheerder.',
  setT:'Spelinstellingen',gcode:'Spelcode',maxL:'Niveaus open per onderwerp (1 tot 100)',unvM:'Niveaus open per onderwerp vóór verificatie',save:'Opslaan',saved:'Opgeslagen',
@@ -926,7 +926,7 @@ function avatarSvg(id,size=48){const a=AVS[id]||AVS.b1,[sk,kind,c1,c2,bg]=a,skin
   (kind==='kufi'?`<path d="M21.2,26.5C21.2,18 26,14.5 32,14.5C38,14.5 42.8,18 42.8,26.5Z" fill="${c1}"/><path d="M21.6,24H42.4" stroke="${c2}" stroke-width="1.6"/>${[24,28,32,36,40].map(x=>`<circle cx="${x}" cy="20.5" r=".9" fill="${c2}"/>`).join('')}`
   :`<path d="M19,24C19,15 25,12 32,12C39,12 45,15 45,24L47,46C44,40 43,33 42.5,27H21.5C21,33 20,40 17,46Z" fill="${c2}"/><path d="M19,24C19,15 25,12 32,12C39,12 45,15 45,24" fill="none" stroke="${c1}" stroke-width="2.2" stroke-dasharray="2 2"/><path d="M20.5,22.5H43.5" stroke="#1a1a1a" stroke-width="2.4"/>`);
  return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><defs><clipPath id="avc${size}"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#avc${size})"><rect width="64" height="64" fill="${bg}"/><polygon points="${star8(32,32,28)}" fill="#ffffff" opacity=".14"/>${body}</g></svg>`}
-const IC={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',night:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',vol:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',mute:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5.5 2.2 5.5 5.3"/>',
+const IC={lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',night:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',vol:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',mute:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9l5 6M21 9l-5 6"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5.5 2.2 5.5 5.3"/>',
  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
  back:'<path d="M15 18l-6-6 6-6"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',ban:'<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>',
  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',undo:'<path d="M4 4v6h6"/><path d="M4.5 10A8 8 0 1 1 6 16"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
@@ -1090,7 +1090,11 @@ let isAdm=false;
 /* the first level of this subject still to play (or the last one, when all are finished) */
 const allowedMax=()=>{const sub=curSubj(),n=nIn(sub)||NLV();for(let i=0;i<n;i++){if(gateReason(i,sub))return Math.max(0,i-1);if(!qDone(sub,i))return i}return n-1};
 /* levels open in order inside each subject; the admin caps count per subject */
-const gateReason=(i,sub=curSubj())=>MODE==='story'?(spGate(PSID,i)?'gateS':null):(rules.in_order!==false&&i>0&&!qDone(sub,i-1))?'gateO':i>rules.max_level-1?'gateC':(player&&!player.verified&&!isAdm&&i>rules.unverified_max-1)?'gateV':null;
+/* demo limits (admin Settings): only the first levels of each subject and the first chapters of each story; admins and chosen testers are free */
+const demoOn=()=>{const v=window.NUR_SETTINGS;if(!v?.demoOn||isAdm)return false;return !(player&&Array.isArray(v.demoExempt)&&v.demoExempt.includes(String(player.id)))};
+const demoQ=i=>demoOn()&&i>=(+window.NUR_SETTINGS.demoLevels||5);
+const demoS=i=>demoOn()&&i>=(+window.NUR_SETTINGS.demoChapters||2);
+const gateReason=(i,sub=curSubj())=>MODE==='story'?(demoS(i)?'gateD':spGate(PSID,i)?'gateS':null):demoQ(i)?'gateD':(rules.in_order!==false&&i>0&&!qDone(sub,i-1))?'gateO':i>rules.max_level-1?'gateC':(player&&!player.verified&&!isAdm&&i>rules.unverified_max-1)?'gateV':null;
 function showGate(i){SFX.play('nope');pollMe();$('gateT').textContent=`${T[L].lvlShort} ${i+1} · ${T[L].locked}`;const gr=gateReason(i);$('gateP').textContent=T[L][gr]+(gr==='gateV'?' '+T[L].gateV2:'');$('gate').hidden=false}
 function startLevel(i,go){i=Math.max(0,Math.min(NLV()-1,i));if(gateReason(i)){showGate(i);return}lvSel=-1;
  if(MODE==='story'&&!go){showBeat(i);return}$('beat').hidden=true;
@@ -1306,7 +1310,7 @@ $('spAudio').onclick=()=>{try{spAudio.currentTime=0;spAudio.play().catch(()=>{})
 const closeSplash=()=>{$('splash').hidden=true;try{spAudio.pause()}catch(e){}try{sessionStorage.setItem('nur-splash','1')}catch(e){}};
 $('spGo').onclick=closeSplash;$('spSkip').onclick=closeSplash;
 try{if(sessionStorage.getItem('nur-splash')||location.hash==='#admin')$('splash').hidden=true}catch(e){}
-console.log('Nūr v17 · 2026-12-08');
+console.log('Nūr v18 · 2026-12-09');
 /* a phone can keep an old copy of this page for a while; if the site has a newer version, reload once to get it */
 (async()=>{try{const r=await fetch(location.pathname+'?fresh='+Date.now(),{cache:'no-store'});const m=(await r.text()).match(/Nūr v(\d+) · /);
  if(m&&+m[1]>17&&sessionStorage.getItem('nur-upd')!==m[1]){sessionStorage.setItem('nur-upd',m[1]);location.reload()}}catch(e){}})();
@@ -1333,7 +1337,7 @@ window.NUR_PZHOST={SFX,markDone,get L(){return L}};
 load(0);route();initPlayer();
 }
 </script>
-<script src="nur-fbimg.js?v=17"></script>
-<script src="nur-extras.js?v=17"></script>
-<script src="nur-install.js?v=17"></script>
+<script src="nur-fbimg.js?v=18"></script>
+<script src="nur-extras.js?v=18"></script>
+<script src="nur-install.js?v=18"></script>
 </body></html>

@@ -77,7 +77,14 @@ The server checks every finished level. A player can't skip ahead, play past the
 - **Admin caps** ("levels open" and "levels before verification") now count per subject, from 1 to 100.
 - **With accounts on (Supabase):** run `schema.sql` again once. It adds the `story` column and the new `record_level` (subject and number) and `record_story` functions, and lifts the cap of 20. It also converts old saves: a level saved as only a number goes to the subject the player had chosen. Then it counts every player's levels and stars again. Until you run it, the game keeps saving the old way.
 
-## Install as an app, and play offline (update 9)
+## Demo limits (update 9)
+- **Where:** admin panel, **Settings**, card **Demo version (play limits)**.
+- **Turn on demo limits:** players can play only the first levels of each subject (default 5) and the first chapters of each story, such as Yusuf (default 2). Everything after that shows a lock with "This is the demo. The full version is coming soon." Both numbers can be changed, from 1 to 100.
+- **Players with no limits:** tick testers in the list (search by nickname) to let them play the whole game while demo limits are on.
+- **Admins are never limited.** Progress already saved past the limit is kept.
+- **With accounts on (Supabase):** run `schema.sql` again once. It adds `demo_locked` and makes the server refuse to save a level or chapter past the demo limit. Without it the game still locks the levels on screen; the server check only stops players who bypass the page.
+
+## Install as an app, and play offline (update 10)
 - **Offline:** `sw.js` saves the game on the device the first time it is opened online. After that it opens and plays without internet. Accounts, saving progress to the server and feedback still need a connection. The page is always fetched fresh when online, and each release's `?v=N` makes phones pick up the new scripts, so nothing has to be cleared by hand.
 - **Install app:** `nur-install.js` shows a small "Install Nūr" bar after about 25 seconds of play. On Android (Chrome, Edge, Samsung Internet) and on computers it opens the browser's own install prompt. On iPhone and iPad it shows how to add the game with **Share > Add to Home Screen**. "Not now" hides it for 14 days. It never shows inside the installed app or on `#admin`. Other scripts can open it with `NurInstall.open()`.
 - **Icons:** `icon-maskable-192.png` and `icon-maskable-512.png` (made from `icon-maskable.svg`) fill Android's round and squircle icon shapes without cutting the star.
