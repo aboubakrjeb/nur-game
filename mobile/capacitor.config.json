@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.aboubakrjeb.nur",
+  "appName": "Nūr",
+  "webDir": "www",
+  "backgroundColor": "#0b1430",
+  "android": {
+    "backgroundColor": "#0b1430"
+  }
+}
