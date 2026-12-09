@@ -5,9 +5,5 @@
   "backgroundColor": "#0b1430",
   "android": {
     "backgroundColor": "#0b1430"
-  },
-  "ios": {
-    "backgroundColor": "#0b1430",
-    "contentInset": "always"
   }
 }

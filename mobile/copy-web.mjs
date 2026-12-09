@@ -1,4 +1,4 @@
-// Copies the web game (the folder above this one) into www/, which Capacitor packs into the Android and iOS apps.
+// Copies the web game (the folder above this one) into www/, which Capacitor packs into the Android app.
 // Only the files the game needs are copied; README, SQL and other tooling stay out of the app.
 import { cpSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
